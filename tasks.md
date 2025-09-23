@@ -3,29 +3,40 @@
 ## Overview
 Simple CCTV Patrol Prototype with Live View and AI-powered Auto Patrol functionality.
 
-## Phase 1: Implement Live View (Not Started)
-**Status**: Current Priority - No implementation exists yet, starting from scratch
+## Phase 1: Implement Live View (COMPLETED ✅)
+**Status**: COMPLETED - All Live View functionality implemented and tested with 192.168.12.120 RTSP cameras
 
 ### Tasks
-- [ ] Create complete server/ directory structure
-- [ ] Implement main server.js with Express setup
-- [ ] Create MJPEG streaming service (/server/services/mjpegStreamer.js)
-- [ ] Build streaming routes (/server/routes/stream.js)
-- [ ] Create TALOS frontend interface (/server/public/index.html)
-- [ ] Implement 2x2 camera grid display
-- [ ] Add camera status indicators (Online/Offline)
-- [ ] Test complete Live View functionality
+- [x] Create complete server/ directory structure
+- [x] Implement main server.js with Express setup
+- [x] Create MJPEG streaming service (/server/services/mjpegStreamer.js)
+- [x] Build streaming routes (/server/routes/stream.js)
+- [x] Create TALOS frontend interface (/server/public/index.html)
+- [x] Implement 2x2 camera grid display
+- [x] Add camera status indicators (Online/Offline)
+- [x] Test complete Live View functionality
 
 ### Success Criteria
-- [ ] Complete server/ directory structure created
-- [ ] MJPEG streaming service implemented and working
-- [ ] TALOS interface built with clean branding
-- [ ] Live View shows 4 camera feeds in 2x2 grid
-- [ ] All cameras display "online" status
-- [ ] Video streams without errors
-- [ ] Clean navigation between pages
+- [x] Complete server/ directory structure created
+- [x] MJPEG streaming service implemented and working
+- [x] TALOS interface built with clean branding
+- [x] Live View shows 4 camera feeds in 2x2 grid
+- [x] All cameras display "online" status
+- [x] Video streams without errors
+- [x] Clean navigation between pages
 
-## Phase 2: Add Patrol API (To Be Implemented)
+### Implementation Details (COMPLETED)
+- **Server Infrastructure**: Node.js/Express server on port 3009
+- **MJPEG Streaming**: Optimized FFmpeg parameters for 12.120 network
+- **Camera Integration**: All 4 RTSP cameras (channels 101, 201, 301, 401) working
+- **Frontend**: TALOS branding with 2-menu navigation (Live View | Patrol)
+- **Video Display**: 2x2 grid with proper aspect ratio (object-fit: contain)
+- **Status Monitoring**: Real-time health checks every 30 seconds
+- **Error Handling**: Auto-retry logic and connection management
+- **Production Ready**: Successfully tested with actual 192.168.12.120 footage
+
+## Phase 2: Add Patrol API (READY TO START)
+**Status**: Current Priority - Live View foundation completed, ready for patrol features
 **Focus**: Create patrol functionality with snapshot capture
 
 ### Backend Tasks
@@ -37,8 +48,8 @@ Simple CCTV Patrol Prototype with Live View and AI-powered Auto Patrol functiona
   - Capture image from camera stream
   - Save to `/data/snapshots/`
   - Return image path for AI analysis
-- [ ] Create `/server/services/aiService.js` - OpenAI integration
-  - Send image to OpenAI Vision API
+- [ ] Create `/server/services/aiService.js` - OpenWebUI integration
+  - Send image to OpenWebUI Custom Models (patrol-ai)
   - Return security analysis
   - Implement security assessment prompt
 
@@ -53,8 +64,8 @@ Simple CCTV Patrol Prototype with Live View and AI-powered Auto Patrol functiona
 
 ### Dependencies
 - [ ] Install required packages:
-  - `openai: ^4.0.0` - for AI analysis
-  - `multer: ^1.4.5` - for file uploads
+  - `axios: ^1.6.0` - for HTTP requests to OpenWebUI API
+  - `multer: ^1.4.4` - for file uploads
   - `uuid: ^9.0.0` - for patrol IDs
 
 ### Success Criteria
@@ -67,7 +78,7 @@ Simple CCTV Patrol Prototype with Live View and AI-powered Auto Patrol functiona
 **Focus**: Complete the patrol workflow with AI insights
 
 ### AI Integration Tasks
-- [ ] Configure OpenAI Vision API integration
+- [ ] Configure OpenWebUI Custom Models (patrol-ai) integration
 - [ ] Implement security analysis prompt:
   ```
   Analyze this security camera image and report:
@@ -128,7 +139,7 @@ Simple CCTV Patrol Prototype with Live View and AI-powered Auto Patrol functiona
 - **Frontend**: HTML + CSS + JavaScript (no frameworks)
 - **Backend**: Node.js + Express
 - **Video**: FFmpeg RTSP → MJPEG streaming
-- **AI**: OpenAI GPT-4 Vision API
+- **AI**: OpenWebUI Custom Models (patrol-ai for checklist generation, patrol-ai-checklist for patrol execution)
 - **Storage**: Local files + simple JSON
 
 ### Camera Configuration
@@ -143,14 +154,16 @@ Simple CCTV Patrol Prototype with Live View and AI-powered Auto Patrol functiona
 - **Snapshots**: File-based storage in `/data/snapshots/`
 
 ## Current Status
-- **Phase 1**: Not Started - Complete new implementation required
-- **Phase 2**: Pending Phase 1 completion
-- **Phase 3**: Pending Phases 1-2 completion and OpenAI API setup
-- **Phase 4**: Final integration and testing
+- **Phase 1**: ✅ COMPLETED - Live View fully implemented and tested
+- **Phase 2**: 🔄 READY TO START - Foundation complete, can begin patrol features
+- **Phase 3**: ⏳ Pending Phases 1-2 completion and OpenWebUI API setup
+- **Phase 4**: ⏳ Final integration and testing
 
 ## Next Immediate Steps
-1. Create server/ directory structure and main server.js
-2. Implement MJPEG streaming infrastructure from scratch
-3. Build TALOS frontend interface (HTML/CSS/JS)
-4. Create 2x2 camera grid Live View functionality
-5. Set up OpenAI API credentials for future patrol features
+1. ✅ Create server/ directory structure and main server.js
+2. ✅ Implement MJPEG streaming infrastructure from scratch
+3. ✅ Build TALOS frontend interface (HTML/CSS/JS)
+4. ✅ Create 2x2 camera grid Live View functionality
+5. 🔄 **NEXT**: Begin Phase 2 - Implement patrol API endpoints
+6. 🔄 **NEXT**: Create snapshot service for image capture
+7. ⏳ Set up OpenWebUI API configuration (https://gpt.alvamitra.com/api) for AI analysis features
