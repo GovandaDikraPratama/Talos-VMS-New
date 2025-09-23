@@ -1,0 +1,360 @@
+/* TALOS VMS - Clean and Professional Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Main Layout */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #2c3e50;
+    color: white;
+    padding: 0;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.logo {
+    padding: 30px 20px;
+    background: #34495e;
+    border-bottom: 1px solid #4a5f7a;
+}
+
+.logo h1 {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-align: center;
+    color: #ecf0f1;
+}
+
+.logo .subtitle {
+    font-size: 12px;
+    color: #bdc3c7;
+    text-align: center;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.nav-menu {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.nav-item {
+    margin: 0;
+}
+
+.nav-link {
+    display: block;
+    padding: 18px 25px;
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.nav-link:hover {
+    background: #34495e;
+    border-left-color: #3498db;
+    color: white;
+}
+
+.nav-link.active {
+    background: #34495e;
+    border-left-color: #e74c3c;
+    color: white;
+    font-weight: 500;
+}
+
+.nav-link i {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: white;
+}
+
+.header {
+    background: white;
+    padding: 25px 30px;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.header h2 {
+    font-size: 24px;
+    font-weight: 300;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    background: #f8f9fa;
+}
+
+/* Camera Grid */
+.camera-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    height: calc(100vh - 200px);
+    max-height: 800px;
+}
+
+.camera-container {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: relative;
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.camera-container:hover {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    border-color: #3498db;
+}
+
+.camera-header {
+    background: #34495e;
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.camera-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.camera-status {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.online {
+    background: #27ae60;
+}
+
+.status-indicator.offline {
+    background: #e74c3c;
+    animation: none;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.camera-view {
+    width: 100%;
+    height: calc(100% - 44px);
+    background: #2c3e50;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.camera-stream {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #000;
+}
+
+.camera-placeholder {
+    color: #7f8c8d;
+    font-size: 16px;
+    text-align: center;
+    padding: 20px;
+}
+
+.loading-indicator {
+    color: #3498db;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.loading-indicator:before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid #3498db;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Status Bar */
+.status-bar {
+    background: #ecf0f1;
+    padding: 15px 30px;
+    border-top: 1px solid #d0d0d0;
+    font-size: 13px;
+    color: #7f8c8d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-info {
+    display: flex;
+    gap: 30px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.timestamp {
+    font-family: monospace;
+    color: #95a5a6;
+}
+
+/* Error Messages */
+.error-message {
+    background: #e74c3c;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.success-message {
+    background: #27ae60;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .camera-grid {
+        height: calc(100vh - 180px);
+        gap: 15px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+    }
+
+    .logo {
+        padding: 20px;
+    }
+
+    .nav-menu {
+        display: flex;
+        margin: 0;
+    }
+
+    .nav-item {
+        flex: 1;
+    }
+
+    .nav-link {
+        text-align: center;
+        padding: 15px 10px;
+        border-left: none;
+        border-bottom: 4px solid transparent;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        border-left: none;
+        border-bottom-color: #3498db;
+    }
+
+    .camera-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 200px);
+        height: auto;
+        gap: 15px;
+    }
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}

@@ -1,63 +1,16 @@
 # CCTV Patrol System Configuration
 # This file contains LLM and CCTV RTSP URL configurations
-
-# AI/LLM Configuration
-LLM_PROVIDER=openai
-LLM_MODEL=gpt-4-vision-preview
-LLM_API_KEY=your_openai_api_key_here
-LLM_BASE_URL=https://api.openai.com/v1
-LLM_MAX_TOKENS=4000
-LLM_TEMPERATURE=0.2
-
-# Alternative LLM Providers (uncomment to use)
-# LLM_PROVIDER=anthropic
-# LLM_MODEL=claude-3-vision
-# LLM_API_KEY=your_anthropic_api_key_here
-
-# LLM_PROVIDER=ollama
-# LLM_MODEL=llava:13b
-# LLM_BASE_URL=http://localhost:11434
-
 # CCTV Camera Configuration (up to 4 channels)
-CAMERA1_NAME=Main Entrance
-CAMERA1_RTSP_URL=rtsp://admin:password@192.168.1.100:554/stream1
-CAMERA1_LOCATION=Front entrance lobby area
-
-CAMERA2_NAME=Parking Lot
-CAMERA2_RTSP_URL=rtsp://admin:password@192.168.1.101:554/stream1
-CAMERA2_LOCATION=Main parking area and vehicle access
-
-CAMERA3_NAME=Back Exit
-CAMERA3_RTSP_URL=rtsp://admin:password@192.168.1.102:554/stream1
-CAMERA3_LOCATION=Rear emergency exit and service area
-
-CAMERA4_NAME=Office Area
-CAMERA4_RTSP_URL=rtsp://admin:password@192.168.1.103:554/stream1
-CAMERA4_LOCATION=Main office floor and reception
+RTSP_URL=rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/101
+RTSP_URL2=rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/201
+RTSP_URL3=rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/301
+RTSP_URL4=rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/401
 
 # Patrol AI Configuration
-PATROL_AI_ENABLED=true
-CHECKLIST_GENERATION_MODEL=gpt-4-vision-preview
-PATROL_EXECUTION_MODEL=gpt-4-vision-preview
-AI_CONFIDENCE_THRESHOLD=0.7
-MAX_PATROL_DURATION=300
+AI_URL=https://gpt.alvamitra.com/api
+API_KEY="sk-d88c28a392384b459d1144c0eec32be2"
+CHECKLIST_GENERATION_MODEL=patrol-ai
+PATROL_EXECUTION_MODEL=patrol-ai-checklist
 
 # System Configuration
-SERVER_PORT=3000
-STREAM_QUALITY=5
-STREAM_FPS=10
-STREAM_RESOLUTION=1280x720
-MAX_CONCURRENT_USERS=10
-
-# Storage Configuration
-REPORTS_DIR=./data/reports
-IMAGES_DIR=./data/images
-CHECKLISTS_DIR=./data/checklists
-DATABASE_PATH=./data/patrol.db
-
-# Security Configuration
-JWT_SECRET=your_jwt_secret_here
-SESSION_TIMEOUT=3600
-ENABLE_HTTPS=false
-SSL_CERT_PATH=./certs/cert.pem
-SSL_KEY_PATH=./certs/key.pem
+SERVER_PORT=3009
