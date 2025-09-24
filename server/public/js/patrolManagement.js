@@ -691,24 +691,22 @@ const PatrolManagement = {
                     status.className = 'camera-status success';
                 }
 
-                // Show the snapshot image first
+                // Show the snapshot image (it should already have the correct src from capture phase)
                 if (image) {
-                    // Get the snapshot URL from the patrol snapshots
-                    const patrol = this.patrols.find(p => p.analysisResults?.some(r => r.cameraId === cameraId));
-                    if (patrol && patrol.snapshots) {
-                        const snapshot = patrol.snapshots.find(s => s.cameraId === cameraId && s.success);
-                        if (snapshot && snapshot.url) {
-                            image.src = snapshot.url;
-                            image.alt = `${cameraResult.cameraName} Snapshot`;
-                        }
-                    }
                     image.classList.remove('hidden');
+                    console.log(`✅ Made image visible for camera ${cameraId}:`, image.src);
                 }
 
-                // Show analysis text below the image
+                // Show analysis text in placeholder (positioned below the image)
                 if (placeholder) {
-                    placeholder.classList.remove('hidden');
-                    placeholder.innerHTML = this.renderAnalysisHTML(cameraResult);
+                    const analysisHTML = this.renderAnalysisHTML(cameraResult);
+                    console.log(`🔍 Setting analysis HTML for camera ${cameraId}:`, analysisHTML);
+                    placeholder.innerHTML = analysisHTML;
+                    // Override absolute positioning to show below image
+                    placeholder.style.position = 'static';
+                    placeholder.style.transform = 'none';
+                    placeholder.style.top = 'auto';
+                    placeholder.style.left = 'auto';
                     placeholder.style.textAlign = 'left';
                     placeholder.style.padding = '15px';
                     placeholder.style.background = '#f8f9fa';
@@ -717,6 +715,9 @@ const PatrolManagement = {
                     placeholder.style.maxHeight = '300px';
                     placeholder.style.overflowY = 'auto';
                     placeholder.style.marginTop = '10px';
+                    placeholder.style.display = 'block'; // Force display
+                    placeholder.classList.remove('hidden'); // Remove hidden class if present
+                    console.log(`✅ Analysis placeholder styled for camera ${cameraId}`);
                 }
             } else {
                 // Hide camera slot if no analysis result
