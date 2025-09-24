@@ -116,20 +116,155 @@
                     </div>
                 </div>
 
-                <!-- Patrol Page (Future Implementation) -->
+                <!-- Patrol Page -->
                 <div id="patrol-page" class="page hidden">
-                    <div class="text-center mt-20">
-                        <h3>Patrol Functionality</h3>
-                        <p>Coming Soon - Phase 2 Implementation</p>
-                        <div style="margin-top: 40px; padding: 30px; background: #f8f9fa; border-radius: 8px; border: 2px dashed #dee2e6;">
-                            <h4 style="color: #6c757d; margin-bottom: 15px;">🔍 Auto Patrol Features</h4>
-                            <ul style="text-align: left; display: inline-block; color: #6c757d;">
-                                <li>Create security patrols with custom names</li>
-                                <li>Capture snapshots from all 4 cameras simultaneously</li>
-                                <li>AI-powered security analysis using OpenAI Vision</li>
-                                <li>View patrol results with images and insights</li>
-                                <li>Track patrol history and status</li>
-                            </ul>
+                    <div class="patrol-container">
+                        <div class="patrol-header-section">
+                            <h3>Security Patrol Management</h3>
+                            <p>Create, manage, and execute security patrols with AI-powered analysis</p>
+                        </div>
+
+                        <!-- Patrol Actions -->
+                        <div class="patrol-actions">
+                            <button id="create-patrol-btn" class="patrol-btn primary">
+                                <span class="btn-icon">➕</span>
+                                Create New Patrol
+                            </button>
+                        </div>
+
+                        <!-- Patrols Table -->
+                        <div class="patrols-table-container">
+                            <table id="patrols-table" class="patrols-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Description</th>
+                                        <th>Created</th>
+                                        <th>Status</th>
+                                        <th>Last Executed</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="no-patrols">
+                                        <td colspan="6">No patrols created yet. Click "Create New Patrol" to get started.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Create/Edit Patrol Modal -->
+                    <div id="patrol-modal" class="modal hidden">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 id="modal-title">Create New Patrol</h4>
+                                <button id="modal-close" class="modal-close">&times;</button>
+                            </div>
+                            <form id="patrol-form" class="modal-form">
+                                <div class="form-group">
+                                    <label for="patrol-name">Patrol Name *</label>
+                                    <input type="text" id="patrol-name" name="name" required
+                                           placeholder="e.g., Evening Security Check" maxlength="100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="patrol-description">Description</label>
+                                    <textarea id="patrol-description" name="description"
+                                              placeholder="Describe the patrol purpose and focus areas..."
+                                              rows="3" maxlength="500"></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" id="cancel-patrol" class="patrol-btn secondary">Cancel</button>
+                                    <button type="submit" class="patrol-btn primary">
+                                        <span id="submit-btn-text">Create Patrol</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Snapshot Capture Modal -->
+                    <div id="snapshot-modal" class="modal snapshot-modal hidden">
+                        <div class="modal-content snapshot-content">
+                            <div class="modal-header">
+                                <h4 id="snapshot-modal-title">Capturing Security Snapshots</h4>
+                                <button id="snapshot-modal-close" class="modal-close">&times;</button>
+                            </div>
+
+                            <div class="snapshot-info">
+                                <p>Capturing snapshots from all cameras for patrol: <strong id="snapshot-patrol-name">Patrol Name</strong></p>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="snapshot-progress">
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" id="snapshot-progress-bar"></div>
+                                </div>
+                                <div class="progress-text" id="snapshot-progress-text">Preparing capture...</div>
+                            </div>
+
+                            <!-- Camera Grid -->
+                            <div class="snapshot-cameras">
+                                <!-- Camera 1 -->
+                                <div class="snapshot-camera-slot" id="camera-slot-1">
+                                    <div class="camera-header">
+                                        <h5 id="camera-name-1">Camera 1 - Main Entrance</h5>
+                                        <div id="camera-status-1" class="camera-status waiting">Waiting...</div>
+                                    </div>
+                                    <div class="camera-capture-view">
+                                        <img id="camera-image-1" class="captured-image hidden" alt="Camera 1 Capture">
+                                        <div id="camera-placeholder-1" class="capture-placeholder">Preparing...</div>
+                                    </div>
+                                </div>
+
+                                <!-- Camera 2 -->
+                                <div class="snapshot-camera-slot" id="camera-slot-2">
+                                    <div class="camera-header">
+                                        <h5 id="camera-name-2">Camera 2 - Parking Lot</h5>
+                                        <div id="camera-status-2" class="camera-status waiting">Waiting...</div>
+                                    </div>
+                                    <div class="camera-capture-view">
+                                        <img id="camera-image-2" class="captured-image hidden" alt="Camera 2 Capture">
+                                        <div id="camera-placeholder-2" class="capture-placeholder">Preparing...</div>
+                                    </div>
+                                </div>
+
+                                <!-- Camera 3 -->
+                                <div class="snapshot-camera-slot" id="camera-slot-3">
+                                    <div class="camera-header">
+                                        <h5 id="camera-name-3">Camera 3 - Back Exit</h5>
+                                        <div id="camera-status-3" class="camera-status waiting">Waiting...</div>
+                                    </div>
+                                    <div class="camera-capture-view">
+                                        <img id="camera-image-3" class="captured-image hidden" alt="Camera 3 Capture">
+                                        <div id="camera-placeholder-3" class="capture-placeholder">Preparing...</div>
+                                    </div>
+                                </div>
+
+                                <!-- Camera 4 -->
+                                <div class="snapshot-camera-slot" id="camera-slot-4">
+                                    <div class="camera-header">
+                                        <h5 id="camera-name-4">Camera 4 - Office Area</h5>
+                                        <div id="camera-status-4" class="camera-status waiting">Waiting...</div>
+                                    </div>
+                                    <div class="camera-capture-view">
+                                        <img id="camera-image-4" class="captured-image hidden" alt="Camera 4 Capture">
+                                        <div id="camera-placeholder-4" class="capture-placeholder">Preparing...</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="snapshot-actions hidden" id="snapshot-buttons">
+                                <div class="form-actions">
+                                    <button type="button" id="retry-snapshot-capture" class="patrol-btn secondary">
+                                        🔄 Retry Capture
+                                    </button>
+                                    <button type="button" id="continue-to-analysis" class="patrol-btn primary">
+                                        ➡️ Continue to Analysis
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -160,6 +295,7 @@
 
     <!-- JavaScript -->
     <script src="/js/liveView.js"></script>
+    <script src="/js/patrolManagement.js"></script>
     <script>
         // Initialize the application
         document.addEventListener('DOMContentLoaded', function() {
@@ -171,6 +307,11 @@
             // Initialize live view
             if (typeof LiveView !== 'undefined') {
                 LiveView.init();
+            }
+
+            // Initialize patrol management
+            if (typeof PatrolManagement !== 'undefined') {
+                PatrolManagement.init();
             }
 
             // Update timestamp

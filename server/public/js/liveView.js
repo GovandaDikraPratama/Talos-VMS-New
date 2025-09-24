@@ -14,21 +14,18 @@ const LiveView = {
      * Initialize Live View system
      */
     init() {
-        console.log('🎥 Initializing TALOS Live View');
+        console.log('📹 Live View DISABLED for performance optimization');
 
-        // Initialize camera configurations
+        // Disable live view to improve PC performance
+        // Initialize camera configurations without streaming
         this.initCameras();
 
-        // Start camera streams
-        this.startAllStreams();
+        // Skip streaming initialization to save resources
+        // this.startAllStreams();
+        // this.startStatusMonitoring();
+        // this.setupEventHandlers();
 
-        // Start status monitoring
-        this.startStatusMonitoring();
-
-        // Setup event handlers
-        this.setupEventHandlers();
-
-        console.log('✅ Live View initialized successfully');
+        console.log('⚠️ Live View streams disabled - use Patrol page only');
     },
 
     /**

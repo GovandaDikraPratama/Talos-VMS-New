@@ -1,0 +1,895 @@
+/**
+ * TALOS VMS - Patrol Management
+ * Phase 2.1 - Basic CRUD Operations for Patrols
+ */
+
+const PatrolManagement = {
+    patrols: [],
+    currentEditId: null,
+    isCapturingSnapshots: false,
+    captureProgress: null,
+    isAnalyzingSnapshots: false,
+    analysisProgress: null,
+
+    init() {
+        console.log('🔍 Initializing Patrol Management...');
+        this.setupEventListeners();
+        this.loadPatrols();
+    },
+
+    setupEventListeners() {
+        // Create patrol button
+        const createBtn = document.getElementById('create-patrol-btn');
+        if (createBtn) {
+            createBtn.addEventListener('click', () => this.showCreateModal());
+        }
+
+        // Modal close button
+        const modalClose = document.getElementById('modal-close');
+        if (modalClose) {
+            modalClose.addEventListener('click', () => this.closeModal());
+        }
+
+        // Cancel button
+        const cancelBtn = document.getElementById('cancel-patrol');
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', () => this.closeModal());
+        }
+
+        // Form submission
+        const patrolForm = document.getElementById('patrol-form');
+        if (patrolForm) {
+            patrolForm.addEventListener('submit', (e) => this.handleFormSubmit(e));
+        }
+
+        // Click outside modal to close
+        const modal = document.getElementById('patrol-modal');
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    this.closeModal();
+                }
+            });
+        }
+
+        // Escape key to close modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                this.closeModal();
+                this.closeSnapshotModal();
+            }
+        });
+
+        // Snapshot modal event listeners
+        const snapshotModalClose = document.getElementById('snapshot-modal-close');
+        if (snapshotModalClose) {
+            snapshotModalClose.addEventListener('click', () => this.closeSnapshotModal());
+        }
+
+        const snapshotModal = document.getElementById('snapshot-modal');
+        if (snapshotModal) {
+            snapshotModal.addEventListener('click', (e) => {
+                if (e.target === snapshotModal && this.captureProgress && this.captureProgress.completed) {
+                    this.closeSnapshotModal();
+                }
+            });
+        }
+
+        // Snapshot action buttons
+        const continueBtn = document.getElementById('continue-to-analysis');
+        if (continueBtn) {
+            continueBtn.addEventListener('click', () => this.continueToAnalysis());
+        }
+
+        const retryBtn = document.getElementById('retry-snapshot-capture');
+        if (retryBtn) {
+            retryBtn.addEventListener('click', () => this.retrySnapshotCapture());
+        }
+    },
+
+    async loadPatrols() {
+        try {
+            console.log('📡 Loading patrols...');
+            const response = await fetch('/api/patrols');
+            const data = await response.json();
+
+            if (data.success) {
+                this.patrols = data.patrols || [];
+                this.renderPatrolsTable();
+                console.log(`✅ Loaded ${this.patrols.length} patrols`);
+            } else {
+                throw new Error(data.error || 'Failed to load patrols');
+            }
+        } catch (error) {
+            console.error('❌ Error loading patrols:', error);
+            this.showError('Failed to load patrols: ' + error.message);
+        }
+    },
+
+    renderPatrolsTable() {
+        const tableBody = document.querySelector('#patrols-table tbody');
+        if (!tableBody) return;
+
+        // Clear existing rows
+        tableBody.innerHTML = '';
+
+        if (this.patrols.length === 0) {
+            tableBody.innerHTML = `
+                <tr class="no-patrols">
+                    <td colspan="6">No patrols created yet. Click "Create New Patrol" to get started.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        // Render patrol rows
+        this.patrols.forEach(patrol => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="patrol-name">${this.escapeHtml(patrol.name)}</td>
+                <td class="patrol-description">${this.escapeHtml(patrol.description || '')}</td>
+                <td class="patrol-created">${this.formatDate(patrol.created)}</td>
+                <td class="patrol-status">
+                    <span class="status-badge ${patrol.status}">${this.getStatusDisplayName(patrol.status)}</span>
+                </td>
+                <td class="patrol-executed">
+                    ${patrol.lastExecuted ? this.formatDate(patrol.lastExecuted) : 'Never'}
+                </td>
+                <td class="patrol-actions">
+                    <button class="action-btn edit" onclick="PatrolManagement.editPatrol('${patrol.id}')"
+                            title="Edit Patrol">
+                        ✏️
+                    </button>
+                    <button class="action-btn execute" onclick="PatrolManagement.executePatrol('${patrol.id}')"
+                            title="Execute Patrol" ${patrol.status === 'executed' ? 'disabled' : ''}>
+                        ▶️
+                    </button>
+                    <button class="action-btn delete" onclick="PatrolManagement.deletePatrol('${patrol.id}')"
+                            title="Delete Patrol">
+                        🗑️
+                    </button>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+    },
+
+    showCreateModal() {
+        const modal = document.getElementById('patrol-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const submitBtnText = document.getElementById('submit-btn-text');
+        const form = document.getElementById('patrol-form');
+
+        if (modal && modalTitle && submitBtnText && form) {
+            // Reset form
+            form.reset();
+            this.currentEditId = null;
+
+            // Set modal for creation
+            modalTitle.textContent = 'Create New Patrol';
+            submitBtnText.textContent = 'Create Patrol';
+
+            // Show modal
+            modal.classList.remove('hidden');
+
+            // Focus on name field
+            const nameField = document.getElementById('patrol-name');
+            if (nameField) {
+                setTimeout(() => nameField.focus(), 100);
+            }
+        }
+    },
+
+    editPatrol(patrolId) {
+        const patrol = this.patrols.find(p => p.id === patrolId);
+        if (!patrol) return;
+
+        const modal = document.getElementById('patrol-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const submitBtnText = document.getElementById('submit-btn-text');
+        const nameField = document.getElementById('patrol-name');
+        const descField = document.getElementById('patrol-description');
+
+        if (modal && modalTitle && submitBtnText && nameField && descField) {
+            // Set form values
+            nameField.value = patrol.name;
+            descField.value = patrol.description || '';
+            this.currentEditId = patrolId;
+
+            // Set modal for editing
+            modalTitle.textContent = 'Edit Patrol';
+            submitBtnText.textContent = 'Update Patrol';
+
+            // Show modal
+            modal.classList.remove('hidden');
+
+            // Focus on name field
+            setTimeout(() => nameField.focus(), 100);
+        }
+    },
+
+    async executePatrol(patrolId) {
+        const patrol = this.patrols.find(p => p.id === patrolId);
+        if (!patrol) return;
+
+        if (!confirm(`Execute patrol "${patrol.name}"?\n\nThis will mark the patrol as executed (Phase 2.1 - Mock execution only).`)) {
+            return;
+        }
+
+        try {
+            console.log('▶️ Executing patrol:', patrolId);
+            const response = await fetch(`/api/patrols/${patrolId}/execute`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                console.log('✅ Patrol executed successfully');
+                this.showSuccess(data.message);
+                await this.loadPatrols(); // Refresh table
+            } else {
+                throw new Error(data.error || 'Failed to execute patrol');
+            }
+        } catch (error) {
+            console.error('❌ Error executing patrol:', error);
+            this.showError('Failed to execute patrol: ' + error.message);
+        }
+    },
+
+    async deletePatrol(patrolId) {
+        const patrol = this.patrols.find(p => p.id === patrolId);
+        if (!patrol) return;
+
+        if (!confirm(`Delete patrol "${patrol.name}"?\n\nThis action cannot be undone.`)) {
+            return;
+        }
+
+        try {
+            console.log('🗑️ Deleting patrol:', patrolId);
+            const response = await fetch(`/api/patrols/${patrolId}`, {
+                method: 'DELETE'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                console.log('✅ Patrol deleted successfully');
+                this.showSuccess('Patrol deleted successfully');
+                await this.loadPatrols(); // Refresh table
+            } else {
+                throw new Error(data.error || 'Failed to delete patrol');
+            }
+        } catch (error) {
+            console.error('❌ Error deleting patrol:', error);
+            this.showError('Failed to delete patrol: ' + error.message);
+        }
+    },
+
+    async handleFormSubmit(e) {
+        e.preventDefault();
+
+        const formData = new FormData(e.target);
+        const patrolData = {
+            name: formData.get('name').trim(),
+            description: formData.get('description').trim()
+        };
+
+        // Validation
+        if (!patrolData.name) {
+            this.showError('Patrol name is required');
+            return;
+        }
+
+        if (patrolData.name.length > 100) {
+            this.showError('Patrol name must be 100 characters or less');
+            return;
+        }
+
+        if (patrolData.description.length > 500) {
+            this.showError('Description must be 500 characters or less');
+            return;
+        }
+
+        try {
+            let response;
+            if (this.currentEditId) {
+                // Update existing patrol
+                console.log('✏️ Updating patrol:', this.currentEditId);
+                response = await fetch(`/api/patrols/${this.currentEditId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(patrolData)
+                });
+            } else {
+                // Create new patrol
+                console.log('➕ Creating patrol:', patrolData.name);
+                response = await fetch('/api/patrols', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(patrolData)
+                });
+            }
+
+            const data = await response.json();
+
+            if (data.success) {
+                const action = this.currentEditId ? 'updated' : 'created';
+                console.log(`✅ Patrol ${action} successfully`);
+
+                if (!this.currentEditId) {
+                    // New patrol created - start snapshot capture
+                    this.closeModal();
+                    await this.startSnapshotCapture(data.patrol);
+                } else {
+                    // Existing patrol updated
+                    this.showSuccess(data.message);
+                    this.closeModal();
+                    await this.loadPatrols(); // Refresh table
+                }
+            } else {
+                throw new Error(data.error || `Failed to ${this.currentEditId ? 'update' : 'create'} patrol`);
+            }
+        } catch (error) {
+            console.error('❌ Error saving patrol:', error);
+            this.showError('Failed to save patrol: ' + error.message);
+        }
+    },
+
+    closeModal() {
+        const modal = document.getElementById('patrol-modal');
+        if (modal) {
+            modal.classList.add('hidden');
+            this.currentEditId = null;
+        }
+    },
+
+    // Snapshot Capture Methods
+    async startSnapshotCapture(patrol) {
+        try {
+            console.log('📸 Starting snapshot capture for patrol:', patrol.name);
+            this.isCapturingSnapshots = true;
+            this.captureProgress = {
+                patrolId: patrol.id,
+                patrolName: patrol.name,
+                currentCamera: 1,
+                snapshots: [],
+                completed: false
+            };
+
+            this.showSnapshotCaptureModal();
+
+            // Start the capture process
+            await this.captureSnapshotsFromAllCameras(patrol.id);
+
+        } catch (error) {
+            console.error('❌ Error starting snapshot capture:', error);
+            this.showError('Failed to start snapshot capture: ' + error.message);
+            this.closeSnapshotModal();
+        }
+    },
+
+    async captureSnapshotsFromAllCameras(patrolId) {
+        try {
+            // Update modal to show capture in progress
+            this.updateSnapshotProgress('Capturing snapshots from all cameras...', 1);
+
+            const response = await fetch(`/api/patrols/${patrolId}/capture-snapshots`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                console.log(`✅ Snapshot capture completed: ${data.summary.successful}/${data.summary.total}`);
+
+                // Update progress with captured snapshots
+                this.captureProgress.snapshots = data.snapshots;
+                this.captureProgress.completed = true;
+
+                // Display captured snapshots
+                this.displayCapturedSnapshots(data.snapshots);
+
+                // Show success message and completion UI (don't pass currentCamera to avoid overriding status)
+                this.updateSnapshotProgress(
+                    `Capture complete! ${data.summary.successful}/${data.summary.total} cameras captured successfully.`,
+                    0
+                );
+
+                // Refresh patrols table
+                await this.loadPatrols();
+
+            } else {
+                throw new Error(data.error || 'Failed to capture snapshots');
+            }
+
+        } catch (error) {
+            console.error('❌ Error capturing snapshots:', error);
+            this.updateSnapshotProgress('❌ Capture failed: ' + error.message, 0);
+            setTimeout(() => this.closeSnapshotModal(), 3000);
+        }
+    },
+
+    showSnapshotCaptureModal() {
+        const modal = document.getElementById('snapshot-modal');
+        if (modal) {
+            modal.classList.remove('hidden');
+
+            // Initialize modal content
+            const modalTitle = document.getElementById('snapshot-modal-title');
+            const patrolName = document.getElementById('snapshot-patrol-name');
+
+            if (modalTitle) modalTitle.textContent = 'Capturing Security Snapshots';
+            if (patrolName) patrolName.textContent = this.captureProgress.patrolName;
+
+            // Store patrol ID in continue button for later use
+            const continueBtn = document.getElementById('continue-to-analysis');
+            if (continueBtn && this.captureProgress) {
+                continueBtn.dataset.patrolId = this.captureProgress.patrolId;
+            }
+
+            // Initialize camera slots
+            this.initializeCameraSlots();
+        }
+    },
+
+    initializeCameraSlots() {
+        const cameraNames = ['Main Entrance', 'Parking Lot', 'Back Exit', 'Office Area'];
+
+        for (let i = 1; i <= 4; i++) {
+            const slot = document.getElementById(`camera-slot-${i}`);
+            const name = document.getElementById(`camera-name-${i}`);
+            const status = document.getElementById(`camera-status-${i}`);
+            const image = document.getElementById(`camera-image-${i}`);
+            const placeholder = document.getElementById(`camera-placeholder-${i}`);
+
+            if (name) name.textContent = `Camera ${i} - ${cameraNames[i-1]}`;
+            if (status) {
+                status.textContent = 'Waiting...';
+                status.className = 'camera-status waiting';
+            }
+            if (image) image.classList.add('hidden');
+            if (placeholder) {
+                placeholder.classList.remove('hidden');
+                placeholder.textContent = 'Preparing...';
+            }
+        }
+    },
+
+    updateSnapshotProgress(message, currentCamera) {
+        const progressText = document.getElementById('snapshot-progress-text');
+        const progressBar = document.getElementById('snapshot-progress-bar');
+
+        if (progressText) progressText.textContent = message;
+
+        if (progressBar && currentCamera > 0) {
+            const progress = (currentCamera / 4) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Update camera slots to show capturing status
+        if (currentCamera >= 1 && currentCamera <= 4) {
+            for (let i = 1; i <= 4; i++) {
+                const status = document.getElementById(`camera-status-${i}`);
+                const placeholder = document.getElementById(`camera-placeholder-${i}`);
+
+                if (status && placeholder) {
+                    if (i === currentCamera) {
+                        status.textContent = 'Capturing...';
+                        status.className = 'camera-status capturing';
+                        placeholder.textContent = '📸 Capturing...';
+                    } else if (i < currentCamera) {
+                        status.textContent = 'Captured';
+                        status.className = 'camera-status completed';
+                    }
+                }
+            }
+        }
+    },
+
+    displayCapturedSnapshots(snapshots) {
+        console.log('🔍 displayCapturedSnapshots called with:', snapshots);
+        snapshots.forEach((snapshot, index) => {
+            const cameraId = snapshot.cameraId;
+            console.log(`🔍 Processing camera ${cameraId}:`, snapshot);
+            const status = document.getElementById(`camera-status-${cameraId}`);
+            const image = document.getElementById(`camera-image-${cameraId}`);
+            const placeholder = document.getElementById(`camera-placeholder-${cameraId}`);
+
+            console.log(`🔍 Camera ${cameraId} elements:`, { status, image, placeholder });
+
+            if (snapshot.success && snapshot.url) {
+                // Show captured image
+                if (image) {
+                    image.src = snapshot.url;
+                    image.alt = `${snapshot.cameraName} Snapshot`;
+                    image.classList.remove('hidden');
+                    console.log(`✅ Camera ${cameraId} image updated`);
+                }
+                if (placeholder) placeholder.classList.add('hidden');
+                if (status) {
+                    status.textContent = 'CAPTURED';
+                    status.className = 'camera-status success';
+                    console.log(`✅ Camera ${cameraId} status updated to CAPTURED`);
+                } else {
+                    console.error(`❌ Camera ${cameraId} status element not found!`);
+                }
+            } else {
+                // Show error state
+                if (placeholder) {
+                    placeholder.textContent = '❌ Capture Failed';
+                    placeholder.classList.remove('hidden');
+                }
+                if (status) {
+                    status.textContent = 'Failed ❌';
+                    status.className = 'camera-status error';
+                }
+            }
+        });
+
+        // Show completion buttons
+        const buttonContainer = document.getElementById('snapshot-buttons');
+        if (buttonContainer) {
+            buttonContainer.classList.remove('hidden');
+        }
+    },
+
+    closeSnapshotModal() {
+        const modal = document.getElementById('snapshot-modal');
+        if (modal) {
+            modal.classList.add('hidden');
+        }
+
+        // Reset capture state
+        this.isCapturingSnapshots = false;
+        this.captureProgress = null;
+    },
+
+    async continueToAnalysis() {
+        // Phase 2.3: Start sequential AI analysis
+        const continueBtn = document.getElementById('continue-to-analysis');
+        const patrolId = continueBtn ? continueBtn.dataset.patrolId : null;
+
+        if (!patrolId) {
+            this.showError('No patrol selected for analysis');
+            return;
+        }
+
+        try {
+            // Get patrol name from current patrols list
+            const patrol = this.patrols.find(p => p.id === patrolId);
+            const patrolName = patrol ? patrol.name : 'Unknown Patrol';
+
+            console.log('🤖 Starting Phase 2.3 AI analysis for patrol:', patrolName);
+
+            // Update modal to show AI analysis in progress (don't close modal)
+            const modalTitle = document.getElementById('snapshot-modal-title');
+            const progressText = document.getElementById('snapshot-progress-text');
+
+            if (modalTitle) modalTitle.textContent = '🤖 AI Analysis in Progress';
+            if (progressText) progressText.textContent = 'Generating security checklist from captured images... This may take a few minutes.';
+
+            // Hide action buttons during analysis
+            const buttonContainer = document.getElementById('snapshot-buttons');
+            if (buttonContainer) buttonContainer.classList.add('hidden');
+
+            // Start AI analysis
+            await this.startAIAnalysis(patrolId);
+
+        } catch (error) {
+            console.error('❌ Error starting AI analysis:', error);
+            this.showError('Failed to start AI analysis: ' + error.message);
+        }
+    },
+
+    async startAIAnalysis(patrolId) {
+        try {
+            console.log('🔍 Starting AI analysis for patrol:', patrolId);
+            this.isAnalyzingSnapshots = true;
+
+            // Find the patrol to get its name
+            const patrol = this.patrols.find(p => p.id === patrolId);
+            if (!patrol) {
+                throw new Error('Patrol not found');
+            }
+
+            this.analysisProgress = {
+                patrolId: patrolId,
+                patrolName: patrol.name,
+                currentStep: 0,
+                totalSteps: 4,
+                completed: false,
+                results: []
+            };
+
+            // Show AI analysis modal/progress (we'll use the same modal for now)
+            this.showAIAnalysisProgress();
+
+            const response = await fetch(`/api/patrols/${patrolId}/analyze-snapshots`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                console.log(`✅ AI analysis completed: ${data.summary.successful}/${data.summary.total} analyses successful`);
+
+                this.analysisProgress.results = data.analysisResults;
+                this.analysisProgress.completed = true;
+
+                // Display analysis results
+                this.displayAnalysisResults(data.analysisResults);
+
+                // Refresh patrols table
+                await this.loadPatrols();
+
+            } else {
+                throw new Error(data.error || 'Failed to analyze snapshots');
+            }
+
+        } catch (error) {
+            console.error('❌ Error during AI analysis:', error);
+            this.showError('AI analysis failed: ' + error.message);
+            this.isAnalyzingSnapshots = false;
+            this.analysisProgress = null;
+        }
+    },
+
+    showAIAnalysisProgress() {
+        // For now, show a simple notification that analysis is in progress
+        this.showSuccess(`🤖 AI analysis in progress for ${this.analysisProgress.patrolName}. This may take up to 5 minutes...`);
+    },
+
+    displayAnalysisResults(analysisResults) {
+        console.log('🔍 Displaying AI analysis results:', analysisResults);
+
+        // Filter successful results only for display
+        const successfulResults = analysisResults.filter(r => r.success && r.analysis);
+
+        if (successfulResults.length === 0) {
+            this.showError('No successful AI analysis results to display');
+            this.isAnalyzingSnapshots = false;
+            this.analysisProgress = null;
+            return;
+        }
+
+        // Transform the modal to show checklist results instead of snapshots
+        this.showChecklistResults(successfulResults);
+
+        this.isAnalyzingSnapshots = false;
+        this.analysisProgress = null;
+    },
+
+    showChecklistResults(analysisResults) {
+        // Update modal title and progress text
+        const modalTitle = document.getElementById('snapshot-modal-title');
+        const progressText = document.getElementById('snapshot-progress-text');
+        const progressBar = document.getElementById('snapshot-progress-bar');
+
+        if (modalTitle) modalTitle.textContent = '🤖 AI Checklist Generation Complete';
+        if (progressText) progressText.textContent = `Checklist generated for ${analysisResults.length} camera(s) successfully`;
+        if (progressBar) progressBar.style.width = '100%';
+
+        // Hide camera slots that don't have results and show checklist for those that do
+        for (let cameraId = 1; cameraId <= 4; cameraId++) {
+            const slot = document.getElementById(`camera-slot-${cameraId}`);
+            const status = document.getElementById(`camera-status-${cameraId}`);
+            const image = document.getElementById(`camera-image-${cameraId}`);
+            const placeholder = document.getElementById(`camera-placeholder-${cameraId}`);
+
+            // Find analysis result for this camera
+            const cameraResult = analysisResults.find(r => r.cameraId === cameraId);
+
+            if (cameraResult && cameraResult.success && cameraResult.analysis) {
+                // Show both snapshot image and checklist for this camera
+                if (status) {
+                    status.textContent = 'ANALYZED ✓';
+                    status.className = 'camera-status success';
+                }
+
+                // Show the snapshot image first
+                if (image) {
+                    // Get the snapshot URL from the patrol snapshots
+                    const patrol = this.patrols.find(p => p.analysisResults?.some(r => r.cameraId === cameraId));
+                    if (patrol && patrol.snapshots) {
+                        const snapshot = patrol.snapshots.find(s => s.cameraId === cameraId && s.success);
+                        if (snapshot && snapshot.url) {
+                            image.src = snapshot.url;
+                            image.alt = `${cameraResult.cameraName} Snapshot`;
+                        }
+                    }
+                    image.classList.remove('hidden');
+                }
+
+                // Show analysis text below the image
+                if (placeholder) {
+                    placeholder.classList.remove('hidden');
+                    placeholder.innerHTML = this.renderAnalysisHTML(cameraResult);
+                    placeholder.style.textAlign = 'left';
+                    placeholder.style.padding = '15px';
+                    placeholder.style.background = '#f8f9fa';
+                    placeholder.style.border = '1px solid #e9ecef';
+                    placeholder.style.borderRadius = '8px';
+                    placeholder.style.maxHeight = '300px';
+                    placeholder.style.overflowY = 'auto';
+                    placeholder.style.marginTop = '10px';
+                }
+            } else {
+                // Hide camera slot if no analysis result
+                if (slot) slot.style.display = 'none';
+            }
+        }
+
+        // Update action buttons
+        const buttonContainer = document.getElementById('snapshot-buttons');
+        if (buttonContainer) {
+            buttonContainer.classList.remove('hidden');
+            buttonContainer.innerHTML = `
+                <div class="form-actions">
+                    <button type="button" onclick="PatrolManagement.closeSnapshotModal()" class="patrol-btn secondary">
+                        ✓ Done
+                    </button>
+                    <button type="button" onclick="PatrolManagement.continueToExecution()" class="patrol-btn primary">
+                        ▶️ Execute Patrol
+                    </button>
+                </div>
+            `;
+        }
+
+        // Keep modal open to show results
+        console.log('✅ Checklist results displayed in modal');
+    },
+
+    renderAnalysisHTML(analysisResult) {
+        if (!analysisResult.analysis) {
+            return '<p style="color: #dc3545;">No analysis available</p>';
+        }
+
+        let html = `<div class="analysis-container">
+            <h6 style="margin: 0 0 10px 0; color: #333; font-weight: bold;">
+                ${analysisResult.camera} Analysis:
+            </h6>
+            <p style="margin: 0 0 10px 0; color: #333; line-height: 1.6; white-space: pre-wrap;">${analysisResult.analysis}</p>
+            <p style="margin: 10px 0 0 0; font-size: 0.8em; color: #6c757d;">
+                Generated: ${new Date(analysisResult.timestamp).toLocaleTimeString()}
+            </p>
+        </div>`;
+
+        return html;
+    },
+
+    renderChecklistHTML(analysisResult) {
+        if (!analysisResult.checklist || !Array.isArray(analysisResult.checklist)) {
+            return '<p style="color: #dc3545;">No checklist available</p>';
+        }
+
+        let html = `<div class="checklist-container">
+            <h6 style="margin: 0 0 10px 0; color: #333; font-weight: bold;">
+                ${analysisResult.camera} Checklist:
+            </h6>
+            <ul style="margin: 0; padding-left: 20px; line-height: 1.4;">`;
+
+        analysisResult.checklist.forEach((item, index) => {
+            const priorityColor = {
+                'high': '#dc3545',
+                'medium': '#fd7e14',
+                'low': '#28a745'
+            }[item.priority] || '#6c757d';
+
+            html += `
+                <li style="margin-bottom: 8px; font-size: 13px;">
+                    <span style="color: ${priorityColor}; font-weight: bold;">
+                        [${item.priority?.toUpperCase() || 'MEDIUM'}]
+                    </span>
+                    ${item.item}
+                </li>
+            `;
+        });
+
+        html += `</ul>
+            <div style="margin-top: 10px; font-size: 11px; color: #6c757d;">
+                Generated: ${new Date(analysisResult.timestamp).toLocaleTimeString()}
+            </div>
+        </div>`;
+
+        return html;
+    },
+
+    continueToExecution() {
+        // For Phase 2.3, just close modal and show success
+        this.closeSnapshotModal();
+        this.showSuccess('🎉 AI checklist generation completed! Patrol ready for execution.');
+        // In future phases, this will trigger actual patrol execution
+    },
+
+    retrySnapshotCapture() {
+        if (this.captureProgress && this.captureProgress.patrolId) {
+            // Reset UI and retry
+            this.initializeCameraSlots();
+            this.captureSnapshotsFromAllCameras(this.captureProgress.patrolId);
+        }
+    },
+
+    // Utility methods
+    getStatusDisplayName(status) {
+        const statusMap = {
+            'draft': 'Draft',
+            'capturing': 'Capturing...',
+            'ready': 'Ready',
+            'partial': 'Partial Capture',
+            'failed': 'Capture Failed',
+            'analyzing': 'AI Analyzing...',
+            'analyzed': 'AI Analyzed',
+            'executed': 'Executed'
+        };
+        return statusMap[status] || status;
+    },
+
+    escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    },
+
+    formatDate(dateString) {
+        if (!dateString) return '';
+        try {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        } catch (error) {
+            return 'Invalid Date';
+        }
+    },
+
+    showSuccess(message) {
+        this.showNotification(message, 'success');
+    },
+
+    showError(message) {
+        this.showNotification(message, 'error');
+    },
+
+    showNotification(message, type = 'info') {
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.innerHTML = `
+            <span class="notification-message">${this.escapeHtml(message)}</span>
+            <button class="notification-close">&times;</button>
+        `;
+
+        // Add to page
+        document.body.appendChild(notification);
+
+        // Handle close button
+        const closeBtn = notification.querySelector('.notification-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                notification.remove();
+            });
+        }
+
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 5000);
+
+        console.log(`${type.toUpperCase()}: ${message}`);
+    }
+};
+
+// Make it available globally
+window.PatrolManagement = PatrolManagement;

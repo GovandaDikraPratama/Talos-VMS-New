@@ -1,0 +1,569 @@
+const express = require('express');
+const fs = require('fs');
+const path = require('path');
+const { v4: uuidv4 } = require('uuid');
+const snapshotService = require('../services/snapshotService');
+const aiService = require('../services/aiService');
+
+const router = express.Router();
+
+// Path to patrols data file
+const PATROLS_FILE = path.join(__dirname, '../data/patrols.json');
+const SNAPSHOTS_DIR = path.join(__dirname, '../data/snapshots');
+
+// Ensure data directories exist
+const DATA_DIR = path.dirname(PATROLS_FILE);
+if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+if (!fs.existsSync(SNAPSHOTS_DIR)) {
+    fs.mkdirSync(SNAPSHOTS_DIR, { recursive: true });
+}
+
+// Helper function to read patrols from file
+function readPatrols() {
+    try {
+        if (!fs.existsSync(PATROLS_FILE)) {
+            return [];
+        }
+        const data = fs.readFileSync(PATROLS_FILE, 'utf8');
+        const parsed = JSON.parse(data);
+
+        // Handle both old and new data structures
+        if (Array.isArray(parsed)) {
+            return parsed;
+        } else if (parsed.patrols && Array.isArray(parsed.patrols)) {
+            return parsed.patrols;
+        } else {
+            return [];
+        }
+    } catch (error) {
+        console.error('Error reading patrols file:', error);
+        return [];
+    }
+}
+
+// Helper function to write patrols to file
+function writePatrols(patrols) {
+    try {
+        // Ensure all patrols have required fields
+        const sanitizedPatrols = patrols.map(patrol => ({
+            id: patrol.id || uuidv4(),
+            name: patrol.name || 'Unnamed Patrol',
+            description: patrol.description || '',
+            created: patrol.created || new Date().toISOString(),
+            status: patrol.status || 'draft',
+            snapshots: patrol.snapshots || [],
+            checklist: patrol.checklist || [],
+            lastExecuted: patrol.lastExecuted || null
+        }));
+
+        fs.writeFileSync(PATROLS_FILE, JSON.stringify(sanitizedPatrols, null, 2));
+        return true;
+    } catch (error) {
+        console.error('Error writing patrols file:', error);
+        return false;
+    }
+}
+
+// GET /api/patrols - List all patrols
+router.get('/', (req, res) => {
+    try {
+        const patrols = readPatrols();
+        res.json({
+            success: true,
+            patrols: patrols,
+            count: patrols.length
+        });
+    } catch (error) {
+        console.error('Error fetching patrols:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to fetch patrols'
+        });
+    }
+});
+
+// GET /api/patrols/:id - Get specific patrol
+router.get('/:id', (req, res) => {
+    try {
+        const patrols = readPatrols();
+        const patrol = patrols.find(p => p.id === req.params.id);
+
+        if (!patrol) {
+            return res.status(404).json({
+                success: false,
+                error: 'Patrol not found'
+            });
+        }
+
+        res.json({
+            success: true,
+            patrol: patrol
+        });
+    } catch (error) {
+        console.error('Error fetching patrol:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to fetch patrol'
+        });
+    }
+});
+
+// POST /api/patrols - Create new patrol
+router.post('/', (req, res) => {
+    try {
+        const { name, description } = req.body;
+
+        // Validation
+        if (!name || name.trim().length === 0) {
+            return res.status(400).json({
+                success: false,
+                error: 'Patrol name is required'
+            });
+        }
+
+        if (name.length > 100) {
+            return res.status(400).json({
+                success: false,
+                error: 'Patrol name must be 100 characters or less'
+            });
+        }
+
+        if (description && description.length > 500) {
+            return res.status(400).json({
+                success: false,
+                error: 'Description must be 500 characters or less'
+            });
+        }
+
+        const patrols = readPatrols();
+
+        // Check for duplicate names
+        const existingPatrol = patrols.find(p => p.name.toLowerCase().trim() === name.toLowerCase().trim());
+        if (existingPatrol) {
+            return res.status(400).json({
+                success: false,
+                error: 'A patrol with this name already exists'
+            });
+        }
+
+        const newPatrol = {
+            id: uuidv4(),
+            name: name.trim(),
+            description: description ? description.trim() : '',
+            created: new Date().toISOString(),
+            status: 'capturing', // Start with capturing status for Phase 2.2
+            snapshots: [],
+            checklist: [],
+            lastExecuted: null
+        };
+
+        patrols.push(newPatrol);
+
+        if (writePatrols(patrols)) {
+            res.status(201).json({
+                success: true,
+                patrol: newPatrol,
+                message: 'Patrol created successfully. Starting snapshot capture...'
+            });
+        } else {
+            res.status(500).json({
+                success: false,
+                error: 'Failed to save patrol'
+            });
+        }
+    } catch (error) {
+        console.error('Error creating patrol:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to create patrol'
+        });
+    }
+});
+
+// PUT /api/patrols/:id - Update patrol
+router.put('/:id', (req, res) => {
+    try {
+        const { name, description, status } = req.body;
+        const patrolId = req.params.id;
+
+        // Validation
+        if (!name || name.trim().length === 0) {
+            return res.status(400).json({
+                success: false,
+                error: 'Patrol name is required'
+            });
+        }
+
+        if (name.length > 100) {
+            return res.status(400).json({
+                success: false,
+                error: 'Patrol name must be 100 characters or less'
+            });
+        }
+
+        if (description && description.length > 500) {
+            return res.status(400).json({
+                success: false,
+                error: 'Description must be 500 characters or less'
+            });
+        }
+
+        if (status && !['draft', 'capturing', 'ready', 'executed'].includes(status)) {
+            return res.status(400).json({
+                success: false,
+                error: 'Invalid status. Must be draft, capturing, ready, or executed'
+            });
+        }
+
+        const patrols = readPatrols();
+        const patrolIndex = patrols.findIndex(p => p.id === patrolId);
+
+        if (patrolIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                error: 'Patrol not found'
+            });
+        }
+
+        // Check for duplicate names (excluding current patrol)
+        const existingPatrol = patrols.find(p => p.id !== patrolId && p.name.toLowerCase().trim() === name.toLowerCase().trim());
+        if (existingPatrol) {
+            return res.status(400).json({
+                success: false,
+                error: 'A patrol with this name already exists'
+            });
+        }
+
+        // Update patrol
+        const updatedPatrol = {
+            ...patrols[patrolIndex],
+            name: name.trim(),
+            description: description ? description.trim() : patrols[patrolIndex].description,
+            status: status || patrols[patrolIndex].status
+        };
+
+        patrols[patrolIndex] = updatedPatrol;
+
+        if (writePatrols(patrols)) {
+            res.json({
+                success: true,
+                patrol: updatedPatrol,
+                message: 'Patrol updated successfully'
+            });
+        } else {
+            res.status(500).json({
+                success: false,
+                error: 'Failed to save patrol changes'
+            });
+        }
+    } catch (error) {
+        console.error('Error updating patrol:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to update patrol'
+        });
+    }
+});
+
+// DELETE /api/patrols/:id - Delete patrol
+router.delete('/:id', (req, res) => {
+    try {
+        const patrolId = req.params.id;
+        const patrols = readPatrols();
+        const patrolIndex = patrols.findIndex(p => p.id === patrolId);
+
+        if (patrolIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                error: 'Patrol not found'
+            });
+        }
+
+        const deletedPatrol = patrols[patrolIndex];
+        patrols.splice(patrolIndex, 1);
+
+        if (writePatrols(patrols)) {
+            res.json({
+                success: true,
+                message: 'Patrol deleted successfully',
+                patrol: deletedPatrol
+            });
+        } else {
+            res.status(500).json({
+                success: false,
+                error: 'Failed to delete patrol'
+            });
+        }
+    } catch (error) {
+        console.error('Error deleting patrol:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to delete patrol'
+        });
+    }
+});
+
+// POST /api/patrols/:id/capture-snapshots - Capture snapshots from all cameras
+router.post('/:id/capture-snapshots', async (req, res) => {
+    try {
+        const patrolId = req.params.id;
+        const patrols = readPatrols();
+        const patrolIndex = patrols.findIndex(p => p.id === patrolId);
+
+        if (patrolIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                error: 'Patrol not found'
+            });
+        }
+
+        const patrol = patrols[patrolIndex];
+
+        // Ensure snapshots directory exists
+        const success = await snapshotService.ensureSnapshotsDirectory(SNAPSHOTS_DIR);
+        if (!success) {
+            return res.status(500).json({
+                success: false,
+                error: 'Failed to create snapshots directory'
+            });
+        }
+
+        console.log(`📸 Starting snapshot capture for patrol: ${patrol.name} (${patrolId})`);
+
+        // Update patrol status to capturing
+        patrols[patrolIndex].status = 'capturing';
+        writePatrols(patrols);
+
+        // Capture snapshots from all cameras
+        const captureResults = await snapshotService.captureAllCameras(patrolId, SNAPSHOTS_DIR);
+
+        // Process results and create snapshot data structure
+        const snapshots = captureResults.map(result => {
+            const snapshot = {
+                cameraId: result.cameraId,
+                cameraName: result.cameraName,
+                success: result.success,
+                timestamp: new Date().toISOString(),
+                error: result.error || null
+            };
+
+            if (result.success && result.path) {
+                // Generate relative path for serving
+                const filename = path.basename(result.path);
+                snapshot.path = result.path;
+                snapshot.url = `/api/snapshots/${filename}`;
+                snapshot.filename = filename;
+                snapshot.size = result.size;
+            }
+
+            return snapshot;
+        });
+
+        // Update patrol with snapshots
+        patrols[patrolIndex].snapshots = snapshots;
+
+        // Update status based on capture results
+        const successfulCaptures = snapshots.filter(s => s.success).length;
+        if (successfulCaptures === 4) {
+            patrols[patrolIndex].status = 'ready'; // All captures successful
+        } else if (successfulCaptures > 0) {
+            patrols[patrolIndex].status = 'partial'; // Some captures successful
+        } else {
+            patrols[patrolIndex].status = 'failed'; // No captures successful
+        }
+
+        // Save updated patrol
+        if (writePatrols(patrols)) {
+            console.log(`📸 Snapshot capture completed: ${successfulCaptures}/4 successful`);
+
+            res.json({
+                success: true,
+                message: `Captured ${successfulCaptures}/4 camera snapshots`,
+                patrol: patrols[patrolIndex],
+                snapshots: snapshots,
+                summary: {
+                    total: 4,
+                    successful: successfulCaptures,
+                    failed: 4 - successfulCaptures
+                }
+            });
+        } else {
+            res.status(500).json({
+                success: false,
+                error: 'Failed to save patrol snapshots'
+            });
+        }
+
+    } catch (error) {
+        console.error('Error capturing snapshots:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to capture snapshots: ' + error.message
+        });
+    }
+});
+
+// GET /api/patrols/:id/snapshots - Get patrol snapshots info
+router.get('/:id/snapshots', (req, res) => {
+    try {
+        const patrolId = req.params.id;
+        const patrols = readPatrols();
+        const patrol = patrols.find(p => p.id === patrolId);
+
+        if (!patrol) {
+            return res.status(404).json({
+                success: false,
+                error: 'Patrol not found'
+            });
+        }
+
+        res.json({
+            success: true,
+            snapshots: patrol.snapshots || [],
+            summary: {
+                total: patrol.snapshots ? patrol.snapshots.length : 0,
+                successful: patrol.snapshots ? patrol.snapshots.filter(s => s.success).length : 0,
+                failed: patrol.snapshots ? patrol.snapshots.filter(s => !s.success).length : 0
+            }
+        });
+
+    } catch (error) {
+        console.error('Error fetching patrol snapshots:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to fetch patrol snapshots'
+        });
+    }
+});
+
+// POST /api/patrols/:id/analyze-snapshots - Phase 2.3: Sequential AI Image Analysis
+router.post('/:id/analyze-snapshots', async (req, res) => {
+    try {
+        const patrolId = req.params.id;
+        const patrols = readPatrols();
+        const patrolIndex = patrols.findIndex(p => p.id === patrolId);
+
+        if (patrolIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                error: 'Patrol not found'
+            });
+        }
+
+        const patrol = patrols[patrolIndex];
+
+        // Check if patrol has snapshots
+        if (!patrol.snapshots || patrol.snapshots.length === 0) {
+            return res.status(400).json({
+                success: false,
+                error: 'No snapshots available for analysis. Capture snapshots first.'
+            });
+        }
+
+        // Filter successful snapshots only
+        const successfulSnapshots = patrol.snapshots.filter(s => s.success && s.path);
+        if (successfulSnapshots.length === 0) {
+            return res.status(400).json({
+                success: false,
+                error: 'No successful snapshots available for analysis'
+            });
+        }
+
+        console.log(`🤖 Starting Phase 2.3 AI analysis for patrol: ${patrol.name} (${patrolId})`);
+
+        // Update patrol status to analyzing
+        patrols[patrolIndex].status = 'analyzing';
+        writePatrols(patrols);
+
+        // Prepare snapshots with full paths for AI service
+        const snapshotsForAnalysis = successfulSnapshots.map(snapshot => ({
+            cameraId: snapshot.cameraId,
+            cameraName: snapshot.cameraName,
+            filename: snapshot.filename,
+            fullPath: snapshot.path,
+            success: true
+        }));
+
+        // Perform sequential AI analysis
+        const analysisResults = await aiService.analyzeSnapshotsSequentially(snapshotsForAnalysis);
+
+        // Update patrol with analysis results
+        patrols[patrolIndex].analysisResults = analysisResults;
+        patrols[patrolIndex].status = 'analyzed';
+        patrols[patrolIndex].analyzedAt = new Date().toISOString();
+
+        // Save updated patrol
+        if (writePatrols(patrols)) {
+            const successfulAnalyses = analysisResults.filter(r => r.success).length;
+
+            console.log(`🎉 Phase 2.3 AI analysis completed: ${successfulAnalyses}/${analysisResults.length} successful`);
+
+            res.json({
+                success: true,
+                message: `AI analysis completed: ${successfulAnalyses}/${analysisResults.length} cameras analyzed successfully`,
+                patrol: patrols[patrolIndex],
+                analysisResults: analysisResults,
+                summary: {
+                    total: analysisResults.length,
+                    successful: successfulAnalyses,
+                    failed: analysisResults.length - successfulAnalyses
+                }
+            });
+        } else {
+            res.status(500).json({
+                success: false,
+                error: 'Failed to save analysis results'
+            });
+        }
+
+    } catch (error) {
+        console.error('Error during AI analysis:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to analyze snapshots: ' + error.message
+        });
+    }
+});
+
+// POST /api/patrols/:id/execute - Mark patrol for execution (Phase 2.2+)
+router.post('/:id/execute', (req, res) => {
+    try {
+        const patrolId = req.params.id;
+        const patrols = readPatrols();
+        const patrolIndex = patrols.findIndex(p => p.id === patrolId);
+
+        if (patrolIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                error: 'Patrol not found'
+            });
+        }
+
+        // For now, just mark as executed (will be enhanced in future phases)
+        patrols[patrolIndex].status = 'executed';
+        patrols[patrolIndex].lastExecuted = new Date().toISOString();
+
+        if (writePatrols(patrols)) {
+            res.json({
+                success: true,
+                message: 'Patrol execution initiated (Phase 2.1 - Mock execution)',
+                patrol: patrols[patrolIndex]
+            });
+        } else {
+            res.status(500).json({
+                success: false,
+                error: 'Failed to update patrol execution status'
+            });
+        }
+    } catch (error) {
+        console.error('Error executing patrol:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to execute patrol'
+        });
+    }
+});
+
+module.exports = router;

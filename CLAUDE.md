@@ -71,18 +71,23 @@ The system uses a sophisticated MJPEG streaming pipeline:
 ### Directory Structure
 ```
 server/
-├── server.js              # Main Express server (port 3009)
+├── server.js                    # Main Express server (port 3009)
 ├── routes/
-│   └── stream.js          # MJPEG streaming endpoints
+│   ├── stream.js               # MJPEG streaming endpoints
+│   ├── patrolManagement.js     # Patrol CRUD and snapshot capture API
+│   └── snapshots.js            # Snapshot serving endpoints
 ├── services/
-│   └── mjpegStreamer.js   # Core streaming service with JPEGFrameParser
+│   ├── mjpegStreamer.js        # Core streaming service with JPEGFrameParser
+│   ├── snapshotService.js      # ISAPI snapshot capture using curl/digest auth
+│   └── aiService.js            # AI analysis integration (OpenWebUI)
 ├── public/
-│   ├── index.html         # TALOS interface
-│   ├── css/styles.css     # UI styling
-│   └── js/liveView.js     # Frontend camera management
+│   ├── index.html              # TALOS interface with dual navigation
+│   ├── css/styles.css          # UI styling for both Live View and Patrol
+│   ├── js/liveView.js          # Frontend camera management for streaming
+│   └── js/patrolManagement.js  # Patrol CRUD, capture UI, and analysis workflow
 └── data/
-    ├── snapshots/         # Patrol image storage
-    └── patrols.json       # Patrol data (Phase 2)
+    ├── snapshots/              # Captured patrol images (.jpg files)
+    └── patrols.json            # Patrol template storage
 ```
 
 ## Development Phases
@@ -93,11 +98,23 @@ server/
 - Real-time status monitoring
 - Production-ready with actual RTSP cameras
 
-### Phase 2: Patrol Functionality (IN PROGRESS)
-Key files to implement:
-- `/server/routes/patrol.js` - Patrol API endpoints
-- `/server/services/snapshotService.js` - Image capture
-- `/server/services/aiService.js` - OpenWebUI integration (gpt.alvamitra.com)
+### Phase 2: Patrol Functionality (IN PROGRESS - 2/5 Complete)
+
+**Completed Components (Phase 2.1 & 2.2)**:
+- `/server/routes/patrolManagement.js` - Full CRUD API for patrol templates + snapshot capture
+- `/server/routes/snapshots.js` - Serves captured patrol images with security validation
+- `/server/services/snapshotService.js` - ISAPI snapshot capture using curl with digest authentication
+- `/server/public/js/patrolManagement.js` - Complete patrol management UI with snapshot capture modal
+
+**Key Implementation Details**:
+- **Snapshot Capture**: Uses ISAPI endpoints `http://admin:cctv1234!@192.168.12.120/ISAPI/Streaming/channels/[101|201|301|401]/picture`
+- **Authentication**: Digest authentication via curl (not Basic auth)
+- **File Storage**: Snapshots saved as `patrol-{uuid}-camera{1-4}-{timestamp}.jpg` in `/server/data/snapshots/`
+- **UI Pattern**: Modal-based capture workflow with real-time status indicators
+
+**Next Phase (2.3-2.5)**:
+- `/server/services/aiService.js` - Sequential AI image analysis using OpenWebUI
+- AI checklist generation and patrol execution workflow
 
 ## Critical Technical Notes
 
@@ -108,10 +125,17 @@ Key files to implement:
 - **CSS Video Display**: Use `object-fit: contain` to prevent video cropping
 
 ### Camera Configuration Mapping
-1. Camera 1: Main Entrance (Channel 101)
-2. Camera 2: Parking Lot (Channel 201)
-3. Camera 3: Back Exit (Channel 301)
-4. Camera 4: Office Area (Channel 401)
+1. Camera 1: Main Entrance (Channel 101) - `http://192.168.12.120/ISAPI/Streaming/channels/101/picture`
+2. Camera 2: Parking Lot (Channel 201) - `http://192.168.12.120/ISAPI/Streaming/channels/201/picture`
+3. Camera 3: Back Exit (Channel 301) - `http://192.168.12.120/ISAPI/Streaming/channels/301/picture`
+4. Camera 4: Office Area (Channel 401) - `http://192.168.12.120/ISAPI/Streaming/channels/401/picture`
+
+### Patrol Snapshot Implementation
+- **ISAPI Authentication**: Must use digest authentication (not Basic auth)
+- **Curl Implementation**: Uses `--digest -u admin:cctv1234!` for proper authentication
+- **File Naming**: `patrol-{uuid}-camera{1-4}-{ISO-timestamp}.jpg`
+- **Security Validation**: Regex pattern matching prevents directory traversal attacks
+- **Error Handling**: 401 errors indicate authentication issues, 404 means camera offline
 
 ### Error Handling Patterns
 - Auto-restart FFmpeg processes when clients reconnect
@@ -126,4 +150,19 @@ Key files to implement:
 - `/docs/development_guide_mjpeg_multiple.md` - Technical streaming implementation guide
 - `/examples/` - UI reference mockups
 
-This system is production-ready for Phase 1 (Live View) and successfully tested with real RTSP cameras on the 192.168.12.120 network.
+## Current Production Status
+
+**Phase 1 (Live View)**: ✅ **PRODUCTION READY**
+- Successfully streams from all 4 RTSP cameras on 192.168.12.120 network
+- TALOS interface with 2x2 camera grid fully functional
+- Auto-retry and error handling working correctly
+
+**Phase 2.1 & 2.2 (Patrol Management + Snapshot Capture)**: ✅ **PRODUCTION READY**
+- Complete CRUD operations for patrol templates
+- ISAPI snapshot capture from all 4 cameras with digest authentication
+- Modal-based UI with real-time status indicators and image display
+- Proper file validation and security measures implemented
+
+**Phase 2.3-2.5 (AI Analysis)**: 🔄 **IN DEVELOPMENT**
+- Next step: Implement sequential AI image analysis using OpenWebUI API
+- AI service configuration already available in `/config` file

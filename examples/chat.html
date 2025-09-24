@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Chat</title>
+</head>
+<body>
+    <div id="chat-container">
+        <div id="messages"></div>
+        <input type="text" id="messageInput" placeholder="Type your message..." />
+        <input type="file" id="imageInput" accept="image/*" />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        const API_URL = 'https://gpt.alvamitra.com/api';
+        const API_KEY = 'sk-d88c28a392384b459d1144c0eec32be2';
+        const AI_MODEL = 'gemma3:latest';
+
+        function convertImageToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const imageInput = document.getElementById('imageInput');
+            const message = input.value.trim();
+
+            if (!message && !imageInput.files[0]) return;
+
+            // Prepare message content
+            let messageContent;
+            if (imageInput.files[0]) {
+                const base64Image = await convertImageToBase64(imageInput.files[0]);
+                messageContent = [
+                    {
+                        type: "text",
+                        text: message || "What's in this image?"
+                    },
+                    {
+                        type: "image_url",
+                        image_url: {
+                            url: `data:image/jpeg;base64,${base64Image}`
+                        }
+                    }
+                ];
+                addMessage('user', message + ' [Image attached]');
+            } else {
+                messageContent = message;
+                addMessage('user', message);
+            }
+
+            input.value = '';
+            imageInput.value = '';
+
+            // Add loading message
+            const loadingDiv = addMessage('assistant', 'Typing...');
+
+            try {
+                const response = await fetch(`${API_URL}/chat/completions`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${API_KEY}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: AI_MODEL,
+                        messages: [
+                            {
+                                role: 'user',
+                                content: messageContent
+                            }
+                        ]
+                    })
+                });
+
+                const data = await response.json();
+
+                // Remove loading message
+                loadingDiv.remove();
+
+                if (data.choices && data.choices[0] && data.choices[0].message) {
+                    addMessage('assistant', data.choices[0].message.content);
+                } else {
+                    addMessage('assistant', 'Error: Invalid response format');
+                }
+            } catch (error) {
+                loadingDiv.remove();
+                addMessage('assistant', 'Error: ' + error.message);
+            }
+        }
+
+        function addMessage(role, content) {
+            const messagesDiv = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.innerHTML = `<strong>${role}:</strong> ${content}`;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            return messageDiv;
+        }
+
+        // Send message on Enter key
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

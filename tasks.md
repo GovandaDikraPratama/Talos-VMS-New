@@ -35,102 +35,92 @@ Simple CCTV Patrol Prototype with Live View and AI-powered Auto Patrol functiona
 - **Error Handling**: Auto-retry logic and connection management
 - **Production Ready**: Successfully tested with actual 192.168.12.120 footage
 
-## Phase 2: Add Patrol API (READY TO START)
-**Status**: Current Priority - Live View foundation completed, ready for patrol features
-**Focus**: Create patrol functionality with snapshot capture
+## Phase 2: Patrol Functionality (COMPLETE REDESIGN)
+**Status**: REDESIGNED - Previous patrol work marked as **OBSOLETE**
+**Focus**: Complete 5-phase patrol workflow with proper template management
 
-### Backend Tasks
-- [ ] Create `/server/routes/patrol.js` - Patrol API endpoints
-  - `POST /api/patrol/create` - Create and execute patrol
-  - `GET /api/patrol/results/:id` - Get patrol results
-  - `GET /api/patrol/list` - List all patrols
-- [ ] Create `/server/services/snapshotService.js` - Image capture service
-  - Capture image from camera stream
-  - Save to `/data/snapshots/`
-  - Return image path for AI analysis
-- [ ] Create `/server/services/aiService.js` - OpenWebUI integration
-  - Send image to OpenWebUI Custom Models (patrol-ai)
-  - Return security analysis
-  - Implement security assessment prompt
+### **Phase 2.1: Patrol Data Table & CRUD**
+**Status**: **COMPLETED ✅**
+- [x] Create separate patrol management page (not on live view to save resources)
+- [x] Implement simple CRUD operations for patrol templates
+- [x] Build basic data table showing existing patrols
+- [x] Add "Create New Patrol" functionality
+- [x] Ensure proper separation from live view resources
 
-### Frontend Tasks
-- [ ] Create `/server/public/js/patrol.js` - Frontend patrol functionality
-- [ ] Build patrol creation page with simple form
-  - Patrol Name input field
-  - Description text area
-  - "Start Patrol Now" button
-- [ ] Implement patrol execution flow
-- [ ] Add navigation between Live View and Patrol pages
+### **Phase 2.2: Snapshot Capture**
+**Status**: **COMPLETED ✅**
+- [x] Implement snapshot capture when creating patrol
+- [x] Use HTTP endpoint: `http://admin:cctv1234!@192.168.12.120/ISAPI/Streaming/channels/[101|201|301|401]/picture`
+- [x] Capture snapshots from all 4 CCTVs using digest authentication
+- [x] Display captured images in frontend with proper status indicators
+- [x] Handle capture errors gracefully with retry functionality
+- [x] Fixed UI bug where Camera 4 status remained stuck on "CAPTURING..."
 
-### Dependencies
-- [ ] Install required packages:
-  - `axios: ^1.6.0` - for HTTP requests to OpenWebUI API
-  - `multer: ^1.4.4` - for file uploads
-  - `uuid: ^9.0.0` - for patrol IDs
+### **Phase 2.3: Sequential AI Image Analysis**
+**Status**: **PENDING**
+- [ ] Upload each snapshot to AI LLM sequentially
+- [ ] AI analyzes and describes each image: "This image shows..."
+- [ ] Display analysis results for each CCTV in frontend
+- [ ] Process CCTV1 → CCTV2 → CCTV3 → CCTV4 with visual feedback
+- [ ] Show loading states during sequential processing
 
-### Success Criteria
-- [ ] Patrol page with simple form (Name + Description)
-- [ ] "Start Patrol Now" button works
-- [ ] Takes snapshots from all 4 cameras simultaneously
-- [ ] Basic patrol creation and execution flow works
+### **Phase 2.4: AI Checklist Generation**
+**Status**: **PENDING**
+- [ ] Based on all 4 analyzed images, generate security checklist recommendations
+- [ ] Allow user to modify/remove checklist items
+- [ ] Save patrol template with approved checklist
+- [ ] Ensure checklist items are actionable and specific
 
-## Phase 3: AI Analysis & Results Display
-**Focus**: Complete the patrol workflow with AI insights
+### **Phase 2.5: Execute Patrol**
+**Status**: **PENDING**
+- [ ] Select existing patrol from data table
+- [ ] Capture fresh snapshots from all 4 CCTVs
+- [ ] Analyze images against the saved checklist using AI
+- [ ] Mark checklist items as passed/failed based on analysis
+- [ ] Display results with clear pass/fail indicators
 
-### AI Integration Tasks
-- [ ] Configure OpenWebUI Custom Models (patrol-ai) integration
-- [ ] Implement security analysis prompt:
-  ```
-  Analyze this security camera image and report:
-  1. Any people or vehicles visible
-  2. Any suspicious activity or security concerns
-  3. Overall safety assessment (Safe/Attention Required/Alert)
-  4. Brief description of what you see
-  ```
-- [ ] Process 4 camera snapshots through AI analysis
-- [ ] Generate overall patrol status assessment
+### **Files to Delete (Existing Garbage)**
+- [ ] `/server/public/js/patrol.js` - Complete rewrite needed
+- [ ] `/server/routes/patrol.js` - Complete rewrite needed
+- [ ] Any existing patrol-related HTML sections - Complete rewrite needed
 
-### Results Display Tasks
-- [ ] Create patrol results page layout
-- [ ] Display patrol metadata (timestamp, name, description)
-- [ ] Show 4 captured images with individual AI analysis
-- [ ] Implement overall status indicator (Safe/Attention/Alert)
-- [ ] Add navigation back to patrol creation
+### **Key Requirements**
+- Separate page for patrol management (don't waste live view resources)
+- Sequential processing with visual feedback
+- User can modify AI-generated checklists
+- Proper CRUD for patrol templates
+- Execute patrols against saved checklists
 
-### Data Storage Tasks
-- [ ] Create `/data/snapshots/` directory structure
-- [ ] Implement `/data/patrols.json` simple storage
-- [ ] Store patrol metadata and results
-- [ ] Organize snapshot files by patrol ID and timestamp
+### **Success Criteria**
+- [ ] Complete 5-phase patrol workflow implemented
+- [ ] Patrol templates can be created, modified, and executed
+- [ ] AI analysis works sequentially with visual feedback
+- [ ] Users can customize generated checklists
+- [ ] Patrol execution shows clear pass/fail results
 
-### Success Criteria
-- [ ] AI analyzes each snapshot successfully
-- [ ] Shows results with images + analysis text
-- [ ] Overall patrol status displayed clearly
-- [ ] Patrol history accessible through simple storage
-
-## Phase 4: UI Polish & Integration
+## Phase 3: UI Polish & Integration
+**Status**: **PENDING** - Awaits completion of Phase 2 redesign
 **Focus**: Complete TALOS interface and user experience
 
 ### Interface Tasks
-- [ ] Implement TALOS branding and clean sidebar
-- [ ] Ensure responsive 2x2 camera grid layout
-- [ ] Polish patrol creation and results pages
-- [ ] Add proper error handling and loading states
+- [ ] Polish patrol management interface with clean design
+- [ ] Ensure responsive patrol data table layout
+- [ ] Add proper error handling and loading states for all 5 patrol phases
+- [ ] Implement smooth transitions between patrol phases
 - [ ] Test complete user workflow
 
 ### Final Integration Tasks
-- [ ] End-to-end testing of complete patrol workflow
-- [ ] Verify all API endpoints work correctly
+- [ ] End-to-end testing of complete 5-phase patrol workflow
+- [ ] Verify all patrol API endpoints work correctly
 - [ ] Test error scenarios and edge cases
-- [ ] Performance testing with multiple patrols
+- [ ] Performance testing with multiple patrol templates
 - [ ] Documentation updates
 
 ### Success Criteria
-- [ ] Complete working prototype with all features
-- [ ] Clean, professional TALOS interface
-- [ ] Reliable patrol creation and execution
-- [ ] Clear, actionable AI analysis results
+- [ ] Complete working patrol system with 5-phase workflow
+- [ ] Clean, professional patrol management interface
+- [ ] Reliable patrol template creation and execution
+- [ ] Clear, actionable AI analysis and checklist results
 - [ ] Stable system ready for demonstration
 
 ## Technical Architecture Summary
@@ -155,15 +145,21 @@ Simple CCTV Patrol Prototype with Live View and AI-powered Auto Patrol functiona
 
 ## Current Status
 - **Phase 1**: ✅ COMPLETED - Live View fully implemented and tested
-- **Phase 2**: 🔄 READY TO START - Foundation complete, can begin patrol features
-- **Phase 3**: ⏳ Pending Phases 1-2 completion and OpenWebUI API setup
-- **Phase 4**: ⏳ Final integration and testing
+- **Phase 2**: 🔄 IN PROGRESS - Complete 5-phase patrol workflow approach
+  - **Phase 2.1**: ✅ COMPLETED - Patrol Data Table & CRUD
+  - **Phase 2.2**: ✅ COMPLETED - Snapshot Capture
+  - **Phase 2.3**: ⏳ PENDING - Sequential AI Image Analysis
+  - **Phase 2.4**: ⏳ PENDING - AI Checklist Generation
+  - **Phase 2.5**: ⏳ PENDING - Execute Patrol
+- **Phase 3**: ⏳ PENDING - UI Polish & Integration (awaits Phase 2 completion)
 
 ## Next Immediate Steps
 1. ✅ Create server/ directory structure and main server.js
 2. ✅ Implement MJPEG streaming infrastructure from scratch
 3. ✅ Build TALOS frontend interface (HTML/CSS/JS)
 4. ✅ Create 2x2 camera grid Live View functionality
-5. 🔄 **NEXT**: Begin Phase 2 - Implement patrol API endpoints
-6. 🔄 **NEXT**: Create snapshot service for image capture
-7. ⏳ Set up OpenWebUI API configuration (https://gpt.alvamitra.com/api) for AI analysis features
+5. ✅ **COMPLETED**: Delete existing patrol garbage files (patrol.js, patrol routes, HTML sections)
+6. ✅ **COMPLETED**: Phase 2.1 - Create separate patrol management page with CRUD
+7. ✅ **COMPLETED**: Phase 2.2 - Snapshot capture using ISAPI endpoints with digest auth
+8. ⏳ Continue through Phase 2.3-2.5 - Sequential AI analysis and checklist workflow
+9. ⏳ Set up OpenWebUI API configuration (https://gpt.alvamitra.com/api) for AI analysis features
