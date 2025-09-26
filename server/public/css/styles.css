@@ -2898,3 +2898,91 @@ body {
     font-size: 13px;
     color: #95a5a6;
 }
+
+/* Enhanced Sequential Progress Animations */
+.camera-status {
+    transition: all 0.3s ease;
+}
+
+.analysis-processing {
+    animation: fadeIn 0.3s ease;
+}
+
+.camera-status.processing {
+    animation: pulse 1.5s infinite;
+}
+
+.analysis-waiting {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.analysis-completed {
+    animation: fadeInSuccess 0.5s ease;
+}
+
+.analysis-failed {
+    animation: fadeInError 0.5s ease;
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInSuccess {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+        background: rgba(40, 167, 69, 0.1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        background: rgba(40, 167, 69, 0.1);
+    }
+}
+
+@keyframes fadeInError {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+        background: rgba(220, 53, 69, 0.1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        background: rgba(220, 53, 69, 0.1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.02);
+        opacity: 0.8;
+    }
+}
+
+/* Enhanced Processing Spinner */
+.processing-spinner {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+    font-size: 16px;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

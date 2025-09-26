@@ -151,7 +151,10 @@ class AIService {
                 });
             }
 
-            // No delay - process as fast as possible like chat.html
+            // Add delay between cameras for UI visibility
+            if (i < snapshots.length - 1) {
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
         }
 
         // Mark analysis session as completed
@@ -278,6 +281,8 @@ class AIService {
                     status: 'Preparing image for upload...',
                     elapsedTime: Date.now() - timings.startTime
                 });
+                // Add delay for UI visibility
+                await new Promise(resolve => setTimeout(resolve, 500));
             }
 
             // Check if image file exists
@@ -395,6 +400,8 @@ class AIService {
                             elapsedTime: timings.totalTime,
                             completed: true
                         });
+                        // Add delay for UI visibility before moving to next camera
+                        await new Promise(resolve => setTimeout(resolve, 300));
                     }
 
                     return {

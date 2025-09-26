@@ -108,5 +108,60 @@
     ],
     "checklist": [],
     "lastExecuted": null
+  },
+  {
+    "id": "e960de3f-53f2-491d-82e1-f153fda94c09",
+    "name": "tata",
+    "description": "",
+    "created": "2025-09-26T17:56:18.260Z",
+    "status": "analyzed",
+    "snapshots": [
+      {
+        "cameraId": 1,
+        "cameraName": "Main Entrance",
+        "success": true,
+        "timestamp": "2025-09-26T17:56:18.844Z",
+        "error": null,
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera1-2025-09-26T17-56-18-266Z.jpg",
+        "url": "/api/snapshots/patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera1-2025-09-26T17-56-18-266Z.jpg",
+        "filename": "patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera1-2025-09-26T17-56-18-266Z.jpg",
+        "size": 28146
+      },
+      {
+        "cameraId": 2,
+        "cameraName": "Parking Lot",
+        "success": true,
+        "timestamp": "2025-09-26T17:56:18.844Z",
+        "error": null,
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera2-2025-09-26T17-56-18-266Z.jpg",
+        "url": "/api/snapshots/patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera2-2025-09-26T17-56-18-266Z.jpg",
+        "filename": "patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera2-2025-09-26T17-56-18-266Z.jpg",
+        "size": 15370
+      },
+      {
+        "cameraId": 3,
+        "cameraName": "Back Exit",
+        "success": true,
+        "timestamp": "2025-09-26T17:56:18.844Z",
+        "error": null,
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera3-2025-09-26T17-56-18-266Z.jpg",
+        "url": "/api/snapshots/patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera3-2025-09-26T17-56-18-266Z.jpg",
+        "filename": "patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera3-2025-09-26T17-56-18-266Z.jpg",
+        "size": 15034
+      },
+      {
+        "cameraId": 4,
+        "cameraName": "Office Area",
+        "success": true,
+        "timestamp": "2025-09-26T17:56:18.844Z",
+        "error": null,
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera4-2025-09-26T17-56-18-266Z.jpg",
+        "url": "/api/snapshots/patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera4-2025-09-26T17-56-18-266Z.jpg",
+        "filename": "patrol-e960de3f-53f2-491d-82e1-f153fda94c09-camera4-2025-09-26T17-56-18-266Z.jpg",
+        "size": 14758
+      }
+    ],
+    "checklist": [],
+    "lastExecuted": null
   }
 ]
