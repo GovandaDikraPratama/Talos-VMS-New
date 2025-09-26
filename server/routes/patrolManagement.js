@@ -486,8 +486,8 @@ router.post('/:id/analyze-snapshots', async (req, res) => {
             success: true
         }));
 
-        // Perform sequential AI analysis
-        const analysisResults = await aiService.analyzeSnapshotsSequentially(snapshotsForAnalysis);
+        // Perform sequential AI analysis with patrol ID for progress tracking
+        const analysisResults = await aiService.analyzeSnapshotsSequentially(snapshotsForAnalysis, patrolId);
 
         // Update patrol with analysis results
         patrols[patrolIndex].analysisResults = analysisResults;
@@ -562,6 +562,43 @@ router.post('/:id/execute', (req, res) => {
         res.status(500).json({
             success: false,
             error: 'Failed to execute patrol'
+        });
+    }
+});
+
+// GET /api/patrols/:id/analysis-progress - Get current AI analysis progress
+router.get('/:id/analysis-progress', (req, res) => {
+    try {
+        const patrolId = req.params.id;
+
+        // Get progress from AI service
+        const progress = aiService.getAnalysisProgress(patrolId);
+
+        if (!progress) {
+            return res.json({
+                success: false,
+                message: 'No analysis in progress for this patrol'
+            });
+        }
+
+        res.json({
+            success: true,
+            progress: {
+                currentSnapshot: progress.currentSnapshot,
+                totalSnapshots: progress.totalSnapshots,
+                currentStep: progress.currentStep,
+                totalSteps: progress.totalSteps,
+                status: progress.status,
+                elapsedTime: Math.floor(progress.elapsedTime / 1000), // Return seconds
+                completed: progress.completed
+            }
+        });
+
+    } catch (error) {
+        console.error('Error getting analysis progress:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to get analysis progress'
         });
     }
 });

@@ -25,6 +25,7 @@
     "multer": "^1.4.4",
     "node-abort-controller": "^3.1.1",
     "node-fetch": "^3.3.2",
+    "sharp": "^0.34.4",
     "uuid": "^9.0.0"
   },
   "devDependencies": {

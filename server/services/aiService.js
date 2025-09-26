@@ -1,28 +1,44 @@
 const fs = require('fs');
+const sharp = require('sharp');
+const path = require('path');
+
+// Import fetch for Node.js (available in Node 18+, or use node-fetch for older versions)
+const fetch = globalThis.fetch || require('node-fetch');
 
 /**
  * AI Service for Phase 2.3: Sequential AI Image Analysis
- * Uses the working method from ai-test.html for sequential image analysis
+ * Optimized version with image compression and performance enhancements
  */
 class AIService {
     constructor() {
-        // Use exact configuration from working ai-test.html
-        // Use exact configuration from working chat.html
+        // Use exact configuration from working ai-test.html and chat.html
         this.API_URL = 'https://gpt.alvamitra.com/api';
         this.API_KEY = 'sk-d88c28a392384b459d1144c0eec32be2';
         this.AI_MODEL = 'gemma3:latest';
+
+        // Performance configuration
+        this.REQUEST_TIMEOUT = 120000; // 2 minutes timeout
+        this.MAX_IMAGE_WIDTH = 1920;   // Max width for compression
+        this.MAX_IMAGE_HEIGHT = 1080;  // Max height for compression
+        this.JPEG_QUALITY = 80;        // Compression quality
+        this.MAX_FILE_SIZE_MB = 10;    // Maximum file size before compression
+
         // Security-focused prompt for patrol analysis
         this.SECURITY_ANALYSIS_PROMPT = 'Analyze this security camera image for potential security concerns, suspicious activities, or safety issues. Provide a brief security assessment.';
 
-        console.log('🤖 AI Service initialized for Phase 2.3 Sequential Analysis');
+        // Progress tracking for current analysis session
+        this.currentAnalysis = null;
+
+        console.log('🤖 AI Service initialized for Phase 2.3 Sequential Analysis (Optimized)');
     }
 
     /**
      * Phase 2.3: Analyze snapshots sequentially for patrol management (testing with Camera 1 only)
      * @param {Array} snapshots - Array of snapshot objects with {cameraId, filename, fullPath, cameraName}
+     * @param {string} patrolId - Patrol ID for progress tracking
      * @returns {Promise<Array>} Array of analysis results
      */
-    async analyzeSnapshotsSequentially(snapshots) {
+    async analyzeSnapshotsSequentially(snapshots, patrolId) {
         const results = [];
 
         // For testing Phase 2.3, filter to Camera 1 only
@@ -35,11 +51,28 @@ class AIService {
             return [];
         }
 
+        // Initialize progress tracking for this analysis session
+        this.currentAnalysis = {
+            patrolId: patrolId,
+            totalSnapshots: camera1Snapshots.length,
+            currentSnapshot: 0,
+            currentStep: 1,
+            totalSteps: 3,
+            status: 'Starting analysis...',
+            startTime: Date.now(),
+            elapsedTime: 0,
+            completed: false
+        };
+
         for (let i = 0; i < camera1Snapshots.length; i++) {
             const snapshot = camera1Snapshots[i];
             const cameraName = `${snapshot.cameraName} (Camera ${snapshot.cameraId})`;
 
             console.log(`📋 Processing ${i + 1}/${camera1Snapshots.length}: ${cameraName}`);
+
+            // Update progress tracking
+            this.currentAnalysis.currentSnapshot = i + 1;
+            this.currentAnalysis.elapsedTime = Date.now() - this.currentAnalysis.startTime;
 
             if (!snapshot.success) {
                 // Handle failed snapshot
@@ -55,7 +88,17 @@ class AIService {
                 continue;
             }
 
-            const result = await this.analyzeImage(snapshot.fullPath, cameraName);
+            // Create progress callback for this specific image analysis
+            const progressCallback = (progress) => {
+                this.currentAnalysis.currentStep = progress.step;
+                this.currentAnalysis.status = progress.status;
+                this.currentAnalysis.elapsedTime = Date.now() - this.currentAnalysis.startTime;
+                if (progress.completed) {
+                    this.currentAnalysis.completed = progress.completed;
+                }
+            };
+
+            const result = await this.analyzeImage(snapshot.fullPath, cameraName, progressCallback);
             results.push({
                 ...result,
                 cameraId: snapshot.cameraId,
@@ -68,96 +111,313 @@ class AIService {
             // No delay - process as fast as possible like chat.html
         }
 
+        // Mark analysis session as completed
+        this.currentAnalysis.completed = true;
+        this.currentAnalysis.status = 'Analysis completed!';
+        this.currentAnalysis.elapsedTime = Date.now() - this.currentAnalysis.startTime;
+
         console.log(`🎉 Phase 2.3 sequential AI analysis completed for Channel 1 (${results.length} results)`);
         return results;
     }
 
     /**
-     * Analyze a single image with AI and generate JSON checklist (Phase 2.3)
+     * Get current analysis progress
+     * @param {string} patrolId - Patrol ID to check progress for
+     * @returns {Object|null} Progress information or null if no analysis running
+     */
+    getAnalysisProgress(patrolId) {
+        if (!this.currentAnalysis || this.currentAnalysis.patrolId !== patrolId) {
+            return null;
+        }
+        return {
+            ...this.currentAnalysis,
+            elapsedTime: Date.now() - this.currentAnalysis.startTime
+        };
+    }
+
+    /**
+     * Compress image for faster AI processing
+     * @param {string} imagePath - Original image path
+     * @returns {Promise<Object>} Compressed image info {path, size, originalSize}
+     */
+    async compressImage(imagePath) {
+        try {
+            const originalStats = fs.statSync(imagePath);
+            const originalSizeMB = originalStats.size / (1024 * 1024);
+            
+            console.log(`📏 Original image size: ${originalSizeMB.toFixed(2)}MB`);
+            
+            // Skip compression if image is already small
+            if (originalSizeMB <= 2) {
+                console.log('🔄 Image already optimized, skipping compression');
+                return {
+                    path: imagePath,
+                    size: originalStats.size,
+                    originalSize: originalStats.size,
+                    compressed: false
+                };
+            }
+            
+            // Create compressed image path
+            const parsedPath = path.parse(imagePath);
+            const compressedPath = path.join(parsedPath.dir, `${parsedPath.name}.compressed${parsedPath.ext}`);
+            
+            // Compress image using sharp
+            await sharp(imagePath)
+                .resize(this.MAX_IMAGE_WIDTH, this.MAX_IMAGE_HEIGHT, {
+                    fit: 'inside',
+                    withoutEnlargement: true
+                })
+                .jpeg({
+                    quality: this.JPEG_QUALITY,
+                    progressive: true
+                })
+                .toFile(compressedPath);
+            
+            const compressedStats = fs.statSync(compressedPath);
+            const compressedSizeMB = compressedStats.size / (1024 * 1024);
+            const compressionRatio = ((originalStats.size - compressedStats.size) / originalStats.size * 100).toFixed(1);
+            
+            console.log(`�� Image compressed: ${originalSizeMB.toFixed(2)}MB → ${compressedSizeMB.toFixed(2)}MB (${compressionRatio}% reduction)`);
+            
+            return {
+                path: compressedPath,
+                size: compressedStats.size,
+                originalSize: originalStats.size,
+                compressed: true,
+                compressionRatio
+            };
+            
+        } catch (error) {
+            console.warn(`⚠️ Image compression failed, using original: ${error.message}`);
+            const originalStats = fs.statSync(imagePath);
+            return {
+                path: imagePath,
+                size: originalStats.size,
+                originalSize: originalStats.size,
+                compressed: false,
+                error: error.message
+            };
+        }
+    }
+
+    /**
+     * Analyze a single image with AI and generate JSON checklist (Phase 2.3 - Optimized)
      * @param {string} imagePath - Path to the image file
      * @param {string} cameraName - Name of the camera for context
+     * @param {Object} progressCallback - Optional callback for progress updates
      * @returns {Promise<Object>} Analysis result with JSON checklist
      */
-    async analyzeImage(imagePath, cameraName) {
+    async analyzeImage(imagePath, cameraName, progressCallback = null) {
+        let compressedImageInfo = null;
+
+        // Initialize timing tracking
+        const timings = {
+            startTime: Date.now(),
+            uploadStart: Date.now(),
+            uploadEnd: null,
+            llmRequestStart: null,
+            llmResponseEnd: null,
+            totalTime: null
+        };
+
         try {
-            console.log(`🔍 Starting AI checklist generation for ${cameraName}: ${imagePath}`);
+            console.log(`🔍 Starting optimized AI analysis for ${cameraName}: ${imagePath}`);
+
+            // Report progress: Step 1 - Image preparation
+            if (progressCallback) {
+                progressCallback({
+                    step: 1,
+                    totalSteps: 3,
+                    status: 'Preparing image for upload...',
+                    elapsedTime: Date.now() - timings.startTime
+                });
+            }
 
             // Check if image file exists
             if (!fs.existsSync(imagePath)) {
                 throw new Error(`Image file not found: ${imagePath}`);
             }
 
-            // Read and convert image to base64
-            const imageBuffer = fs.readFileSync(imagePath);
+            // Check file size and compress if needed
+            const originalStats = fs.statSync(imagePath);
+            const fileSizeMB = originalStats.size / (1024 * 1024);
+
+            if (fileSizeMB > this.MAX_FILE_SIZE_MB) {
+                throw new Error(`Image file too large: ${fileSizeMB.toFixed(2)}MB (max: ${this.MAX_FILE_SIZE_MB}MB)`);
+            }
+
+            // Compress image for faster processing
+            compressedImageInfo = await this.compressImage(imagePath);
+
+            // Read and convert compressed image to base64
+            const imageBuffer = fs.readFileSync(compressedImageInfo.path);
             const base64Image = imageBuffer.toString('base64');
 
-            console.log(`📸 Image loaded and converted to base64 (${Math.round(base64Image.length / 1024)}KB)`);
+            console.log(`📸 Image prepared for AI analysis (${Math.round(base64Image.length / 1024)}KB base64)`);
 
-            // No timeout - let it run as fast as chat.html
+            // Mark upload completion
+            timings.uploadEnd = Date.now();
 
-            // Send request using EXACT same method as chat.html
-            const aiResponse = await fetch(`${this.AI_URL}/chat/completions`, {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${this.API_KEY}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    model: this.AI_MODEL,
-                    messages: [
-                        {
-                            role: 'user',
-                            content: [
-                                {
-                                    type: "text",
-                                    text: this.SECURITY_ANALYSIS_PROMPT
-                                },
-                                {
-                                    type: "image_url",
-                                    image_url: {
-                                        url: `data:image/jpeg;base64,${base64Image}`
+            // Report progress: Step 2 - Sending to LLM
+            if (progressCallback) {
+                progressCallback({
+                    step: 2,
+                    totalSteps: 3,
+                    status: 'Waiting for LLM response...',
+                    elapsedTime: Date.now() - timings.startTime
+                });
+            }
+
+            // Set up timeout control like ai-test.html
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), this.REQUEST_TIMEOUT);
+
+            timings.llmRequestStart = Date.now();
+
+            try {
+                // Debug API URL
+                console.log(`🌐 API URL: ${this.API_URL}`);
+                const apiUrl = `${this.API_URL}/chat/completions`;
+                console.log(`🌐 Full API URL: ${apiUrl}`);
+                
+                // Send request using optimized method matching chat.html
+                const aiResponse = await fetch(apiUrl, {
+                    method: 'POST',
+                    signal: controller.signal,
+                    headers: {
+                        'Authorization': `Bearer ${this.API_KEY}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: this.AI_MODEL,
+                        messages: [
+                            {
+                                role: 'user',
+                                content: [
+                                    {
+                                        type: "text",
+                                        text: this.SECURITY_ANALYSIS_PROMPT
+                                    },
+                                    {
+                                        type: "image_url",
+                                        image_url: {
+                                            url: `data:image/jpeg;base64,${base64Image}`
+                                        }
                                     }
-                                }
-                            ]
+                                ]
+                            }
+                        ],
+                        max_tokens: 1000,
+                        temperature: 0.1
+                    })
+                });
+
+                clearTimeout(timeoutId);
+                timings.llmResponseEnd = Date.now();
+
+                // Report progress: Step 3 - Processing response
+                if (progressCallback) {
+                    progressCallback({
+                        step: 3,
+                        totalSteps: 3,
+                        status: 'Processing AI response...',
+                        elapsedTime: Date.now() - timings.startTime
+                    });
+                }
+
+                if (!aiResponse.ok) {
+                    const errorText = await aiResponse.text();
+                    throw new Error(`AI API Error: ${aiResponse.status} ${aiResponse.statusText}\nResponse: ${errorText}`);
+                }
+
+                const data = await aiResponse.json();
+
+                if (data.choices && data.choices[0] && data.choices[0].message) {
+                    const analysisText = data.choices[0].message.content;
+                    console.log(`🤖 AI analysis completed for ${cameraName}`);
+
+                    // Calculate final timings
+                    timings.totalTime = Date.now() - timings.startTime;
+
+                    // Report completion
+                    if (progressCallback) {
+                        progressCallback({
+                            step: 3,
+                            totalSteps: 3,
+                            status: 'Analysis complete!',
+                            elapsedTime: timings.totalTime,
+                            completed: true
+                        });
+                    }
+
+                    return {
+                        success: true,
+                        camera: cameraName,
+                        analysis: analysisText.trim(),
+                        timestamp: new Date().toISOString(),
+                        modelUsed: this.AI_MODEL,
+                        timings: {
+                            uploadTime: timings.uploadEnd - timings.uploadStart,
+                            llmResponseTime: timings.llmResponseEnd - timings.llmRequestStart,
+                            totalTime: timings.totalTime
+                        },
+                        performance: {
+                            originalSize: compressedImageInfo.originalSize,
+                            processedSize: compressedImageInfo.size,
+                            compressed: compressedImageInfo.compressed,
+                            compressionRatio: compressedImageInfo.compressionRatio
                         }
-                    ]
-                })
-            });
+                    };
+                } else {
+                    throw new Error('Invalid response format from AI service');
+                }
 
-
-            const data = await aiResponse.json();
-
-            if (data.choices && data.choices[0] && data.choices[0].message) {
-                const analysisText = data.choices[0].message.content;
-                console.log(`🤖 Raw AI response for ${cameraName}:`, analysisText);
-
-                console.log(`✅ AI image analysis completed for ${cameraName}`);
-
-                return {
-                    success: true,
-                    camera: cameraName,
-                    analysis: analysisText.trim(),
-                    timestamp: new Date().toISOString(),
-                    modelUsed: this.AI_MODEL
-                };
-            } else {
-                throw new Error('Invalid response format from AI service');
+            } catch (fetchError) {
+                clearTimeout(timeoutId);
+                throw fetchError;
             }
 
         } catch (error) {
             let errorMessage = error.message;
             if (error.name === 'AbortError') {
-                errorMessage = 'AI checklist generation timed out after 5 minutes. The model might be loading or processing slowly.';
+                errorMessage = `AI analysis timed out after ${this.REQUEST_TIMEOUT / 1000} seconds. The model might be loading or processing slowly.`;
             }
 
-            console.error(`❌ AI checklist generation failed for ${cameraName}:`, errorMessage);
+            console.error(`❌ AI analysis failed for ${cameraName}:`, errorMessage);
+
+            // Calculate partial timing if available
+            const partialTimings = {};
+            if (timings.uploadEnd) {
+                partialTimings.uploadTime = timings.uploadEnd - timings.uploadStart;
+            }
+            if (timings.llmResponseEnd) {
+                partialTimings.llmResponseTime = timings.llmResponseEnd - timings.llmRequestStart;
+            }
+            partialTimings.totalTime = Date.now() - timings.startTime;
 
             return {
                 success: false,
                 camera: cameraName,
                 error: errorMessage,
-                timestamp: new Date().toISOString()
+                timestamp: new Date().toISOString(),
+                timings: partialTimings,
+                performance: compressedImageInfo ? {
+                    originalSize: compressedImageInfo.originalSize,
+                    processedSize: compressedImageInfo.size,
+                    compressed: compressedImageInfo.compressed
+                } : null
             };
+        } finally {
+            // Clean up compressed file if created
+            if (compressedImageInfo && compressedImageInfo.compressed && compressedImageInfo.path !== imagePath) {
+                try {
+                    fs.unlinkSync(compressedImageInfo.path);
+                    console.log('🗑️ Cleaned up compressed image file');
+                } catch (cleanupError) {
+                    console.warn('⚠️ Failed to cleanup compressed image:', cleanupError.message);
+                }
+            }
         }
     }
 

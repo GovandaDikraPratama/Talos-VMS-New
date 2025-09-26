@@ -392,7 +392,7 @@ const PatrolManagement = {
                 this.captureProgress.completed = true;
 
                 // Display captured snapshots
-                this.displayCapturedSnapshots(data.snapshots);
+                this.displayCapturedSnapshots(data.snapshots, patrolId);
 
                 // Show success message and completion UI (don't pass currentCamera to avoid overriding status)
                 this.updateSnapshotProgress(
@@ -447,6 +447,9 @@ const PatrolManagement = {
             const image = document.getElementById(`camera-image-${i}`);
             const placeholder = document.getElementById(`camera-placeholder-${i}`);
 
+            // Reset display property to ensure all camera slots are visible
+            if (slot) slot.style.display = '';
+
             if (name) name.textContent = `Camera ${i} - ${cameraNames[i-1]}`;
             if (status) {
                 status.textContent = 'Waiting...';
@@ -456,6 +459,20 @@ const PatrolManagement = {
             if (placeholder) {
                 placeholder.classList.remove('hidden');
                 placeholder.textContent = 'Preparing...';
+                // Reset any custom styling from analysis results
+                placeholder.style.position = '';
+                placeholder.style.transform = '';
+                placeholder.style.top = '';
+                placeholder.style.left = '';
+                placeholder.style.textAlign = '';
+                placeholder.style.padding = '';
+                placeholder.style.background = '';
+                placeholder.style.border = '';
+                placeholder.style.borderRadius = '';
+                placeholder.style.maxHeight = '';
+                placeholder.style.overflowY = '';
+                placeholder.style.marginTop = '';
+                placeholder.style.display = '';
             }
         }
     },
@@ -491,8 +508,8 @@ const PatrolManagement = {
         }
     },
 
-    displayCapturedSnapshots(snapshots) {
-        console.log('🔍 displayCapturedSnapshots called with:', snapshots);
+    displayCapturedSnapshots(snapshots, patrolId) {
+        console.log('🔍 displayCapturedSnapshots called with:', snapshots, 'patrolId:', patrolId);
         snapshots.forEach((snapshot, index) => {
             const cameraId = snapshot.cameraId;
             console.log(`🔍 Processing camera ${cameraId}:`, snapshot);
@@ -531,10 +548,22 @@ const PatrolManagement = {
             }
         });
 
-        // Show completion buttons
+        // Show completion buttons with AI analysis option
         const buttonContainer = document.getElementById('snapshot-buttons');
         if (buttonContainer) {
             buttonContainer.classList.remove('hidden');
+
+            // Set buttons for AI analysis workflow
+            buttonContainer.innerHTML = `
+                <div class="form-actions">
+                    <button type="button" onclick="PatrolManagement.closeSnapshotModal()" class="patrol-btn secondary">
+                        ✓ Done
+                    </button>
+                    <button type="button" onclick="PatrolManagement.continueToAnalysis()" class="patrol-btn primary" id="continue-to-analysis" data-patrol-id="${patrolId}">
+                        🤖 Continue Analysis
+                    </button>
+                </div>
+            `;
         }
     },
 
@@ -600,20 +629,48 @@ const PatrolManagement = {
             this.analysisProgress = {
                 patrolId: patrolId,
                 patrolName: patrol.name,
-                currentStep: 0,
-                totalSteps: 4,
+                currentSnapshot: 0,
+                totalSnapshots: 0,
+                currentStep: 1,
+                totalSteps: 3,
+                status: 'Starting analysis...',
+                elapsedTime: 0,
                 completed: false,
                 results: []
             };
 
-            // Show AI analysis modal/progress (we'll use the same modal for now)
-            this.showAIAnalysisProgress();
+            // Show progress modal with real-time updates
+            this.showProgressModal();
 
-            const response = await fetch(`/api/patrols/${patrolId}/analyze-snapshots`, {
+            // Start the analysis process (non-blocking)
+            const analysisPromise = fetch(`/api/patrols/${patrolId}/analyze-snapshots`, {
                 method: 'POST'
             });
 
+            // Start polling for progress updates
+            const progressInterval = setInterval(async () => {
+                try {
+                    const progressResponse = await fetch(`/api/patrols/${patrolId}/analysis-progress`);
+                    const progressData = await progressResponse.json();
+
+                    if (progressData.success && progressData.progress) {
+                        this.updateProgressDisplay(progressData.progress);
+                    }
+
+                    if (progressData.progress && progressData.progress.completed) {
+                        clearInterval(progressInterval);
+                    }
+                } catch (progressError) {
+                    console.warn('Progress polling error:', progressError);
+                }
+            }, 1000); // Poll every second
+
+            // Wait for analysis to complete
+            const response = await analysisPromise;
             const data = await response.json();
+
+            // Clear polling
+            clearInterval(progressInterval);
 
             if (data.success) {
                 console.log(`✅ AI analysis completed: ${data.summary.successful}/${data.summary.total} analyses successful`);
@@ -639,9 +696,55 @@ const PatrolManagement = {
         }
     },
 
+    showProgressModal() {
+        // Update modal to show real-time progress
+        const modalTitle = document.getElementById('snapshot-modal-title');
+        const progressText = document.getElementById('snapshot-progress-text');
+        const progressBar = document.getElementById('snapshot-progress-bar');
+
+        if (modalTitle) modalTitle.textContent = '🤖 AI Analysis in Progress';
+        if (progressText) {
+            progressText.innerHTML = `
+                <div class="analysis-status">Step ${this.analysisProgress.currentStep}/${this.analysisProgress.totalSteps}: ${this.analysisProgress.status}</div>
+                <div class="analysis-timer">Elapsed: ${this.analysisProgress.elapsedTime}s</div>
+            `;
+        }
+        if (progressBar) {
+            const percentage = Math.floor((this.analysisProgress.currentStep / this.analysisProgress.totalSteps) * 100);
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        // Hide action buttons during analysis
+        const buttonContainer = document.getElementById('snapshot-buttons');
+        if (buttonContainer) buttonContainer.classList.add('hidden');
+    },
+
+    updateProgressDisplay(progress) {
+        // Update progress in the modal
+        this.analysisProgress = { ...this.analysisProgress, ...progress };
+
+        const progressText = document.getElementById('snapshot-progress-text');
+        const progressBar = document.getElementById('snapshot-progress-bar');
+
+        if (progressText) {
+            progressText.innerHTML = `
+                <div class="analysis-status">Step ${progress.currentStep}/${progress.totalSteps}: ${progress.status}</div>
+                <div class="analysis-timer">Elapsed: ${progress.elapsedTime}s</div>
+                <div class="analysis-details">Snapshot ${progress.currentSnapshot}/${progress.totalSnapshots}</div>
+            `;
+        }
+
+        if (progressBar) {
+            const percentage = Math.floor((progress.currentStep / progress.totalSteps) * 100);
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        console.log(`📊 Progress update: Step ${progress.currentStep}/${progress.totalSteps}, ${progress.elapsedTime}s elapsed`);
+    },
+
     showAIAnalysisProgress() {
-        // For now, show a simple notification that analysis is in progress
-        this.showSuccess(`🤖 AI analysis in progress for ${this.analysisProgress.patrolName}. This may take up to 5 minutes...`);
+        // Deprecated - replaced by showProgressModal
+        this.showProgressModal();
     },
 
     displayAnalysisResults(analysisResults) {

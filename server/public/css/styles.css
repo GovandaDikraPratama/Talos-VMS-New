@@ -2706,3 +2706,23 @@ body {
         min-width: auto;
     }
 }
+
+/* AI Analysis Progress Styles */
+.analysis-status {
+    font-size: 16px;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.analysis-timer {
+    font-family: 'Courier New', monospace;
+    color: #7f8c8d;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.analysis-details {
+    font-size: 13px;
+    color: #95a5a6;
+}
