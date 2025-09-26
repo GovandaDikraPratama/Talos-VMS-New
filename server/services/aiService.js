@@ -33,7 +33,7 @@ class AIService {
     }
 
     /**
-     * Phase 2.3: Analyze snapshots sequentially for patrol management (testing with Camera 1 only)
+     * Phase 2.3: Analyze snapshots sequentially for patrol management (all 4 cameras)
      * @param {Array} snapshots - Array of snapshot objects with {cameraId, filename, fullPath, cameraName}
      * @param {string} patrolId - Patrol ID for progress tracking
      * @returns {Promise<Array>} Array of analysis results
@@ -41,50 +41,57 @@ class AIService {
     async analyzeSnapshotsSequentially(snapshots, patrolId) {
         const results = [];
 
-        // For testing Phase 2.3, filter to Camera 1 only
-        const camera1Snapshots = snapshots.filter(snapshot => snapshot.cameraId === 1);
+        console.log(`🚀 Starting Phase 2.3 sequential AI analysis for all cameras (${snapshots.length} snapshots)`);
 
-        console.log(`🚀 Starting Phase 2.3 sequential AI analysis for Camera 1 only (${camera1Snapshots.length} of ${snapshots.length} snapshots)`);
-
-        if (camera1Snapshots.length === 0) {
-            console.warn('⚠️ No Camera 1 snapshots found for testing');
+        if (snapshots.length === 0) {
+            console.warn('⚠️ No snapshots found for analysis');
             return [];
         }
 
         // Initialize progress tracking for this analysis session
         this.currentAnalysis = {
             patrolId: patrolId,
-            totalSnapshots: camera1Snapshots.length,
+            totalSnapshots: snapshots.length,
             currentSnapshot: 0,
+            currentCamera: 0,
             currentStep: 1,
             totalSteps: 3,
             status: 'Starting analysis...',
             startTime: Date.now(),
             elapsedTime: 0,
-            completed: false
+            completed: false,
+            cameraTimings: {}
         };
 
-        for (let i = 0; i < camera1Snapshots.length; i++) {
-            const snapshot = camera1Snapshots[i];
+        for (let i = 0; i < snapshots.length; i++) {
+            const snapshot = snapshots[i];
             const cameraName = `${snapshot.cameraName} (Camera ${snapshot.cameraId})`;
 
-            console.log(`📋 Processing ${i + 1}/${camera1Snapshots.length}: ${cameraName}`);
+            console.log(`📋 Processing ${i + 1}/${snapshots.length}: ${cameraName}`);
 
-            // Update progress tracking
+            // Update progress tracking for current camera
             this.currentAnalysis.currentSnapshot = i + 1;
+            this.currentAnalysis.currentCamera = snapshot.cameraId;
             this.currentAnalysis.elapsedTime = Date.now() - this.currentAnalysis.startTime;
+            this.currentAnalysis.cameraTimings[snapshot.cameraId] = { startTime: Date.now() };
 
             if (!snapshot.success) {
-                // Handle failed snapshot
+                // Handle failed snapshot - record camera timing even for failures
+                this.currentAnalysis.cameraTimings[snapshot.cameraId].endTime = Date.now();
+                this.currentAnalysis.cameraTimings[snapshot.cameraId].duration =
+                    this.currentAnalysis.cameraTimings[snapshot.cameraId].endTime -
+                    this.currentAnalysis.cameraTimings[snapshot.cameraId].startTime;
+
                 results.push({
                     cameraId: snapshot.cameraId,
                     cameraName: snapshot.cameraName,
                     success: false,
                     error: 'Snapshot capture failed',
                     step: i + 1,
-                    totalSteps: camera1Snapshots.length,
+                    totalSteps: snapshots.length,
                     timestamp: new Date().toISOString()
                 });
+                console.warn(`⚠️ Skipping Camera ${snapshot.cameraId} due to failed snapshot capture`);
                 continue;
             }
 
@@ -98,15 +105,51 @@ class AIService {
                 }
             };
 
-            const result = await this.analyzeImage(snapshot.fullPath, cameraName, progressCallback);
-            results.push({
-                ...result,
-                cameraId: snapshot.cameraId,
-                cameraName: snapshot.cameraName,
-                filename: snapshot.filename,
-                step: i + 1,
-                totalSteps: camera1Snapshots.length
-            });
+            try {
+                const result = await this.analyzeImage(snapshot.fullPath, cameraName, progressCallback);
+
+                // Record camera timing
+                this.currentAnalysis.cameraTimings[snapshot.cameraId].endTime = Date.now();
+                this.currentAnalysis.cameraTimings[snapshot.cameraId].duration =
+                    this.currentAnalysis.cameraTimings[snapshot.cameraId].endTime -
+                    this.currentAnalysis.cameraTimings[snapshot.cameraId].startTime;
+
+                results.push({
+                    ...result,
+                    cameraId: snapshot.cameraId,
+                    cameraName: snapshot.cameraName,
+                    filename: snapshot.filename,
+                    step: i + 1,
+                    totalSteps: snapshots.length
+                });
+
+                if (result.success) {
+                    console.log(`✅ Camera ${snapshot.cameraId} analyzed successfully`);
+                } else {
+                    console.warn(`⚠️ Camera ${snapshot.cameraId} analysis failed: ${result.error}`);
+                }
+
+            } catch (analysisError) {
+                // Handle individual camera analysis failure
+                console.error(`❌ Camera ${snapshot.cameraId} analysis error:`, analysisError);
+
+                // Record camera timing for failed analysis
+                this.currentAnalysis.cameraTimings[snapshot.cameraId].endTime = Date.now();
+                this.currentAnalysis.cameraTimings[snapshot.cameraId].duration =
+                    this.currentAnalysis.cameraTimings[snapshot.cameraId].endTime -
+                    this.currentAnalysis.cameraTimings[snapshot.cameraId].startTime;
+
+                results.push({
+                    success: false,
+                    error: `Analysis failed: ${analysisError.message}`,
+                    cameraId: snapshot.cameraId,
+                    cameraName: snapshot.cameraName,
+                    filename: snapshot.filename,
+                    step: i + 1,
+                    totalSteps: snapshots.length,
+                    timestamp: new Date().toISOString()
+                });
+            }
 
             // No delay - process as fast as possible like chat.html
         }
@@ -116,7 +159,7 @@ class AIService {
         this.currentAnalysis.status = 'Analysis completed!';
         this.currentAnalysis.elapsedTime = Date.now() - this.currentAnalysis.startTime;
 
-        console.log(`🎉 Phase 2.3 sequential AI analysis completed for Channel 1 (${results.length} results)`);
+        console.log(`🎉 Phase 2.3 sequential AI analysis completed for all cameras (${results.length} results)`);
         return results;
     }
 
@@ -131,7 +174,10 @@ class AIService {
         }
         return {
             ...this.currentAnalysis,
-            elapsedTime: Date.now() - this.currentAnalysis.startTime
+            elapsedTime: Date.now() - this.currentAnalysis.startTime,
+            currentCameraElapsed: this.currentAnalysis.currentCamera && this.currentAnalysis.cameraTimings[this.currentAnalysis.currentCamera]
+                ? Date.now() - this.currentAnalysis.cameraTimings[this.currentAnalysis.currentCamera].startTime
+                : 0
         };
     }
 

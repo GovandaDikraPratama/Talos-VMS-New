@@ -586,10 +586,12 @@ router.get('/:id/analysis-progress', (req, res) => {
             progress: {
                 currentSnapshot: progress.currentSnapshot,
                 totalSnapshots: progress.totalSnapshots,
+                currentCamera: progress.currentCamera,
                 currentStep: progress.currentStep,
                 totalSteps: progress.totalSteps,
                 status: progress.status,
                 elapsedTime: Math.floor(progress.elapsedTime / 1000), // Return seconds
+                currentCameraElapsed: Math.floor((progress.currentCameraElapsed || 0) / 1000), // Current camera elapsed time in seconds
                 completed: progress.completed
             }
         });
