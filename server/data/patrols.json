@@ -1,164 +1,54 @@
 [
   {
-    "id": "ac23e842-10ef-417f-bc20-8b82f187d47f",
-    "name": "adadasd",
+    "id": "5fce07dd-25c4-4263-927b-d1e5fd055621",
+    "name": "home security",
     "description": "",
-    "created": "2025-10-01T04:51:25.284Z",
+    "created": "2025-10-01T17:55:29.644Z",
     "status": "analyzed",
     "snapshots": [
       {
         "cameraId": 1,
         "cameraName": "Main Entrance",
         "success": true,
-        "timestamp": "2025-10-01T04:51:25.968Z",
+        "timestamp": "2025-10-01T17:55:30.188Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera1-2025-10-01T04-51-25-292Z.jpg",
-        "url": "/api/snapshots/patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera1-2025-10-01T04-51-25-292Z.jpg",
-        "filename": "patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera1-2025-10-01T04-51-25-292Z.jpg",
-        "size": 45826
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera1-2025-10-01T17-55-29-656Z.jpg",
+        "url": "/api/snapshots/patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera1-2025-10-01T17-55-29-656Z.jpg",
+        "filename": "patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera1-2025-10-01T17-55-29-656Z.jpg",
+        "size": 27958
       },
       {
         "cameraId": 2,
         "cameraName": "Parking Lot",
         "success": true,
-        "timestamp": "2025-10-01T04:51:25.968Z",
+        "timestamp": "2025-10-01T17:55:30.188Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera2-2025-10-01T04-51-25-292Z.jpg",
-        "url": "/api/snapshots/patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera2-2025-10-01T04-51-25-292Z.jpg",
-        "filename": "patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera2-2025-10-01T04-51-25-292Z.jpg",
-        "size": 22418
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera2-2025-10-01T17-55-29-656Z.jpg",
+        "url": "/api/snapshots/patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera2-2025-10-01T17-55-29-656Z.jpg",
+        "filename": "patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera2-2025-10-01T17-55-29-656Z.jpg",
+        "size": 15178
       },
       {
         "cameraId": 3,
         "cameraName": "Back Exit",
         "success": true,
-        "timestamp": "2025-10-01T04:51:25.968Z",
+        "timestamp": "2025-10-01T17:55:30.188Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera3-2025-10-01T04-51-25-292Z.jpg",
-        "url": "/api/snapshots/patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera3-2025-10-01T04-51-25-292Z.jpg",
-        "filename": "patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera3-2025-10-01T04-51-25-292Z.jpg",
-        "size": 23662
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera3-2025-10-01T17-55-29-656Z.jpg",
+        "url": "/api/snapshots/patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera3-2025-10-01T17-55-29-656Z.jpg",
+        "filename": "patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera3-2025-10-01T17-55-29-656Z.jpg",
+        "size": 15266
       },
       {
         "cameraId": 4,
         "cameraName": "Office Area",
         "success": true,
-        "timestamp": "2025-10-01T04:51:25.968Z",
+        "timestamp": "2025-10-01T17:55:30.188Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera4-2025-10-01T04-51-25-292Z.jpg",
-        "url": "/api/snapshots/patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera4-2025-10-01T04-51-25-292Z.jpg",
-        "filename": "patrol-ac23e842-10ef-417f-bc20-8b82f187d47f-camera4-2025-10-01T04-51-25-292Z.jpg",
-        "size": 24022
-      }
-    ],
-    "checklist": [],
-    "lastExecuted": null
-  },
-  {
-    "id": "4986c877-bf6a-4708-a791-3170fb5692e4",
-    "name": "323",
-    "description": "",
-    "created": "2025-10-01T04:52:30.059Z",
-    "status": "analyzed",
-    "snapshots": [
-      {
-        "cameraId": 1,
-        "cameraName": "Main Entrance",
-        "success": true,
-        "timestamp": "2025-10-01T04:52:30.608Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera1-2025-10-01T04-52-30-064Z.jpg",
-        "url": "/api/snapshots/patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera1-2025-10-01T04-52-30-064Z.jpg",
-        "filename": "patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera1-2025-10-01T04-52-30-064Z.jpg",
-        "size": 44690
-      },
-      {
-        "cameraId": 2,
-        "cameraName": "Parking Lot",
-        "success": true,
-        "timestamp": "2025-10-01T04:52:30.609Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera2-2025-10-01T04-52-30-064Z.jpg",
-        "url": "/api/snapshots/patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera2-2025-10-01T04-52-30-064Z.jpg",
-        "filename": "patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera2-2025-10-01T04-52-30-064Z.jpg",
-        "size": 22562
-      },
-      {
-        "cameraId": 3,
-        "cameraName": "Back Exit",
-        "success": true,
-        "timestamp": "2025-10-01T04:52:30.609Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera3-2025-10-01T04-52-30-064Z.jpg",
-        "url": "/api/snapshots/patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera3-2025-10-01T04-52-30-064Z.jpg",
-        "filename": "patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera3-2025-10-01T04-52-30-064Z.jpg",
-        "size": 23638
-      },
-      {
-        "cameraId": 4,
-        "cameraName": "Office Area",
-        "success": true,
-        "timestamp": "2025-10-01T04:52:30.609Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera4-2025-10-01T04-52-30-064Z.jpg",
-        "url": "/api/snapshots/patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera4-2025-10-01T04-52-30-064Z.jpg",
-        "filename": "patrol-4986c877-bf6a-4708-a791-3170fb5692e4-camera4-2025-10-01T04-52-30-064Z.jpg",
-        "size": 23994
-      }
-    ],
-    "checklist": [],
-    "lastExecuted": null
-  },
-  {
-    "id": "b93e5155-8490-4bae-a38b-44687529a647",
-    "name": "adadad",
-    "description": "",
-    "created": "2025-10-01T17:21:57.532Z",
-    "status": "analyzed",
-    "snapshots": [
-      {
-        "cameraId": 1,
-        "cameraName": "Main Entrance",
-        "success": true,
-        "timestamp": "2025-10-01T17:21:58.153Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-b93e5155-8490-4bae-a38b-44687529a647-camera1-2025-10-01T17-21-57-541Z.jpg",
-        "url": "/api/snapshots/patrol-b93e5155-8490-4bae-a38b-44687529a647-camera1-2025-10-01T17-21-57-541Z.jpg",
-        "filename": "patrol-b93e5155-8490-4bae-a38b-44687529a647-camera1-2025-10-01T17-21-57-541Z.jpg",
-        "size": 27974
-      },
-      {
-        "cameraId": 2,
-        "cameraName": "Parking Lot",
-        "success": true,
-        "timestamp": "2025-10-01T17:21:58.153Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-b93e5155-8490-4bae-a38b-44687529a647-camera2-2025-10-01T17-21-57-541Z.jpg",
-        "url": "/api/snapshots/patrol-b93e5155-8490-4bae-a38b-44687529a647-camera2-2025-10-01T17-21-57-541Z.jpg",
-        "filename": "patrol-b93e5155-8490-4bae-a38b-44687529a647-camera2-2025-10-01T17-21-57-541Z.jpg",
-        "size": 15202
-      },
-      {
-        "cameraId": 3,
-        "cameraName": "Back Exit",
-        "success": true,
-        "timestamp": "2025-10-01T17:21:58.153Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-b93e5155-8490-4bae-a38b-44687529a647-camera3-2025-10-01T17-21-57-541Z.jpg",
-        "url": "/api/snapshots/patrol-b93e5155-8490-4bae-a38b-44687529a647-camera3-2025-10-01T17-21-57-541Z.jpg",
-        "filename": "patrol-b93e5155-8490-4bae-a38b-44687529a647-camera3-2025-10-01T17-21-57-541Z.jpg",
-        "size": 15182
-      },
-      {
-        "cameraId": 4,
-        "cameraName": "Office Area",
-        "success": true,
-        "timestamp": "2025-10-01T17:21:58.153Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-b93e5155-8490-4bae-a38b-44687529a647-camera4-2025-10-01T17-21-57-541Z.jpg",
-        "url": "/api/snapshots/patrol-b93e5155-8490-4bae-a38b-44687529a647-camera4-2025-10-01T17-21-57-541Z.jpg",
-        "filename": "patrol-b93e5155-8490-4bae-a38b-44687529a647-camera4-2025-10-01T17-21-57-541Z.jpg",
-        "size": 14362
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera4-2025-10-01T17-55-29-656Z.jpg",
+        "url": "/api/snapshots/patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera4-2025-10-01T17-55-29-656Z.jpg",
+        "filename": "patrol-5fce07dd-25c4-4263-927b-d1e5fd055621-camera4-2025-10-01T17-55-29-656Z.jpg",
+        "size": 14370
       }
     ],
     "checklist": [],

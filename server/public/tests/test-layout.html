@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Layout - Modal with Image + Scrollable Text</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        /* Modal Container */
+        .modal {
+            max-width: 1400px;
+            width: 95%;
+            max-height: 90vh;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Modal Header */
+        .modal-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #111827;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+        }
+
+        .modal-close:hover {
+            background: #f3f4f6;
+        }
+
+        /* Modal Body */
+        .modal-body {
+            padding: 30px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .cameras-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .camera-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            background: white;
+        }
+
+        .camera-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .camera-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .camera-status {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .camera-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            background: #000;
+        }
+
+        .analysis-section {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 12px;
+        }
+
+        .analysis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .analysis-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .scroll-indicator {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .analysis-text {
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 16px;
+            background: #f8f9fa;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            line-height: 1.6;
+            color: #111827;
+            font-size: 13px;
+        }
+
+        .analysis-text::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .analysis-text::-webkit-scrollbar-track {
+            background: #f3f4f6;
+            border-radius: 4px;
+        }
+
+        .analysis-text::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .analysis-text::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Modal Footer */
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: flex-end;
+            background: white;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #059669;
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal Overlay -->
+    <div class="modal-overlay">
+        <!-- Modal -->
+        <div class="modal">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h2 class="modal-title">🤖 AI Analysis Complete</h2>
+                <button class="modal-close" onclick="alert('Close clicked')">&times;</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <div class="cameras-grid">
+            <!-- Camera 1 -->
+            <div class="camera-card">
+                <div class="camera-header">
+                    <div class="camera-name">Camera 1 - Main Entrance</div>
+                    <div class="camera-status">COMPLETE ✓</div>
+                </div>
+
+                <img class="camera-image" src="https://via.placeholder.com/400x300/333/fff?text=Camera+1+Feed" alt="Camera 1">
+
+                <div class="analysis-section">
+                    <div class="analysis-header">
+                        <h6 class="analysis-title">AI Analysis Results</h6>
+                        <span class="scroll-indicator">▼</span>
+                    </div>
+                    <div class="analysis-text">
+                        <p><strong>**Overall Assessment:**</strong> This image presents a potential security concern. The presence of an unfamiliar vehicle in a confined space, particularly under a covered entryway, warrants attention.</p>
+
+                        <p><strong>**Key Observations & Potential Concerns:**</strong></p>
+
+                        <ul>
+                            <li><strong>**Unfamiliar Vehicle:**</strong> The dark-colored SUV is not immediately identifiable as belonging to anyone regularly using the space. Its presence is unusual and raises questions.</li>
+                            <li><strong>**Unclear Intent:**</strong> Without further information (e.g., time of day, context of the surroundings), it is difficult to determine the driver's intent.</li>
+                            <li><strong>**Vehicle Type:**</strong> A large SUV can be used for various purposes, including surveillance, potential forced entry, or transporting illicit goods.</li>
+                            <li><strong>**Dark Color:**</strong> The dark color of the vehicle could be used to help the driver blend into the background and avoid detection.</li>
+                        </ul>
+
+                        <p><strong>**Recommendations:**</strong></p>
+
+                        <ul>
+                            <li><strong>**Investigation:**</strong> This image warrants immediate investigation. Check the vehicle's registration to identify the owner.</li>
+                            <li><strong>**Verify Authorization:**</strong> If the vehicle is identified, determine if it has legitimate access to this area.</li>
+                            <li><strong>**Monitor Activity:**</strong> If possible, monitor the area for further suspicious activity related to this vehicle or any individuals associated with it.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Camera 2 -->
+            <div class="camera-card">
+                <div class="camera-header">
+                    <div class="camera-name">Camera 2 - Parking Lot</div>
+                    <div class="camera-status">COMPLETE ✓</div>
+                </div>
+
+                <img class="camera-image" src="https://via.placeholder.com/400x300/555/fff?text=Camera+2+Feed" alt="Camera 2">
+
+                <div class="analysis-section">
+                    <div class="analysis-header">
+                        <h6 class="analysis-title">AI Analysis Results</h6>
+                        <span class="scroll-indicator">▼</span>
+                    </div>
+                    <div class="analysis-text">
+                        <p><strong>**Primary Concern: Suspicious Vehicle Presence**</strong></p>
+
+                        <p><strong>**Unfamiliar Vehicle:**</strong> The most immediate concern is the presence of a dark-colored Lexus SUV (likely a UX model based on the wheels). This vehicle is not immediately identifiable as belonging to anyone regularly using the space. Its presence is unusual and raises questions.</p>
+
+                        <p><strong>**Recommendations:**</strong></p>
+
+                        <ul>
+                            <li><strong>**Identify the Vehicle:**</strong> Immediately attempt to identify the vehicle through license plate recognition or by contacting security personnel to determine if it belongs to a legitimate occupant of the area.</li>
+                            <li><strong>**Verify Authorization:**</strong> If the vehicle is identified, confirm whether it has permission to be parked in this location.</li>
+                            <li><strong>**Monitor for Activity:**</strong> Keep the area under surveillance for any further suspicious activity related to this vehicle.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Camera 3 -->
+            <div class="camera-card">
+                <div class="camera-header">
+                    <div class="camera-name">Camera 3 - Back Exit</div>
+                    <div class="camera-status">COMPLETE ✓</div>
+                </div>
+
+                <img class="camera-image" src="https://via.placeholder.com/400x300/777/fff?text=Camera+3+Feed" alt="Camera 3">
+
+                <div class="analysis-section">
+                    <div class="analysis-header">
+                        <h6 class="analysis-title">AI Analysis Results</h6>
+                        <span class="scroll-indicator">▼</span>
+                    </div>
+                    <div class="analysis-text">
+                        <p>Short analysis text - no scrolling needed.</p>
+                        <p><strong>**Disclaimer:**</strong> This assessment is based solely on a single image. A thorough security evaluation requires more detailed inspection and potentially additional surveillance data.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Camera 4 -->
+            <div class="camera-card">
+                <div class="camera-header">
+                    <div class="camera-name">Camera 4 - Office Area</div>
+                    <div class="camera-status">COMPLETE ✓</div>
+                </div>
+
+                <img class="camera-image" src="https://via.placeholder.com/400x300/999/fff?text=Camera+4+Feed" alt="Camera 4">
+
+                <div class="analysis-section">
+                    <div class="analysis-header">
+                        <h6 class="analysis-title">AI Analysis Results</h6>
+                        <span class="scroll-indicator">▼</span>
+                    </div>
+                    <div class="analysis-text">
+                        <p><strong>**Overall Assessment:**</strong> This image shows a potentially unsafe and cluttered environment, raising several concerns.</p>
+
+                        <p><strong>**Specific Concerns:**</strong></p>
+
+                        <ul>
+                            <li><strong>**Excessive Clutter:**</strong> The room is severely cluttered with buckets, bottles, and various items. This creates multiple hazards.</li>
+                            <li><strong>**Tripping Hazard:**</strong> The clutter on the floor presents a significant tripping hazard.</li>
+                            <li><strong>**Obstructed Access:**</strong> The clutter may obstruct access to exits or emergency equipment.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="alert('Done clicked')">✓ Done</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

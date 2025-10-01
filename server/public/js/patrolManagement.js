@@ -606,7 +606,7 @@ const PatrolManagement = {
                     <button type="button" onclick="PatrolManagement.closeSnapshotModal()" class="patrol-btn secondary">
                         ✓ Done
                     </button>
-                    <button type="button" onclick="openAnalysis('${patrolId}')" class="patrol-btn primary">
+                    <button type="button" onclick="PatrolManagement.continueToAnalysis()" class="patrol-btn primary" id="continue-to-analysis" data-patrol-id="${patrolId}">
                         🤖 Continue Analysis
                     </button>
                 </div>
@@ -647,19 +647,182 @@ const PatrolManagement = {
             return;
         }
 
-        // Update modal title
-        const modalTitle = document.getElementById('snapshot-modal-title');
-        if (modalTitle) modalTitle.textContent = '🤖 AI Analysis in Progress';
+        try {
+            // Update modal title
+            const modalTitle = document.getElementById('snapshot-modal-title');
+            if (modalTitle) modalTitle.textContent = '🤖 AI Analysis in Progress';
 
-        // Hide buttons
-        const buttonContainer = document.getElementById('snapshot-buttons');
-        if (buttonContainer) buttonContainer.classList.add('hidden');
+            // Hide buttons
+            const buttonContainer = document.getElementById('snapshot-buttons');
+            if (buttonContainer) buttonContainer.classList.add('hidden');
 
-        // Use new simple AI handler
-        await AIAnalysis.analyze(patrolId);
+            // Reset all cameras to waiting
+            for (let i = 1; i <= 4; i++) {
+                const status = document.getElementById(`camera-status-${i}`);
+                const placeholder = document.getElementById(`camera-placeholder-${i}`);
 
-        // Refresh table
-        await this.loadPatrols();
+                if (status) {
+                    status.textContent = 'WAITING...';
+                    status.className = 'camera-status waiting';
+                }
+
+                if (placeholder) {
+                    placeholder.innerHTML = '<div style="text-align: center; padding: 20px; color: #6c757d;">⏳ Waiting...</div>';
+                    placeholder.classList.remove('hidden');
+                }
+            }
+
+            // Start SSE connection
+            const response = await fetch(`/api/patrols/${patrolId}/analyze-snapshots`, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'text/event-stream'
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+
+            // Read SSE stream
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = '';
+
+            while (true) {
+                const { done, value } = await reader.read();
+
+                if (done) {
+                    console.log('✅ SSE stream ended');
+                    break;
+                }
+
+                // Decode chunk
+                buffer += decoder.decode(value, { stream: true });
+
+                // Split by \n\n to get complete messages
+                const lines = buffer.split('\n\n');
+                buffer = lines.pop();
+
+                for (const line of lines) {
+                    if (line.startsWith('data: ')) {
+                        const jsonData = line.substring(6);
+
+                        try {
+                            const data = JSON.parse(jsonData);
+
+                            if (data.completed) {
+                                // Analysis complete
+                                console.log('🎉 Analysis completed:', data.summary);
+                                if (modalTitle) modalTitle.textContent = '🤖 AI Analysis Complete';
+
+                                // Show completion buttons
+                                if (buttonContainer) {
+                                    buttonContainer.classList.remove('hidden');
+                                    buttonContainer.innerHTML = `
+                                        <div class="form-actions">
+                                            <button type="button" onclick="PatrolManagement.closeSnapshotModal()" class="patrol-btn primary">
+                                                ✓ Done
+                                            </button>
+                                        </div>
+                                    `;
+                                }
+
+                                // Refresh table
+                                await this.loadPatrols();
+                            } else {
+                                // Camera result received
+                                console.log(`📸 Camera ${data.cameraId} result received`);
+                                this.displayCameraResult(data);
+                            }
+                        } catch (parseError) {
+                            console.warn('Failed to parse SSE data:', jsonData, parseError);
+                        }
+                    }
+                }
+            }
+
+        } catch (error) {
+            console.error('❌ Error during AI analysis:', error);
+            this.showError('AI analysis failed: ' + error.message);
+        }
+    },
+
+    displayCameraResult(result) {
+        const cameraId = result.cameraId;
+        const status = document.getElementById(`camera-status-${cameraId}`);
+        const image = document.getElementById(`camera-image-${cameraId}`);
+        const placeholder = document.getElementById(`camera-placeholder-${cameraId}`);
+
+        if (result.success && result.analysis) {
+            // Success
+            if (status) {
+                status.textContent = 'COMPLETE ✓';
+                status.className = 'camera-status success';
+            }
+
+            if (image) {
+                image.classList.remove('hidden');
+                image.style.display = 'block';
+                image.style.width = '100%';
+                image.style.height = 'auto';
+                image.style.objectFit = 'contain';
+                image.style.marginBottom = '12px';
+            }
+
+            if (placeholder) {
+                // Remove any absolute positioning from placeholder
+                placeholder.style.position = 'static';
+                placeholder.style.transform = 'none';
+                placeholder.style.top = 'auto';
+                placeholder.style.left = 'auto';
+
+                placeholder.innerHTML = `
+                    <div style="border-top: 1px solid #e5e7eb; padding-top: 12px; margin-top: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <h6 style="margin: 0; color: #6b7280; font-size: 14px; font-weight: 600;">AI Analysis Results</h6>
+                            <span style="color: #9ca3af; font-size: 12px;">▼</span>
+                        </div>
+                        <div style="
+                            max-height: 200px;
+                            overflow-y: auto;
+                            padding: 16px;
+                            background: #f8f9fa;
+                            border: 1px solid #e5e7eb;
+                            border-radius: 8px;
+                            line-height: 1.6;
+                            color: #111827;
+                            font-size: 13px;
+                        ">
+                            <div style="white-space: pre-wrap;">${result.analysis}</div>
+                        </div>
+                    </div>
+                `;
+                placeholder.classList.remove('hidden');
+                placeholder.style.display = 'block';
+            }
+        } else {
+            // Failed
+            if (status) {
+                status.textContent = 'FAILED ✗';
+                status.className = 'camera-status error';
+            }
+
+            if (image && image.src) {
+                image.classList.remove('hidden');
+                image.style.display = 'block';
+                image.style.marginBottom = '12px';
+            }
+
+            if (placeholder) {
+                placeholder.innerHTML = `
+                    <div style="padding: 16px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; margin-top: 12px;">
+                        <p style="margin: 0; color: #dc2626; font-size: 14px;">${result.error || 'Analysis failed'}</p>
+                    </div>
+                `;
+                placeholder.classList.remove('hidden');
+            }
+        }
     },
 
     async startAIAnalysis(patrolId) {
