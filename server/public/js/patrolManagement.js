@@ -40,6 +40,7 @@ const PatrolManagement = {
         console.log('🔍 Initializing Patrol Management...');
         this.setupEventListeners();
         this.loadPatrols();
+        this.initChecklistManagement();
     },
 
     setupEventListeners() {
@@ -777,6 +778,50 @@ const PatrolManagement = {
                 placeholder.style.top = 'auto';
                 placeholder.style.left = 'auto';
 
+                // Build checklist HTML if checklist exists
+                let checklistHTML = '';
+                if (result.checklist && Array.isArray(result.checklist) && result.checklist.length > 0) {
+                    checklistHTML = `
+                        <div class="checklist-container" data-camera-id="${cameraId}">
+                            <div class="checklist-header">
+                                <h6 class="checklist-title">
+                                    <span>✓</span> Security Checklist
+                                    <span class="checklist-badge">${result.checklist.length}</span>
+                                </h6>
+                                <div class="checklist-actions">
+                                    <button class="checklist-action-btn" onclick="PatrolManagement.addChecklistItem(${cameraId})">
+                                        <span>+</span> Add Item
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="checklist-items" id="checklist-items-${cameraId}">
+                                ${result.checklist.map((item, index) => `
+                                    <div class="checklist-item" data-item-id="${item.id || index}" draggable="true">
+                                        <div class="checklist-item-content">
+                                            <input type="checkbox" class="checklist-checkbox" id="checklist-${cameraId}-${item.id || index}">
+                                            <div class="checklist-text">
+                                                <p class="checklist-item-title">${this.escapeHtml(item.item)}</p>
+                                                <div class="checklist-item-meta">
+                                                    <span class="checklist-category">${this.escapeHtml(item.category || 'general')}</span>
+                                                    <span class="checklist-priority ${item.priority || 'medium'}">${item.priority || 'medium'}</span>
+                                                </div>
+                                            </div>
+                                            <div class="checklist-item-actions">
+                                                <button class="checklist-item-btn edit" onclick="PatrolManagement.editChecklistItem(${cameraId}, ${item.id || index})" title="Edit">
+                                                    ✏️
+                                                </button>
+                                                <button class="checklist-item-btn delete" onclick="PatrolManagement.deleteChecklistItem(${cameraId}, ${item.id || index})" title="Delete">
+                                                    🗑️
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
                 placeholder.innerHTML = `
                     <div style="border-top: 1px solid #e5e7eb; padding-top: 12px; margin-top: 12px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
@@ -796,6 +841,7 @@ const PatrolManagement = {
                         ">
                             <div style="white-space: pre-wrap;">${result.analysis}</div>
                         </div>
+                        ${checklistHTML}
                     </div>
                 `;
                 placeholder.classList.remove('hidden');
@@ -1405,6 +1451,162 @@ const PatrolManagement = {
         notification._autoRemoveTimer = autoRemoveTimer;
 
         console.log(`${type.toUpperCase()}: ${message}`);
+    },
+
+    // ========================================
+    // PHASE 2.4: CHECKLIST MANAGEMENT METHODS
+    // ========================================
+
+    /**
+     * Initialize checklist management event listeners
+     */
+    initChecklistManagement() {
+        // Checkbox change handlers
+        document.addEventListener('change', (e) => {
+            if (e.target.classList.contains('checklist-checkbox')) {
+                const item = e.target.closest('.checklist-item');
+                if (item) {
+                    if (e.target.checked) {
+                        item.classList.add('checked');
+                    } else {
+                        item.classList.remove('checked');
+                    }
+                }
+            }
+        });
+
+        // Drag and drop handlers
+        document.addEventListener('dragstart', (e) => {
+            if (e.target.classList.contains('checklist-item')) {
+                e.target.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+            }
+        });
+
+        document.addEventListener('dragend', (e) => {
+            if (e.target.classList.contains('checklist-item')) {
+                e.target.classList.remove('dragging');
+            }
+        });
+
+        document.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            const container = e.target.closest('.checklist-items');
+            if (container) {
+                const draggingItem = document.querySelector('.checklist-item.dragging');
+                const afterElement = this.getDragAfterElement(container, e.clientY);
+                if (afterElement == null) {
+                    container.appendChild(draggingItem);
+                } else {
+                    container.insertBefore(draggingItem, afterElement);
+                }
+            }
+        });
+    },
+
+    /**
+     * Get element to insert dragged item after
+     */
+    getDragAfterElement(container, y) {
+        const draggableElements = [...container.querySelectorAll('.checklist-item:not(.dragging)')];
+
+        return draggableElements.reduce((closest, child) => {
+            const box = child.getBoundingClientRect();
+            const offset = y - box.top - box.height / 2;
+
+            if (offset < 0 && offset > closest.offset) {
+                return { offset: offset, element: child };
+            } else {
+                return closest;
+            }
+        }, { offset: Number.NEGATIVE_INFINITY }).element;
+    },
+
+    /**
+     * Add new checklist item
+     */
+    addChecklistItem(cameraId) {
+        const itemText = prompt('Enter new checklist item:');
+        if (!itemText || !itemText.trim()) return;
+
+        const container = document.getElementById(`checklist-items-${cameraId}`);
+        if (!container) return;
+
+        const existingItems = container.querySelectorAll('.checklist-item');
+        const newId = existingItems.length;
+
+        const newItemHTML = `
+            <div class="checklist-item" data-item-id="${newId}" draggable="true">
+                <div class="checklist-item-content">
+                    <input type="checkbox" class="checklist-checkbox" id="checklist-${cameraId}-${newId}">
+                    <div class="checklist-text">
+                        <p class="checklist-item-title">${this.escapeHtml(itemText)}</p>
+                        <div class="checklist-item-meta">
+                            <span class="checklist-category">custom</span>
+                            <span class="checklist-priority medium">medium</span>
+                        </div>
+                    </div>
+                    <div class="checklist-item-actions">
+                        <button class="checklist-item-btn edit" onclick="PatrolManagement.editChecklistItem(${cameraId}, ${newId})" title="Edit">
+                            ✏️
+                        </button>
+                        <button class="checklist-item-btn delete" onclick="PatrolManagement.deleteChecklistItem(${cameraId}, ${newId})" title="Delete">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        container.insertAdjacentHTML('beforeend', newItemHTML);
+
+        // Update badge count
+        const checklistContainer = container.closest('.checklist-container');
+        const badge = checklistContainer.querySelector('.checklist-badge');
+        if (badge) {
+            badge.textContent = container.querySelectorAll('.checklist-item').length;
+        }
+    },
+
+    /**
+     * Edit checklist item
+     */
+    editChecklistItem(cameraId, itemId) {
+        const container = document.getElementById(`checklist-items-${cameraId}`);
+        if (!container) return;
+
+        const item = container.querySelector(`[data-item-id="${itemId}"]`);
+        if (!item) return;
+
+        const titleElement = item.querySelector('.checklist-item-title');
+        const currentText = titleElement.textContent;
+
+        const newText = prompt('Edit checklist item:', currentText);
+        if (newText && newText.trim() && newText !== currentText) {
+            titleElement.textContent = newText.trim();
+        }
+    },
+
+    /**
+     * Delete checklist item
+     */
+    deleteChecklistItem(cameraId, itemId) {
+        if (!confirm('Delete this checklist item?')) return;
+
+        const container = document.getElementById(`checklist-items-${cameraId}`);
+        if (!container) return;
+
+        const item = container.querySelector(`[data-item-id="${itemId}"]`);
+        if (!item) return;
+
+        item.remove();
+
+        // Update badge count
+        const checklistContainer = container.closest('.checklist-container');
+        const badge = checklistContainer.querySelector('.checklist-badge');
+        if (badge) {
+            badge.textContent = container.querySelectorAll('.checklist-item').length;
+        }
     }
 };
 

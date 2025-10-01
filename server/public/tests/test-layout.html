@@ -183,6 +183,220 @@
         .analysis-text::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
+
+        /* Checklist Section */
+        .checklist-section {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .checklist-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .checklist-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .checklist-item:hover {
+            background: #f9fafb;
+        }
+
+        .checklist-item.completed .checklist-label {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+
+        .checklist-checkbox {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checklist-label {
+            flex: 1;
+            font-size: 13px;
+            color: #111827;
+            cursor: pointer;
+            line-height: 1.4;
+        }
+
+        .item-priority {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .priority-high {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+
+        .priority-medium {
+            background: rgba(251, 191, 36, 0.1);
+            color: #d97706;
+        }
+
+        .priority-low {
+            background: rgba(34, 197, 94, 0.1);
+            color: #059669;
+        }
+
+        /* Checklist Item Actions */
+        .item-actions {
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .checklist-item:hover .item-actions {
+            opacity: 1;
+        }
+
+        .item-action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 3px;
+            font-size: 14px;
+            line-height: 1;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+
+        .item-action-btn:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .item-action-btn.edit:hover {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .item-action-btn.delete:hover {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .item-action-btn.move {
+            cursor: grab;
+        }
+
+        .item-action-btn.move:active {
+            cursor: grabbing;
+        }
+
+        /* Edit Mode */
+        .checklist-item.editing .checklist-label {
+            display: none;
+        }
+
+        .checklist-item.editing .item-priority {
+            display: none;
+        }
+
+        .checklist-item.editing .item-actions {
+            opacity: 1;
+        }
+
+        .edit-input {
+            flex: 1;
+            padding: 6px 8px;
+            border: 2px solid #3b82f6;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+            display: none;
+        }
+
+        .checklist-item.editing .edit-input {
+            display: block;
+        }
+
+        .edit-actions {
+            display: none;
+            gap: 4px;
+        }
+
+        .checklist-item.editing .edit-actions {
+            display: flex;
+        }
+
+        .edit-actions button {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .save-btn {
+            background: #10b981;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #059669;
+        }
+
+        .cancel-btn {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .cancel-btn:hover {
+            background: #d1d5db;
+        }
+
+        /* Dragging State */
+        .checklist-item.dragging {
+            opacity: 0.5;
+        }
+
+        /* Add Item Button */
+        .add-item-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 2px dashed #d1d5db;
+            background: none;
+            border-radius: 4px;
+            color: #6b7280;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-item-btn:hover {
+            border-color: #10b981;
+            color: #10b981;
+            background: #f0fdf4;
+        }
+
         /* Modal Footer */
         .modal-footer {
             padding: 20px 30px;
@@ -259,6 +473,82 @@
                             <li><strong>**Monitor Activity:**</strong> If possible, monitor the area for further suspicious activity related to this vehicle or any individuals associated with it.</li>
                         </ul>
                     </div>
+                </div>
+
+                <!-- Checklist Section -->
+                <div class="checklist-section">
+                    <h6 class="checklist-title">Verification Checklist</h6>
+                    <div class="checklist-items" data-camera="1">
+                        <div class="checklist-item" draggable="true" data-item-id="1-1">
+                            <button class="item-action-btn move" title="Drag to reorder">⋮⋮</button>
+                            <input type="checkbox" id="check-1-1" class="checklist-checkbox">
+                            <label for="check-1-1" class="checklist-label">
+                                Ensure main entrance door is closed and locked
+                            </label>
+                            <input type="text" class="edit-input" value="Ensure main entrance door is closed and locked">
+                            <span class="item-priority priority-high">HIGH</span>
+                            <div class="item-actions">
+                                <button class="item-action-btn edit" title="Edit item">✏️</button>
+                                <button class="item-action-btn delete" title="Delete item">🗑️</button>
+                            </div>
+                            <div class="edit-actions">
+                                <button class="save-btn">Save</button>
+                                <button class="cancel-btn">Cancel</button>
+                            </div>
+                        </div>
+                        <div class="checklist-item" draggable="true" data-item-id="1-2">
+                            <button class="item-action-btn move" title="Drag to reorder">⋮⋮</button>
+                            <input type="checkbox" id="check-1-2" class="checklist-checkbox">
+                            <label for="check-1-2" class="checklist-label">
+                                Verify fire extinguisher is visible and accessible
+                            </label>
+                            <input type="text" class="edit-input" value="Verify fire extinguisher is visible and accessible">
+                            <span class="item-priority priority-medium">MED</span>
+                            <div class="item-actions">
+                                <button class="item-action-btn edit" title="Edit item">✏️</button>
+                                <button class="item-action-btn delete" title="Delete item">🗑️</button>
+                            </div>
+                            <div class="edit-actions">
+                                <button class="save-btn">Save</button>
+                                <button class="cancel-btn">Cancel</button>
+                            </div>
+                        </div>
+                        <div class="checklist-item" draggable="true" data-item-id="1-3">
+                            <button class="item-action-btn move" title="Drag to reorder">⋮⋮</button>
+                            <input type="checkbox" id="check-1-3" class="checklist-checkbox">
+                            <label for="check-1-3" class="checklist-label">
+                                Check entry area lighting is adequate
+                            </label>
+                            <input type="text" class="edit-input" value="Check entry area lighting is adequate">
+                            <span class="item-priority priority-low">LOW</span>
+                            <div class="item-actions">
+                                <button class="item-action-btn edit" title="Edit item">✏️</button>
+                                <button class="item-action-btn delete" title="Delete item">🗑️</button>
+                            </div>
+                            <div class="edit-actions">
+                                <button class="save-btn">Save</button>
+                                <button class="cancel-btn">Cancel</button>
+                            </div>
+                        </div>
+                        <div class="checklist-item" draggable="true" data-item-id="1-4">
+                            <button class="item-action-btn move" title="Drag to reorder">⋮⋮</button>
+                            <input type="checkbox" id="check-1-4" class="checklist-checkbox">
+                            <label for="check-1-4" class="checklist-label">
+                                Verify area is clear of obstructions and trip hazards
+                            </label>
+                            <input type="text" class="edit-input" value="Verify area is clear of obstructions and trip hazards">
+                            <span class="item-priority priority-high">HIGH</span>
+                            <div class="item-actions">
+                                <button class="item-action-btn edit" title="Edit item">✏️</button>
+                                <button class="item-action-btn delete" title="Delete item">🗑️</button>
+                            </div>
+                            <div class="edit-actions">
+                                <button class="save-btn">Save</button>
+                                <button class="cancel-btn">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="add-item-btn">+ Add New Checklist Item</button>
                 </div>
             </div>
 
@@ -348,5 +638,180 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Checklist Management System
+    document.addEventListener('DOMContentLoaded', function() {
+        // 1. Checkbox functionality
+        document.addEventListener('change', function(e) {
+            if (e.target.classList.contains('checklist-checkbox')) {
+                const item = e.target.closest('.checklist-item');
+                if (e.target.checked) {
+                    item.classList.add('completed');
+                } else {
+                    item.classList.remove('completed');
+                }
+            }
+        });
+
+        // 2. Edit functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('edit')) {
+                const item = e.target.closest('.checklist-item');
+                const label = item.querySelector('.checklist-label');
+                const input = item.querySelector('.edit-input');
+
+                input.value = label.textContent.trim();
+                item.classList.add('editing');
+                input.focus();
+                input.select();
+            }
+        });
+
+        // 3. Save edit
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('save-btn')) {
+                const item = e.target.closest('.checklist-item');
+                const label = item.querySelector('.checklist-label');
+                const input = item.querySelector('.edit-input');
+
+                if (input.value.trim()) {
+                    label.textContent = input.value.trim();
+                    item.classList.remove('editing');
+                    console.log('✅ Item updated:', input.value);
+                }
+            }
+        });
+
+        // 4. Cancel edit
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('cancel-btn')) {
+                const item = e.target.closest('.checklist-item');
+                item.classList.remove('editing');
+            }
+        });
+
+        // 5. Delete functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('delete')) {
+                const item = e.target.closest('.checklist-item');
+                const text = item.querySelector('.checklist-label').textContent.trim();
+
+                if (confirm(`Delete this item?\n\n"${text}"`)) {
+                    item.style.transition = 'all 0.3s ease';
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(-20px)';
+
+                    setTimeout(() => {
+                        item.remove();
+                        console.log('🗑️ Item deleted:', text);
+                    }, 300);
+                }
+            }
+        });
+
+        // 6. Add new item
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('add-item-btn')) {
+                const container = e.target.previousElementSibling;
+                const cameraId = container.dataset.camera;
+                const itemCount = container.children.length + 1;
+                const newId = `${cameraId}-${itemCount}`;
+
+                const newItem = document.createElement('div');
+                newItem.className = 'checklist-item editing';
+                newItem.draggable = true;
+                newItem.dataset.itemId = newId;
+
+                newItem.innerHTML = `
+                    <button class="item-action-btn move" title="Drag to reorder">⋮⋮</button>
+                    <input type="checkbox" id="check-${newId}" class="checklist-checkbox">
+                    <label for="check-${newId}" class="checklist-label">
+                        New item
+                    </label>
+                    <input type="text" class="edit-input" value="" placeholder="Enter checklist item...">
+                    <span class="item-priority priority-medium">MED</span>
+                    <div class="item-actions">
+                        <button class="item-action-btn edit" title="Edit item">✏️</button>
+                        <button class="item-action-btn delete" title="Delete item">🗑️</button>
+                    </div>
+                    <div class="edit-actions">
+                        <button class="save-btn">Save</button>
+                        <button class="cancel-btn">Cancel</button>
+                    </div>
+                `;
+
+                container.appendChild(newItem);
+                setupDragAndDrop(newItem);
+
+                const input = newItem.querySelector('.edit-input');
+                input.focus();
+
+                console.log('➕ New item added');
+            }
+        });
+
+        // 7. Drag and Drop functionality
+        let draggedItem = null;
+
+        function setupDragAndDrop(item) {
+            item.addEventListener('dragstart', function(e) {
+                draggedItem = this;
+                this.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+            });
+
+            item.addEventListener('dragend', function() {
+                this.classList.remove('dragging');
+                draggedItem = null;
+            });
+
+            item.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                const container = this.parentElement;
+                const afterElement = getDragAfterElement(container, e.clientY);
+
+                if (afterElement == null) {
+                    container.appendChild(draggedItem);
+                } else {
+                    container.insertBefore(draggedItem, afterElement);
+                }
+            });
+        }
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.checklist-item:not(.dragging)')];
+
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        // Initialize drag and drop for all items
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            setupDragAndDrop(item);
+        });
+
+        // 8. Save order on drop
+        document.querySelectorAll('.checklist-items').forEach(container => {
+            container.addEventListener('drop', function() {
+                const items = [...this.children];
+                const order = items.map((item, index) => ({
+                    id: item.dataset.itemId,
+                    position: index + 1,
+                    text: item.querySelector('.checklist-label').textContent.trim()
+                }));
+                console.log('🔄 New order:', order);
+            });
+        });
+    });
+</script>
 </body>
 </html>

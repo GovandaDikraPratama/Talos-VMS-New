@@ -23,8 +23,26 @@ class AIService {
         this.JPEG_QUALITY = 80;        // Compression quality
         this.MAX_FILE_SIZE_MB = 10;    // Maximum file size before compression
 
-        // Security-focused prompt for patrol analysis
-        this.SECURITY_ANALYSIS_PROMPT = 'Analyze this security camera image for potential security concerns, suspicious activities, or safety issues. Provide a brief security assessment.';
+        // Security-focused prompt for patrol analysis with checklist generation
+        this.SECURITY_ANALYSIS_PROMPT = `Analyze this security camera image for potential security concerns, suspicious activities, or safety issues.
+
+Respond in JSON format with:
+{
+  "analysis": "Your security analysis text here",
+  "checklist": [
+    {"id": 1, "item": "Ensure door is closed and locked", "category": "access_control", "priority": "high"},
+    {"id": 2, "item": "Verify fire extinguisher is visible", "category": "fire_safety", "priority": "medium"}
+  ]
+}
+
+For the checklist, identify 2-5 physical security elements visible in this image that should be verified:
+- Doors/gates (verify closed, locked, proper position)
+- Fire safety equipment (extinguishers, alarms, exit signs)
+- Emergency exits (verify clear, unobstructed)
+- Safety hazards (obstructions, trip hazards)
+- Security equipment (cameras, locks, barriers)
+- Lighting (adequate illumination)
+- Access control (unauthorized access, proper positioning)`;
 
         // Progress tracking for current analysis session
         this.currentAnalysis = null;
@@ -385,8 +403,33 @@ class AIService {
                 const data = await aiResponse.json();
 
                 if (data.choices && data.choices[0] && data.choices[0].message) {
-                    const analysisText = data.choices[0].message.content;
-                    console.log(`🤖 AI analysis completed for ${cameraName}`);
+                    let responseContent = data.choices[0].message.content;
+
+                    // Try to parse as JSON, fallback to plain text
+                    let analysisText = '';
+                    let checklist = [];
+
+                    try {
+                        // Strip markdown code blocks if present (```json ... ``` or ``` ... ```)
+                        let jsonContent = responseContent;
+
+                        // Remove ```json ... ``` or ``` ... ```
+                        const codeBlockMatch = jsonContent.match(/```(?:json)?\s*\n?([\s\S]*?)\n?```/);
+                        if (codeBlockMatch) {
+                            jsonContent = codeBlockMatch[1];
+                        }
+
+                        const parsed = JSON.parse(jsonContent.trim());
+                        analysisText = parsed.analysis || responseContent;
+                        checklist = parsed.checklist || [];
+                    } catch (e) {
+                        // If not valid JSON, treat entire response as analysis text
+                        analysisText = responseContent;
+                        checklist = [];
+                        console.warn(`⚠️ Could not parse JSON response for ${cameraName}:`, e.message);
+                    }
+
+                    console.log(`🤖 AI analysis completed for ${cameraName} with ${checklist.length} checklist items`);
 
                     // Calculate final timings
                     timings.totalTime = Date.now() - timings.startTime;
@@ -408,6 +451,7 @@ class AIService {
                         success: true,
                         camera: cameraName,
                         analysis: analysisText.trim(),
+                        checklist: checklist,
                         timestamp: new Date().toISOString(),
                         modelUsed: this.AI_MODEL,
                         timings: {
