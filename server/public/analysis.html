@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Analysis</title>
+    <link rel="stylesheet" href="/css/analysis.css">
+</head>
+<body>
+    <div class="analysis-modal" id="analysis-modal">
+        <div class="analysis-content">
+            <h2>🤖 AI Analysis</h2>
+            <div id="analysis-status">Starting analysis...</div>
+
+            <div class="cameras-grid">
+                <!-- Camera 1 -->
+                <div class="camera-card" id="cam-1">
+                    <h3>Camera 1 - Main Entrance</h3>
+                    <div class="status" id="status-1">WAITING...</div>
+                    <img id="img-1" style="display:none; width:100%; border-radius:8px; margin:10px 0;">
+                    <div class="result" id="result-1"></div>
+                </div>
+
+                <!-- Camera 2 -->
+                <div class="camera-card" id="cam-2">
+                    <h3>Camera 2 - Parking Lot</h3>
+                    <div class="status" id="status-2">WAITING...</div>
+                    <img id="img-2" style="display:none; width:100%; border-radius:8px; margin:10px 0;">
+                    <div class="result" id="result-2"></div>
+                </div>
+
+                <!-- Camera 3 -->
+                <div class="camera-card" id="cam-3">
+                    <h3>Camera 3 - Back Exit</h3>
+                    <div class="status" id="status-3">WAITING...</div>
+                    <img id="img-3" style="display:none; width:100%; border-radius:8px; margin:10px 0;">
+                    <div class="result" id="result-3"></div>
+                </div>
+
+                <!-- Camera 4 -->
+                <div class="camera-card" id="cam-4">
+                    <h3>Camera 4 - Office Area</h3>
+                    <div class="status" id="status-4">WAITING...</div>
+                    <img id="img-4" style="display:none; width:100%; border-radius:8px; margin:10px 0;">
+                    <div class="result" id="result-4"></div>
+                </div>
+            </div>
+
+            <button id="close-btn" style="display:none;" onclick="window.close()">Done</button>
+        </div>
+    </div>
+
+    <script src="/js/analysis.js"></script>
+</body>
+</html>

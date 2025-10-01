@@ -471,11 +471,21 @@ router.post('/:id/analyze-snapshots', async (req, res) => {
             });
         }
 
-        console.log(`🤖 Starting Phase 2.3 AI analysis for patrol: ${patrol.name} (${patrolId})`);
+        console.log(`🤖 Starting AI analysis for patrol: ${patrol.name} (${patrolId})`);
 
         // Update patrol status to analyzing
         patrols[patrolIndex].status = 'analyzing';
         writePatrols(patrols);
+
+        // Setup SSE headers
+        res.setHeader('Content-Type', 'text/event-stream');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.setHeader('Connection', 'keep-alive');
+        res.setHeader('X-Accel-Buffering', 'no');
+        res.flushHeaders(); // Important: flush headers immediately
+
+        // Send connected message
+        res.write(': connected\n\n');
 
         // Prepare snapshots with full paths for AI service
         const snapshotsForAnalysis = successfulSnapshots.map(snapshot => ({
@@ -486,37 +496,72 @@ router.post('/:id/analyze-snapshots', async (req, res) => {
             success: true
         }));
 
-        // Perform sequential AI analysis with patrol ID for progress tracking
-        const analysisResults = await aiService.analyzeSnapshotsSequentially(snapshotsForAnalysis, patrolId);
+        const allResults = [];
 
-        // Update patrol with analysis results
-        patrols[patrolIndex].analysisResults = analysisResults;
+        // Process each camera sequentially and stream results
+        for (let i = 0; i < snapshotsForAnalysis.length; i++) {
+            const snapshot = snapshotsForAnalysis[i];
+            console.log(`📸 Analyzing camera ${snapshot.cameraId}...`);
+
+            try {
+                // Analyze this camera
+                const result = await aiService.analyzeImage(
+                    snapshot.fullPath,
+                    `${snapshot.cameraName} (Camera ${snapshot.cameraId})`,
+                    null
+                );
+
+                // Add camera metadata to result
+                const cameraResult = {
+                    ...result,
+                    cameraId: snapshot.cameraId,
+                    cameraName: snapshot.cameraName,
+                    filename: snapshot.filename,
+                    camera: `${snapshot.cameraName} (Camera ${snapshot.cameraId})`
+                };
+
+                allResults.push(cameraResult);
+
+                // Stream this result immediately
+                res.write(`data: ${JSON.stringify(cameraResult)}\n\n`);
+                console.log(`✅ Camera ${snapshot.cameraId} result streamed`);
+
+            } catch (error) {
+                console.error(`❌ Camera ${snapshot.cameraId} analysis error:`, error);
+
+                const errorResult = {
+                    success: false,
+                    error: `Analysis failed: ${error.message}`,
+                    cameraId: snapshot.cameraId,
+                    cameraName: snapshot.cameraName,
+                    filename: snapshot.filename,
+                    camera: `${snapshot.cameraName} (Camera ${snapshot.cameraId})`,
+                    timestamp: new Date().toISOString()
+                };
+
+                allResults.push(errorResult);
+                res.write(`data: ${JSON.stringify(errorResult)}\n\n`);
+            }
+        }
+
+        // Calculate summary
+        const summary = {
+            total: allResults.length,
+            successful: allResults.filter(r => r.success).length,
+            failed: allResults.filter(r => !r.success).length
+        };
+
+        // Update patrol with all analysis results
+        patrols[patrolIndex].analysisResults = allResults;
         patrols[patrolIndex].status = 'analyzed';
         patrols[patrolIndex].analyzedAt = new Date().toISOString();
+        writePatrols(patrols);
 
-        // Save updated patrol
-        if (writePatrols(patrols)) {
-            const successfulAnalyses = analysisResults.filter(r => r.success).length;
+        console.log(`🎉 AI analysis completed: ${summary.successful}/${summary.total} successful`);
 
-            console.log(`🎉 Phase 2.3 AI analysis completed: ${successfulAnalyses}/${analysisResults.length} successful`);
-
-            res.json({
-                success: true,
-                message: `AI analysis completed: ${successfulAnalyses}/${analysisResults.length} cameras analyzed successfully`,
-                patrol: patrols[patrolIndex],
-                analysisResults: analysisResults,
-                summary: {
-                    total: analysisResults.length,
-                    successful: successfulAnalyses,
-                    failed: analysisResults.length - successfulAnalyses
-                }
-            });
-        } else {
-            res.status(500).json({
-                success: false,
-                error: 'Failed to save analysis results'
-            });
-        }
+        // Send completion message
+        res.write(`data: ${JSON.stringify({ completed: true, summary })}\n\n`);
+        res.end();
 
     } catch (error) {
         console.error('Error during AI analysis:', error);

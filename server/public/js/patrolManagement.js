@@ -26,6 +26,7 @@ const PatrolManagement = {
     // Analysis workflow state
     isAnalyzingSnapshots: false,
     analysisProgress: null,
+    analysisPollingInterval: null,
 
     // Constants
     CAMERA_NAMES: ['Main Entrance', 'Parking Lot', 'Back Exit', 'Office Area'],
@@ -517,40 +518,9 @@ const PatrolManagement = {
     },
 
     initializeCameraSlotsForAnalysis() {
-        // Initialize camera slots specifically for AI analysis with waiting states
+        // Initialize all camera slots to "Waiting..." state
         for (let i = 1; i <= 4; i++) {
-            const slot = document.getElementById(`camera-slot-${i}`);
-            const name = document.getElementById(`camera-name-${i}`);
-            const status = document.getElementById(`camera-status-${i}`);
-            const image = document.getElementById(`camera-image-${i}`);
-            const placeholder = document.getElementById(`camera-placeholder-${i}`);
-
-            // Ensure all camera slots are visible
-            if (slot) slot.style.display = '';
-
-            if (name) name.textContent = `Camera ${i} - ${this.CAMERA_NAMES[i-1]}`;
-            if (status) {
-                status.textContent = 'Waiting for analysis...';
-                status.className = 'camera-status waiting';
-            }
-
-            // Keep captured images visible during analysis
-            if (image && image.src) {
-                image.classList.remove('hidden');
-            }
-
-            if (placeholder) {
-                placeholder.innerHTML = '<div class="analysis-waiting">⏳ Waiting for analysis...</div>';
-                placeholder.style.position = 'static';
-                placeholder.style.transform = 'none';
-                placeholder.style.textAlign = 'center';
-                placeholder.style.padding = '20px';
-                placeholder.style.background = '#f8f9fa';
-                placeholder.style.border = '1px solid #e9ecef';
-                placeholder.style.borderRadius = '8px';
-                placeholder.style.marginTop = '10px';
-                placeholder.classList.remove('hidden');
-            }
+            this.updateSingleCameraUI(i, 0, 'Waiting for analysis...');
         }
     },
 
@@ -636,7 +606,7 @@ const PatrolManagement = {
                     <button type="button" onclick="PatrolManagement.closeSnapshotModal()" class="patrol-btn secondary">
                         ✓ Done
                     </button>
-                    <button type="button" onclick="PatrolManagement.continueToAnalysis()" class="patrol-btn primary" id="continue-to-analysis" data-patrol-id="${patrolId}">
+                    <button type="button" onclick="openAnalysis('${patrolId}')" class="patrol-btn primary">
                         🤖 Continue Analysis
                     </button>
                 </div>
@@ -656,15 +626,19 @@ const PatrolManagement = {
             }
         }
 
-        // Reset capture state
+        // Clean up polling interval if active
+        if (this.analysisPollingInterval) {
+            clearInterval(this.analysisPollingInterval);
+            this.analysisPollingInterval = null;
+        }
+
+        // Reset state
         this.isCapturingSnapshots = false;
         this.captureProgress = null;
         this.isAnalyzingSnapshots = false;
-        this.analysisProgress = null;
     },
 
     async continueToAnalysis() {
-        // Phase 2.3: Start sequential AI analysis
         const continueBtn = document.getElementById('continue-to-analysis');
         const patrolId = continueBtn ? continueBtn.dataset.patrolId : null;
 
@@ -673,31 +647,19 @@ const PatrolManagement = {
             return;
         }
 
-        try {
-            // Get patrol name from current patrols list
-            const patrol = this.patrols.find(p => p.id === patrolId);
-            const patrolName = patrol ? patrol.name : 'Unknown Patrol';
+        // Update modal title
+        const modalTitle = document.getElementById('snapshot-modal-title');
+        if (modalTitle) modalTitle.textContent = '🤖 AI Analysis in Progress';
 
-            console.log('🤖 Starting Phase 2.3 AI analysis for patrol:', patrolName);
+        // Hide buttons
+        const buttonContainer = document.getElementById('snapshot-buttons');
+        if (buttonContainer) buttonContainer.classList.add('hidden');
 
-            // Update modal to show AI analysis in progress (don't close modal)
-            const modalTitle = document.getElementById('snapshot-modal-title');
-            const progressText = document.getElementById('snapshot-progress-text');
+        // Use new simple AI handler
+        await AIAnalysis.analyze(patrolId);
 
-            if (modalTitle) modalTitle.textContent = '🤖 AI Analysis in Progress';
-            if (progressText) progressText.textContent = 'Generating security checklist from captured images... This may take a few minutes.';
-
-            // Hide action buttons during analysis
-            const buttonContainer = document.getElementById('snapshot-buttons');
-            if (buttonContainer) buttonContainer.classList.add('hidden');
-
-            // Start AI analysis
-            await this.startAIAnalysis(patrolId);
-
-        } catch (error) {
-            console.error('❌ Error starting AI analysis:', error);
-            this.showError('Failed to start AI analysis: ' + error.message);
-        }
+        // Refresh table
+        await this.loadPatrols();
     },
 
     async startAIAnalysis(patrolId) {
@@ -705,135 +667,269 @@ const PatrolManagement = {
             console.log('🔍 Starting AI analysis for patrol:', patrolId);
             this.isAnalyzingSnapshots = true;
 
-            // Find the patrol to get its name
-            const patrol = this.patrols.find(p => p.id === patrolId);
-            if (!patrol) {
-                throw new Error('Patrol not found');
-            }
+            // Clear all cameras - start fresh
+            this.resetCamerasForAnalysis();
 
-            this.analysisProgress = {
-                patrolId: patrolId,
-                patrolName: patrol.name,
-                currentSnapshot: 0,
-                totalSnapshots: 0,
-                currentCamera: 0,
-                currentStep: 1,
-                totalSteps: 3,
-                status: 'Starting analysis...',
-                elapsedTime: 0,
-                currentCameraElapsed: 0,
-                completed: false,
-                results: [],
-                cameraStates: {
-                    1: { status: 'waiting', step: 0, stepName: 'Waiting...', elapsed: 0 },
-                    2: { status: 'waiting', step: 0, stepName: 'Waiting...', elapsed: 0 },
-                    3: { status: 'waiting', step: 0, stepName: 'Waiting...', elapsed: 0 },
-                    4: { status: 'waiting', step: 0, stepName: 'Waiting...', elapsed: 0 }
+            // Call backend API to get analysis results
+            console.log('📡 Sending request to:', `/api/patrols/${patrolId}/analyze-snapshots`);
+            const response = await fetch(`/api/patrols/${patrolId}/analyze-snapshots`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
                 }
-            };
-
-            // Initialize camera slots for analysis and show progress modal
-            this.initializeCameraSlotsForAnalysis();
-            this.showProgressModal();
-
-            // Start the analysis process (non-blocking)
-            const analysisPromise = fetch(`/api/patrols/${patrolId}/analyze-snapshots`, {
-                method: 'POST'
             });
 
-            // Start polling for progress updates with exponential backoff
-            let pollCount = 0;
-            const maxPollCount = 300; // 5 minutes max
-            const progressInterval = setInterval(async () => {
-                pollCount++;
-                try {
-                    const progressResponse = await fetch(`/api/patrols/${patrolId}/analysis-progress`);
-                    if (!progressResponse.ok) {
-                        throw new Error(`HTTP ${progressResponse.status}`);
-                    }
-                    const progressData = await progressResponse.json();
+            console.log('📡 Response status:', response.status, response.statusText);
+            console.log('📡 Response headers:', [...response.headers.entries()]);
 
-                    if (progressData.success && progressData.progress) {
-                        this.updateProgressDisplay(progressData.progress);
-                    }
+            if (!response.ok) {
+                const errorText = await response.text();
+                console.error('❌ Response error:', errorText);
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
 
-                    if (progressData.progress?.completed || pollCount >= maxPollCount) {
-                        clearInterval(progressInterval);
-                        if (pollCount >= maxPollCount) {
-                            console.warn('Progress polling timeout reached');
-                        }
-                    }
-                } catch (progressError) {
-                    console.warn('Progress polling error:', progressError);
-                    if (pollCount >= 5) { // Stop after 5 consecutive errors
-                        clearInterval(progressInterval);
-                    }
-                }
-            }, this.PROGRESS_POLL_INTERVAL);
+            const rawText = await response.text();
+            console.log('📡 Raw response text:', rawText);
 
-            // Wait for analysis to complete
-            const response = await analysisPromise;
-            const data = await response.json();
-
-            // Clear polling
-            clearInterval(progressInterval);
+            const data = JSON.parse(rawText);
+            console.log('🔍 FULL RESPONSE:', data);
 
             if (data.success) {
-                console.log(`✅ AI analysis completed: ${data.summary.successful}/${data.summary.total} analyses successful`);
+                console.log('✅ Analysis completed:', data.summary);
+                console.log('📦 Results:', data.results);
 
-                this.analysisProgress.results = data.analysisResults;
-                this.analysisProgress.completed = true;
+                // Display results one by one
+                if (Array.isArray(data.results)) {
+                    await this.displayResultsSequentially(data.results);
+                } else {
+                    console.error('❌ Results is not an array!', data.results);
+                    throw new Error('Invalid results format');
+                }
 
-                // Display analysis results
-                this.displayAnalysisResults(data.analysisResults);
+                // Update modal title
+                const modalTitle = document.getElementById('snapshot-modal-title');
+                if (modalTitle) modalTitle.textContent = '🤖 AI Analysis Complete';
+
+                // Show completion buttons
+                this.showCompletionButtons();
 
                 // Refresh patrols table
                 await this.loadPatrols();
 
+                this.isAnalyzingSnapshots = false;
+
             } else {
-                throw new Error(data.error || 'Failed to analyze snapshots');
+                throw new Error(data.error || 'Analysis failed');
             }
 
         } catch (error) {
             console.error('❌ Error during AI analysis:', error);
             this.showError('AI analysis failed: ' + error.message);
             this.isAnalyzingSnapshots = false;
-            this.analysisProgress = null;
         }
     },
 
-    showProgressModal() {
-        // Update modal to show real-time progress
-        const modalTitle = document.getElementById('snapshot-modal-title');
-        const progressText = document.getElementById('snapshot-progress-text');
-        const progressBar = document.getElementById('snapshot-progress-bar');
+    resetCamerasForAnalysis() {
+        // Reset all cameras to waiting state
+        for (let i = 1; i <= 4; i++) {
+            const status = document.getElementById(`camera-status-${i}`);
+            const placeholder = document.getElementById(`camera-placeholder-${i}`);
 
-        if (modalTitle) modalTitle.textContent = '🤖 AI Analysis in Progress';
-        if (progressText) {
-            progressText.innerHTML = `
-                <div class="analysis-status">Step ${this.analysisProgress.currentStep}/${this.analysisProgress.totalSteps}: ${this.analysisProgress.status}</div>
-                <div class="analysis-timer">Elapsed: ${this.analysisProgress.elapsedTime}s</div>
+            if (status) {
+                status.textContent = 'WAITING...';
+                status.className = 'camera-status waiting';
+            }
+
+            if (placeholder) {
+                placeholder.innerHTML = '<div style="text-align: center; padding: 20px; color: #6c757d;">⏳ Waiting...</div>';
+                placeholder.classList.remove('hidden');
+            }
+        }
+    },
+
+    async displayResultsSequentially(results) {
+        // Display each camera result one by one with delay
+        for (const result of results) {
+            const cameraId = result.cameraId;
+
+            // Show "Analyzing..." state
+            this.showAnalyzingState(cameraId);
+            await this.delay(800);
+
+            // Show final result
+            this.showFinalResult(result);
+            await this.delay(600);
+        }
+    },
+
+    showAnalyzingState(cameraId) {
+        const status = document.getElementById(`camera-status-${cameraId}`);
+        const placeholder = document.getElementById(`camera-placeholder-${cameraId}`);
+
+        if (status) {
+            status.textContent = 'ANALYZING...';
+            status.className = 'camera-status processing';
+        }
+
+        if (placeholder) {
+            placeholder.innerHTML = '<div style="text-align: center; padding: 20px; color: #007bff;">🔄 Analyzing...</div>';
+        }
+    },
+
+    showFinalResult(result) {
+        const cameraId = result.cameraId;
+        const status = document.getElementById(`camera-status-${cameraId}`);
+        const image = document.getElementById(`camera-image-${cameraId}`);
+        const placeholder = document.getElementById(`camera-placeholder-${cameraId}`);
+
+        if (result.success && result.analysis) {
+            // Success
+            if (status) {
+                status.textContent = 'COMPLETE ✓';
+                status.className = 'camera-status success';
+            }
+
+            if (image) {
+                image.classList.remove('hidden');
+            }
+
+            if (placeholder) {
+                placeholder.innerHTML = `
+                    <div style="padding: 15px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; margin-top: 10px;">
+                        <h6 style="margin: 0 0 10px 0; color: #333; font-weight: bold;">Analysis:</h6>
+                        <p style="margin: 0; color: #333; line-height: 1.6; white-space: pre-wrap;">${result.analysis}</p>
+                    </div>
+                `;
+            }
+
+            console.log(`✅ Camera ${cameraId}: Complete`);
+        } else {
+            // Failed
+            if (status) {
+                status.textContent = 'FAILED ✗';
+                status.className = 'camera-status error';
+            }
+
+            if (placeholder) {
+                placeholder.innerHTML = `
+                    <div style="padding: 15px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px; margin-top: 10px;">
+                        <p style="margin: 0; color: #dc3545;">${result.error || 'Analysis failed'}</p>
+                    </div>
+                `;
+            }
+
+            console.log(`❌ Camera ${cameraId}: Failed`);
+        }
+    },
+
+    showCompletionButtons() {
+        const buttonContainer = document.getElementById('snapshot-buttons');
+        if (buttonContainer) {
+            buttonContainer.classList.remove('hidden');
+            buttonContainer.innerHTML = `
+                <div class="form-actions">
+                    <button type="button" onclick="PatrolManagement.closeSnapshotModal()" class="patrol-btn secondary">
+                        ✓ Done
+                    </button>
+                    <button type="button" onclick="PatrolManagement.continueToExecution()" class="patrol-btn primary">
+                        ▶️ Execute Patrol
+                    </button>
+                </div>
             `;
         }
-        if (progressBar) {
-            const percentage = Math.floor((this.analysisProgress.currentStep / this.analysisProgress.totalSteps) * 100);
-            progressBar.style.width = `${percentage}%`;
+    },
+
+    delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    },
+
+    updateSingleCameraUI(cameraId, step, statusText) {
+        // Direct UI update - no state checks, no guards
+        const slot = document.getElementById(`camera-slot-${cameraId}`);
+        const name = document.getElementById(`camera-name-${cameraId}`);
+        const status = document.getElementById(`camera-status-${cameraId}`);
+        const image = document.getElementById(`camera-image-${cameraId}`);
+        const placeholder = document.getElementById(`camera-placeholder-${cameraId}`);
+
+        // Ensure camera slot is visible
+        if (slot) slot.style.display = '';
+
+        // Update camera name
+        if (name) name.textContent = `Camera ${cameraId} - ${this.CAMERA_NAMES[cameraId-1]}`;
+
+        // Keep captured images visible during analysis
+        if (image && image.src) {
+            image.classList.remove('hidden');
         }
 
-        // Hide action buttons during analysis
-        const buttonContainer = document.getElementById('snapshot-buttons');
-        if (buttonContainer) buttonContainer.classList.add('hidden');
+        // Update status and placeholder based on step
+        if (step === 0) {
+            // Waiting state
+            if (status) {
+                status.textContent = 'WAITING...';
+                status.className = 'camera-status waiting';
+            }
+            if (placeholder) {
+                placeholder.innerHTML = '<div class="analysis-waiting">⏳ Waiting for analysis...</div>';
+                placeholder.style.position = 'static';
+                placeholder.style.transform = 'none';
+                placeholder.style.textAlign = 'center';
+                placeholder.style.padding = '20px';
+                placeholder.style.background = '#f8f9fa';
+                placeholder.style.border = '1px solid #e9ecef';
+                placeholder.style.borderRadius = '8px';
+                placeholder.style.marginTop = '10px';
+                placeholder.classList.remove('hidden');
+            }
+        } else if (step >= 1 && step <= 3) {
+            // Processing state (steps 1-3)
+            if (status) {
+                status.textContent = `PROCESSING (${step}/3)`;
+                status.className = 'camera-status processing';
+            }
+            if (placeholder) {
+                placeholder.innerHTML = `
+                    <div class="analysis-processing">
+                        <div class="processing-spinner">🔄</div>
+                        <div class="processing-step">${statusText}</div>
+                        <div class="processing-progress">Step ${step}/3</div>
+                    </div>
+                `;
+                placeholder.style.position = 'static';
+                placeholder.style.transform = 'none';
+                placeholder.style.textAlign = 'center';
+                placeholder.style.padding = '20px';
+                placeholder.style.background = '#f8f9fa';
+                placeholder.style.border = '1px solid #e9ecef';
+                placeholder.style.borderRadius = '8px';
+                placeholder.style.marginTop = '10px';
+                placeholder.classList.remove('hidden');
+            }
+        } else if (step === 4) {
+            // Completed state
+            if (status) {
+                status.textContent = 'ANALYZED ✓';
+                status.className = 'camera-status success';
+            }
+            if (placeholder) {
+                placeholder.innerHTML = '<div class="analysis-completed">✅ Analysis complete!</div>';
+                placeholder.style.position = 'static';
+                placeholder.style.transform = 'none';
+                placeholder.style.textAlign = 'center';
+                placeholder.style.padding = '20px';
+                placeholder.style.background = '#d4edda';
+                placeholder.style.border = '1px solid #c3e6cb';
+                placeholder.style.borderRadius = '8px';
+                placeholder.style.marginTop = '10px';
+                placeholder.classList.remove('hidden');
+            }
+        }
+
+        console.log(`📹 Camera ${cameraId} UI updated: step=${step}, status="${statusText}"`);
     },
 
     updateProgressDisplay(progress) {
-        // Update progress in the modal with proper state management
-        if (this.analysisProgress) {
-            this.analysisProgress = { ...this.analysisProgress, ...progress };
-
-            // Update camera states based on current progress
-            this.updateCameraStates(progress);
-        }
-
+        // Simple, direct progress updates - just update the UI
         const progressText = document.getElementById('snapshot-progress-text');
         const progressBar = document.getElementById('snapshot-progress-bar');
 
@@ -850,124 +946,16 @@ const PatrolManagement = {
             progressBar.style.width = `${overallProgress}%`;
         }
 
-        // Update individual camera visual feedback
-        this.updateCameraVisualFeedback(progress);
+        // Update current camera UI directly
+        if (progress.currentCamera >= 1 && progress.currentCamera <= 4 && progress.currentStep >= 1) {
+            this.updateSingleCameraUI(progress.currentCamera, progress.currentStep, progress.status);
+        }
 
         console.log(`📊 Progress update: Camera ${progress.currentCamera}, Step ${progress.currentStep}/${progress.totalSteps}, ${progress.elapsedTime}s elapsed`);
     },
 
-    updateCameraStates(progress) {
-        if (!this.analysisProgress.cameraStates) return;
 
-        // Update current camera state
-        if (progress.currentCamera && progress.currentCamera >= 1 && progress.currentCamera <= 4) {
-            const currentCamera = progress.currentCamera;
-            const stepName = this.getStepDisplayName(progress.currentStep, progress.status);
-
-            this.analysisProgress.cameraStates[currentCamera] = {
-                status: 'processing',
-                step: progress.currentStep,
-                stepName: stepName,
-                elapsed: progress.currentCameraElapsed || 0
-            };
-
-            // Mark previous cameras as completed if we've moved to a new camera
-            for (let i = 1; i < currentCamera; i++) {
-                if (this.analysisProgress.cameraStates[i].status !== 'completed') {
-                    this.analysisProgress.cameraStates[i] = {
-                        status: 'completed',
-                        step: 3,
-                        stepName: 'Analysis complete ✓',
-                        elapsed: this.analysisProgress.cameraStates[i].elapsed
-                    };
-                }
-            }
-        }
-
-        // Mark analysis as completed for all cameras when finished
-        if (progress.completed) {
-            console.log('🎉 Analysis marked as completed - updating all camera states to completed');
-            for (let i = 1; i <= 4; i++) {
-                // Mark ALL cameras as completed (not just processing ones)
-                if (this.analysisProgress.cameraStates[i] && this.analysisProgress.cameraStates[i].status !== 'failed') {
-                    console.log(`  📹 Camera ${i}: ${this.analysisProgress.cameraStates[i].status} → completed`);
-                    this.analysisProgress.cameraStates[i] = {
-                        status: 'completed',
-                        step: 3,
-                        stepName: 'Analysis complete ✓',
-                        elapsed: this.analysisProgress.cameraStates[i].elapsed
-                    };
-                }
-            }
-        }
-    },
-
-    updateCameraVisualFeedback(progress) {
-        for (let cameraId = 1; cameraId <= 4; cameraId++) {
-            const cameraState = this.analysisProgress.cameraStates[cameraId];
-            const placeholder = document.getElementById(`camera-placeholder-${cameraId}`);
-            const status = document.getElementById(`camera-status-${cameraId}`);
-
-            if (!cameraState || !placeholder || !status) continue;
-
-            // Update visual state based on camera status
-            switch (cameraState.status) {
-                case 'waiting':
-                    status.textContent = 'Waiting for analysis...';
-                    status.className = 'camera-status waiting';
-                    placeholder.innerHTML = '<div class="analysis-waiting">⏳ Waiting for analysis...</div>';
-                    placeholder.classList.remove('hidden');
-                    break;
-
-                case 'processing':
-                    status.textContent = `Processing (${cameraState.step}/3)`;
-                    status.className = 'camera-status processing';
-                    placeholder.innerHTML = `
-                        <div class="analysis-processing">
-                            <div class="processing-spinner">🔄</div>
-                            <div class="processing-step">${cameraState.stepName}</div>
-                            <div class="processing-progress">Step ${cameraState.step}/3</div>
-                            <div class="processing-timer">${cameraState.elapsed}s</div>
-                        </div>
-                    `;
-                    placeholder.classList.remove('hidden');
-                    break;
-
-                case 'completed':
-                    // Only update to generic "completed" state if we don't have analysis results yet
-                    // The showChecklistResults method will later update with full analysis text
-                    status.textContent = 'Analyzed ✓';
-                    status.className = 'camera-status success';
-                    placeholder.innerHTML = '<div class="analysis-completed">✅ Analysis complete!</div>';
-                    placeholder.classList.remove('hidden');
-                    break;
-
-                case 'failed':
-                    status.textContent = 'Failed ✗';
-                    status.className = 'camera-status error';
-                    placeholder.innerHTML = '<div class="analysis-failed">❌ Analysis failed</div>';
-                    placeholder.classList.remove('hidden');
-                    break;
-            }
-        }
-    },
-
-    getStepDisplayName(step, status) {
-        if (status) {
-            return status;
-        }
-
-        const stepNames = {
-            1: 'Preparing image...',
-            2: 'Waiting for LLM...',
-            3: 'Processing response...'
-        };
-        return stepNames[step] || 'Processing...';
-    },
-
-    // Removed deprecated showAIAnalysisProgress method - replaced by showProgressModal
-
-    displayAnalysisResults(analysisResults) {
+    async displayAnalysisResults(analysisResults) {
         console.log('🔍 Displaying AI analysis results:', analysisResults);
 
         // Filter successful results for display
@@ -979,140 +967,101 @@ const PatrolManagement = {
         if (successfulResults.length === 0 && failedResults.length > 0) {
             this.showError('All camera analyses failed. Check network connectivity and try again.');
             this.isAnalyzingSnapshots = false;
-            this.analysisProgress = null;
             return;
         }
 
-        // Transform the modal to show all results (successful and failed)
-        // Note: We do NOT call updateFinalCameraStates() here because the polling
-        // has already been updating camera states in real-time via updateProgressDisplay()
-        this.showChecklistResults(analysisResults);
-
-        this.isAnalyzingSnapshots = false;
-        this.analysisProgress = null;
-    },
-
-    updateFinalCameraStates(analysisResults) {
-        // Update camera states based on final analysis results
-        // This ensures ALL cameras have their final state set before displaying results
-        analysisResults.forEach(result => {
-            if (this.analysisProgress && this.analysisProgress.cameraStates) {
-                const status = result.success ? 'completed' : 'failed';
-                const stepName = result.success ? 'Analysis complete ✓' : `Failed: ${result.error}`;
-
-                // Force update camera state to final status
-                this.analysisProgress.cameraStates[result.cameraId] = {
-                    status: status,
-                    step: result.success ? 3 : 0,
-                    stepName: stepName,
-                    elapsed: this.analysisProgress.cameraStates[result.cameraId]?.elapsed || 0
-                };
-
-                console.log(`🔄 Updated final state for camera ${result.cameraId}: ${status}`);
-            }
-        });
-
-        // Update visual feedback for final states
-        // This will update all camera visual elements with their completed/failed states
-        if (this.analysisProgress) {
-            console.log('🔄 Updating camera visual feedback with final states');
-            this.updateCameraVisualFeedback({ completed: true });
-        }
-    },
-
-    showChecklistResults(analysisResults) {
-        // Update modal title and progress text
+        // Update modal title and progress
         const modalTitle = document.getElementById('snapshot-modal-title');
         const progressText = document.getElementById('snapshot-progress-text');
         const progressBar = document.getElementById('snapshot-progress-bar');
 
-        const successfulResults = analysisResults.filter(r => r.success && r.analysis);
-        const failedResults = analysisResults.filter(r => !r.success);
-
         if (modalTitle) modalTitle.textContent = '🤖 AI Analysis Complete';
         if (progressText) {
-            const successCount = successfulResults.length;
-            const totalCount = analysisResults.length;
-            progressText.textContent = `Analysis complete: ${successCount}/${totalCount} cameras analyzed successfully`;
+            progressText.textContent = `Analysis complete: ${successfulResults.length}/${analysisResults.length} cameras analyzed successfully`;
         }
         if (progressBar) progressBar.style.width = '100%';
 
-        // IMPORTANT: Only update cameras that have completed analysis results
-        // Do NOT override cameras that are still processing
-        for (let cameraId = 1; cameraId <= 4; cameraId++) {
+        // Display each camera result sequentially: "Analyzing..." → "Complete ✓"
+        for (let i = 0; i < analysisResults.length; i++) {
+            const result = analysisResults[i];
+            const cameraId = result.cameraId;
             const slot = document.getElementById(`camera-slot-${cameraId}`);
+            const name = document.getElementById(`camera-name-${cameraId}`);
             const status = document.getElementById(`camera-status-${cameraId}`);
             const image = document.getElementById(`camera-image-${cameraId}`);
             const placeholder = document.getElementById(`camera-placeholder-${cameraId}`);
 
-            // Find analysis result for this camera
-            const cameraResult = analysisResults.find(r => r.cameraId === cameraId);
+            // Ensure camera slot is visible
+            if (slot) slot.style.display = '';
+            if (name) name.textContent = `Camera ${cameraId} - ${this.CAMERA_NAMES[cameraId-1]}`;
 
-            if (cameraResult) {
-                // Always show camera slot if there's a result
-                if (slot) slot.style.display = '';
+            // Step 1: Show "Analyzing..." state
+            if (status) {
+                status.textContent = 'ANALYZING...';
+                status.className = 'camera-status processing';
+            }
+            if (placeholder) {
+                placeholder.innerHTML = '<div class="analysis-processing">🔄 Analyzing...</div>';
+                placeholder.style.textAlign = 'center';
+                placeholder.style.padding = '20px';
+                placeholder.classList.remove('hidden');
+            }
 
-                // Check current camera state to avoid overriding processing states
-                const currentState = this.analysisProgress?.cameraStates?.[cameraId];
+            console.log(`🔄 Camera ${cameraId}: Analyzing...`);
 
-                console.log(`🔍 Camera ${cameraId} current state:`, currentState);
+            // Wait 1 second to show analyzing state
+            await new Promise(resolve => setTimeout(resolve, 1000));
 
-                // Only update if the camera has reached completed/failed state
-                // Do NOT override if camera is still in 'waiting' or 'processing' state
-                if (!currentState || currentState.status === 'completed' || currentState.status === 'failed') {
-                    console.log(`✅ Updating camera ${cameraId} with final results (state: ${currentState?.status || 'none'})`);
-                    if (cameraResult.success && cameraResult.analysis) {
-                        // Successful analysis - update with final results
-                        if (status) {
-                            status.textContent = 'ANALYZED ✓';
-                            status.className = 'camera-status success';
-                        }
-
-                        // Show the snapshot image
-                        if (image) {
-                            image.classList.remove('hidden');
-                            console.log(`✅ Made image visible for camera ${cameraId}:`, image.src);
-                        }
-
-                        // Show analysis text in placeholder
-                        if (placeholder) {
-                            const analysisHTML = this.renderAnalysisHTML(cameraResult);
-                            console.log(`🔍 Setting analysis HTML for camera ${cameraId}:`, analysisHTML);
-                            placeholder.innerHTML = analysisHTML;
-                            this.styleAnalysisPlaceholder(placeholder);
-                            console.log(`✅ Analysis placeholder styled for camera ${cameraId}`);
-                        }
-                    } else {
-                        // Failed analysis - update with error state
-                        if (status) {
-                            status.textContent = 'FAILED ✗';
-                            status.className = 'camera-status error';
-                        }
-
-                        // Show the snapshot image if available
-                        if (image && image.src) {
-                            image.classList.remove('hidden');
-                        }
-
-                        // Show error message in placeholder
-                        if (placeholder) {
-                            const errorHTML = this.renderErrorHTML(cameraResult);
-                            placeholder.innerHTML = errorHTML;
-                            this.styleAnalysisPlaceholder(placeholder, true);
-                            console.log(`⚠️ Error placeholder styled for camera ${cameraId}`);
-                        }
-                    }
-                } else {
-                    // Camera is still processing - do not override current visual state
-                    console.log(`⏭️ Skipping camera ${cameraId} update - still in ${currentState.status} state`);
+            // Step 2: Show completion state with results
+            if (result.success && result.analysis) {
+                // Successful analysis
+                if (status) {
+                    status.textContent = 'COMPLETE ✓';
+                    status.className = 'camera-status success';
                 }
+
+                // Show the snapshot image
+                if (image) {
+                    image.classList.remove('hidden');
+                }
+
+                // Show analysis text in placeholder
+                if (placeholder) {
+                    const analysisHTML = this.renderAnalysisHTML(result);
+                    placeholder.innerHTML = analysisHTML;
+                    this.styleAnalysisPlaceholder(placeholder);
+                }
+
+                console.log(`✅ Camera ${cameraId}: Complete`);
             } else {
-                // No result for this camera - hide it
-                if (slot) slot.style.display = 'none';
+                // Failed analysis
+                if (status) {
+                    status.textContent = 'FAILED ✗';
+                    status.className = 'camera-status error';
+                }
+
+                // Show the snapshot image if available
+                if (image && image.src) {
+                    image.classList.remove('hidden');
+                }
+
+                // Show error message in placeholder
+                if (placeholder) {
+                    const errorHTML = this.renderErrorHTML(result);
+                    placeholder.innerHTML = errorHTML;
+                    this.styleAnalysisPlaceholder(placeholder, true);
+                }
+
+                console.log(`❌ Camera ${cameraId}: Failed`);
+            }
+
+            // Small delay before moving to next camera
+            if (i < analysisResults.length - 1) {
+                await new Promise(resolve => setTimeout(resolve, 500));
             }
         }
 
-        // Update action buttons
+        // Show completion buttons
         const buttonContainer = document.getElementById('snapshot-buttons');
         if (buttonContainer) {
             buttonContainer.classList.remove('hidden');
@@ -1128,9 +1077,10 @@ const PatrolManagement = {
             `;
         }
 
-        // Keep modal open to show results
-        console.log('✅ Checklist results displayed in modal');
+        this.isAnalyzingSnapshots = false;
+        console.log('✅ All analysis results displayed sequentially');
     },
+
 
     renderAnalysisHTML(analysisResult) {
         if (!analysisResult.analysis) {
