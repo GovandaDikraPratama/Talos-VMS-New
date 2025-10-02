@@ -23,26 +23,37 @@ class AIService {
         this.JPEG_QUALITY = 80;        // Compression quality
         this.MAX_FILE_SIZE_MB = 10;    // Maximum file size before compression
 
-        // Security-focused prompt for patrol analysis with checklist generation
-        this.SECURITY_ANALYSIS_PROMPT = `Analyze this security camera image for potential security concerns, suspicious activities, or safety issues.
+        // STAGE 1: Security analysis prompt (returns plain text)
+        this.SECURITY_ANALYSIS_PROMPT = `Analyze this security camera image and provide a detailed assessment covering:
 
-Respond in JSON format with:
-{
-  "analysis": "Your security analysis text here",
-  "checklist": [
-    {"id": 1, "item": "Ensure door is closed and locked", "category": "access_control", "priority": "high"},
-    {"id": 2, "item": "Verify fire extinguisher is visible", "category": "fire_safety", "priority": "medium"}
-  ]
-}
+1. **Security Concerns**: Any suspicious activities, unauthorized access, or security vulnerabilities
+2. **Facility Maintenance**: Equipment condition, infrastructure issues, wear and tear
+3. **Cleaning & Housekeeping**: Cleanliness, clutter, organization, hygiene
+4. **Safety Issues**: Fire hazards, obstructions, emergency exit accessibility, trip hazards
+5. **Compliance**: Visibility of safety equipment, proper signage, emergency lighting
 
-For the checklist, identify 2-5 physical security elements visible in this image that should be verified:
-- Doors/gates (verify closed, locked, proper position)
-- Fire safety equipment (extinguishers, alarms, exit signs)
-- Emergency exits (verify clear, unobstructed)
-- Safety hazards (obstructions, trip hazards)
-- Security equipment (cameras, locks, barriers)
-- Lighting (adequate illumination)
-- Access control (unauthorized access, proper positioning)`;
+Provide a comprehensive analysis in plain text format.`;
+
+        // STAGE 2: Checklist generation prompt (returns JSON array)
+        this.CHECKLIST_GENERATION_PROMPT = `Based on the security analysis provided below, generate a practical verification checklist for security personnel to physically check during patrol.
+
+SECURITY ANALYSIS:
+{ANALYSIS_TEXT}
+
+Generate a JSON array of 3-7 actionable checklist items that can be physically verified. Each item should be:
+- Specific and observable (e.g., "Ensure fire extinguisher is mounted and visible")
+- Based on elements visible in the analyzed image
+- Actionable by patrol personnel
+
+Respond ONLY with a JSON array in this exact format:
+[
+  {"id": 1, "item": "Ensure door is closed and locked", "category": "access_control", "priority": "high"},
+  {"id": 2, "item": "Verify fire extinguisher is visible and accessible", "category": "fire_safety", "priority": "medium"},
+  {"id": 3, "item": "Check for obstructions in walkway", "category": "safety", "priority": "medium"}
+]
+
+Categories: access_control, fire_safety, emergency_exits, safety_hazards, security_equipment, lighting, housekeeping, maintenance
+Priorities: high, medium, low`;
 
         // Progress tracking for current analysis session
         this.currentAnalysis = null;
@@ -269,7 +280,10 @@ For the checklist, identify 2-5 physical security elements visible in this image
     }
 
     /**
-     * Analyze a single image with AI and generate JSON checklist (Phase 2.3 - Optimized)
+     * TWO-STAGE ANALYSIS: Analyze image then generate checklist
+     * Stage 1: Image analysis (security, maintenance, cleaning, safety)
+     * Stage 2: Checklist generation based on analysis
+     *
      * @param {string} imagePath - Path to the image file
      * @param {string} cameraName - Name of the camera for context
      * @param {Object} progressCallback - Optional callback for progress updates
@@ -281,26 +295,25 @@ For the checklist, identify 2-5 physical security elements visible in this image
         // Initialize timing tracking
         const timings = {
             startTime: Date.now(),
-            uploadStart: Date.now(),
-            uploadEnd: null,
-            llmRequestStart: null,
-            llmResponseEnd: null,
+            stage1Start: null,
+            stage1End: null,
+            stage2Start: null,
+            stage2End: null,
             totalTime: null
         };
 
         try {
-            console.log(`🔍 Starting optimized AI analysis for ${cameraName}: ${imagePath}`);
+            console.log(`🔍 Starting TWO-STAGE AI analysis for ${cameraName}: ${imagePath}`);
 
             // Report progress: Step 1 - Image preparation
             if (progressCallback) {
                 progressCallback({
                     step: 1,
-                    totalSteps: 3,
-                    status: 'Preparing image for upload...',
+                    totalSteps: 4,
+                    status: 'Preparing image...',
                     elapsedTime: Date.now() - timings.startTime
                 });
-                // Add delay for UI visibility
-                await new Promise(resolve => setTimeout(resolve, 500));
+                await new Promise(resolve => setTimeout(resolve, 300));
             }
 
             // Check if image file exists
@@ -323,180 +336,109 @@ For the checklist, identify 2-5 physical security elements visible in this image
             const imageBuffer = fs.readFileSync(compressedImageInfo.path);
             const base64Image = imageBuffer.toString('base64');
 
-            console.log(`📸 Image prepared for AI analysis (${Math.round(base64Image.length / 1024)}KB base64)`);
+            console.log(`📸 Image prepared (${Math.round(base64Image.length / 1024)}KB base64)`);
 
-            // Mark upload completion
-            timings.uploadEnd = Date.now();
-
-            // Report progress: Step 2 - Sending to LLM
+            // ========== STAGE 1: SECURITY ANALYSIS ==========
             if (progressCallback) {
                 progressCallback({
                     step: 2,
-                    totalSteps: 3,
-                    status: 'Waiting for LLM response...',
+                    totalSteps: 4,
+                    status: 'Analyzing security & safety...',
                     elapsedTime: Date.now() - timings.startTime
                 });
             }
 
-            // Set up timeout control like ai-test.html
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), this.REQUEST_TIMEOUT);
+            timings.stage1Start = Date.now();
+            const analysisText = await this.callAI(base64Image, this.SECURITY_ANALYSIS_PROMPT, 'Stage 1: Security Analysis');
+            timings.stage1End = Date.now();
 
-            timings.llmRequestStart = Date.now();
+            console.log(`✅ Stage 1 complete: Analysis received (${analysisText.length} chars)`);
 
-            try {
-                // Debug API URL
-                console.log(`🌐 API URL: ${this.API_URL}`);
-                const apiUrl = `${this.API_URL}/chat/completions`;
-                console.log(`🌐 Full API URL: ${apiUrl}`);
-                
-                // Send request using optimized method matching chat.html
-                const aiResponse = await fetch(apiUrl, {
-                    method: 'POST',
-                    signal: controller.signal,
-                    headers: {
-                        'Authorization': `Bearer ${this.API_KEY}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        model: this.AI_MODEL,
-                        messages: [
-                            {
-                                role: 'user',
-                                content: [
-                                    {
-                                        type: "text",
-                                        text: this.SECURITY_ANALYSIS_PROMPT
-                                    },
-                                    {
-                                        type: "image_url",
-                                        image_url: {
-                                            url: `data:image/jpeg;base64,${base64Image}`
-                                        }
-                                    }
-                                ]
-                            }
-                        ],
-                        max_tokens: 1000,
-                        temperature: 0.1
-                    })
+            // ========== STAGE 2: CHECKLIST GENERATION ==========
+            if (progressCallback) {
+                progressCallback({
+                    step: 3,
+                    totalSteps: 4,
+                    status: 'Generating checklist...',
+                    elapsedTime: Date.now() - timings.startTime
                 });
-
-                clearTimeout(timeoutId);
-                timings.llmResponseEnd = Date.now();
-
-                // Report progress: Step 3 - Processing response
-                if (progressCallback) {
-                    progressCallback({
-                        step: 3,
-                        totalSteps: 3,
-                        status: 'Processing AI response...',
-                        elapsedTime: Date.now() - timings.startTime
-                    });
-                }
-
-                if (!aiResponse.ok) {
-                    const errorText = await aiResponse.text();
-                    throw new Error(`AI API Error: ${aiResponse.status} ${aiResponse.statusText}\nResponse: ${errorText}`);
-                }
-
-                const data = await aiResponse.json();
-
-                if (data.choices && data.choices[0] && data.choices[0].message) {
-                    let responseContent = data.choices[0].message.content;
-
-                    // Try to parse as JSON, fallback to plain text
-                    let analysisText = '';
-                    let checklist = [];
-
-                    try {
-                        // Strip markdown code blocks if present (```json ... ``` or ``` ... ```)
-                        let jsonContent = responseContent;
-
-                        // Remove ```json ... ``` or ``` ... ```
-                        const codeBlockMatch = jsonContent.match(/```(?:json)?\s*\n?([\s\S]*?)\n?```/);
-                        if (codeBlockMatch) {
-                            jsonContent = codeBlockMatch[1];
-                        }
-
-                        const parsed = JSON.parse(jsonContent.trim());
-                        analysisText = parsed.analysis || responseContent;
-                        checklist = parsed.checklist || [];
-                    } catch (e) {
-                        // If not valid JSON, treat entire response as analysis text
-                        analysisText = responseContent;
-                        checklist = [];
-                        console.warn(`⚠️ Could not parse JSON response for ${cameraName}:`, e.message);
-                    }
-
-                    console.log(`🤖 AI analysis completed for ${cameraName} with ${checklist.length} checklist items`);
-
-                    // Calculate final timings
-                    timings.totalTime = Date.now() - timings.startTime;
-
-                    // Report completion
-                    if (progressCallback) {
-                        progressCallback({
-                            step: 3,
-                            totalSteps: 3,
-                            status: 'Analysis complete!',
-                            elapsedTime: timings.totalTime,
-                            completed: true
-                        });
-                        // Add delay for UI visibility before moving to next camera
-                        await new Promise(resolve => setTimeout(resolve, 300));
-                    }
-
-                    return {
-                        success: true,
-                        camera: cameraName,
-                        analysis: analysisText.trim(),
-                        checklist: checklist,
-                        timestamp: new Date().toISOString(),
-                        modelUsed: this.AI_MODEL,
-                        timings: {
-                            uploadTime: timings.uploadEnd - timings.uploadStart,
-                            llmResponseTime: timings.llmResponseEnd - timings.llmRequestStart,
-                            totalTime: timings.totalTime
-                        },
-                        performance: {
-                            originalSize: compressedImageInfo.originalSize,
-                            processedSize: compressedImageInfo.size,
-                            compressed: compressedImageInfo.compressed,
-                            compressionRatio: compressedImageInfo.compressionRatio
-                        }
-                    };
-                } else {
-                    throw new Error('Invalid response format from AI service');
-                }
-
-            } catch (fetchError) {
-                clearTimeout(timeoutId);
-                throw fetchError;
             }
+
+            timings.stage2Start = Date.now();
+            const checklistPrompt = this.CHECKLIST_GENERATION_PROMPT.replace('{ANALYSIS_TEXT}', analysisText);
+            const checklistResponse = await this.callAI(null, checklistPrompt, 'Stage 2: Checklist Generation');
+            timings.stage2End = Date.now();
+
+            // Parse checklist JSON
+            let checklist = [];
+            try {
+                // Strip markdown code blocks if present
+                let jsonContent = checklistResponse;
+                const codeBlockMatch = jsonContent.match(/```(?:json)?\s*\n?([\s\S]*?)\n?```/);
+                if (codeBlockMatch) {
+                    jsonContent = codeBlockMatch[1];
+                }
+
+                checklist = JSON.parse(jsonContent.trim());
+                console.log(`✅ Stage 2 complete: ${checklist.length} checklist items generated`);
+            } catch (e) {
+                console.warn(`⚠️ Could not parse checklist JSON for ${cameraName}:`, e.message);
+                console.warn(`Raw response: ${checklistResponse.substring(0, 200)}...`);
+                checklist = [];
+            }
+
+            // Report completion
+            timings.totalTime = Date.now() - timings.startTime;
+
+            if (progressCallback) {
+                progressCallback({
+                    step: 4,
+                    totalSteps: 4,
+                    status: 'Analysis complete!',
+                    elapsedTime: timings.totalTime,
+                    completed: true
+                });
+                await new Promise(resolve => setTimeout(resolve, 300));
+            }
+
+            return {
+                success: true,
+                camera: cameraName,
+                analysis: analysisText.trim(),
+                checklist: checklist,
+                timestamp: new Date().toISOString(),
+                modelUsed: this.AI_MODEL,
+                timings: {
+                    stage1Time: timings.stage1End - timings.stage1Start,
+                    stage2Time: timings.stage2End - timings.stage2Start,
+                    totalTime: timings.totalTime
+                },
+                performance: {
+                    originalSize: compressedImageInfo.originalSize,
+                    processedSize: compressedImageInfo.size,
+                    compressed: compressedImageInfo.compressed,
+                    compressionRatio: compressedImageInfo.compressionRatio
+                }
+            };
 
         } catch (error) {
-            let errorMessage = error.message;
-            if (error.name === 'AbortError') {
-                errorMessage = `AI analysis timed out after ${this.REQUEST_TIMEOUT / 1000} seconds. The model might be loading or processing slowly.`;
-            }
-
-            console.error(`❌ AI analysis failed for ${cameraName}:`, errorMessage);
+            console.error(`❌ AI analysis failed for ${cameraName}:`, error.message);
 
             // Calculate partial timing if available
-            const partialTimings = {};
-            if (timings.uploadEnd) {
-                partialTimings.uploadTime = timings.uploadEnd - timings.uploadStart;
+            const partialTimings = {
+                totalTime: Date.now() - timings.startTime
+            };
+            if (timings.stage1End) {
+                partialTimings.stage1Time = timings.stage1End - timings.stage1Start;
             }
-            if (timings.llmResponseEnd) {
-                partialTimings.llmResponseTime = timings.llmResponseEnd - timings.llmRequestStart;
+            if (timings.stage2End) {
+                partialTimings.stage2Time = timings.stage2End - timings.stage2Start;
             }
-            partialTimings.totalTime = Date.now() - timings.startTime;
 
             return {
                 success: false,
                 camera: cameraName,
-                error: errorMessage,
+                error: error.message,
                 timestamp: new Date().toISOString(),
                 timings: partialTimings,
                 performance: compressedImageInfo ? {
@@ -515,6 +457,83 @@ For the checklist, identify 2-5 physical security elements visible in this image
                     console.warn('⚠️ Failed to cleanup compressed image:', cleanupError.message);
                 }
             }
+        }
+    }
+
+    /**
+     * Helper method to call AI API
+     * @param {string|null} base64Image - Base64 encoded image (null for text-only)
+     * @param {string} promptText - Text prompt
+     * @param {string} stageName - Stage name for logging
+     * @returns {Promise<string>} AI response text
+     */
+    async callAI(base64Image, promptText, stageName) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), this.REQUEST_TIMEOUT);
+
+        try {
+            console.log(`🌐 ${stageName}: Calling AI API...`);
+
+            const apiUrl = `${this.API_URL}/chat/completions`;
+
+            // Build message content
+            const messageContent = [];
+            messageContent.push({
+                type: "text",
+                text: promptText
+            });
+
+            // Add image if provided
+            if (base64Image) {
+                messageContent.push({
+                    type: "image_url",
+                    image_url: {
+                        url: `data:image/jpeg;base64,${base64Image}`
+                    }
+                });
+            }
+
+            const aiResponse = await fetch(apiUrl, {
+                method: 'POST',
+                signal: controller.signal,
+                headers: {
+                    'Authorization': `Bearer ${this.API_KEY}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    model: this.AI_MODEL,
+                    messages: [
+                        {
+                            role: 'user',
+                            content: messageContent
+                        }
+                    ],
+                    max_tokens: base64Image ? 1000 : 500, // Less tokens for checklist generation
+                    temperature: 0.1
+                })
+            });
+
+            clearTimeout(timeoutId);
+
+            if (!aiResponse.ok) {
+                const errorText = await aiResponse.text();
+                throw new Error(`AI API Error (${stageName}): ${aiResponse.status} ${aiResponse.statusText}\nResponse: ${errorText}`);
+            }
+
+            const data = await aiResponse.json();
+
+            if (data.choices && data.choices[0] && data.choices[0].message) {
+                return data.choices[0].message.content;
+            } else {
+                throw new Error(`Invalid response format from AI service (${stageName})`);
+            }
+
+        } catch (error) {
+            clearTimeout(timeoutId);
+            if (error.name === 'AbortError') {
+                throw new Error(`${stageName} timed out after ${this.REQUEST_TIMEOUT / 1000} seconds`);
+            }
+            throw error;
         }
     }
 
