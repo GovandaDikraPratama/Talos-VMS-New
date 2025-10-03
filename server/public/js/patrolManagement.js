@@ -1672,9 +1672,137 @@ const PatrolManagement = {
         }
     },
 
+    rebuildSnapshotCaptureModal() {
+        const modal = document.getElementById('snapshot-modal');
+        if (!modal) {
+            console.error('Snapshot modal not found');
+            return;
+        }
+
+        const modalContentDiv = modal.querySelector('.modal-content.snapshot-content');
+        if (!modalContentDiv) {
+            console.error('Modal content div not found');
+            return;
+        }
+
+        // Rebuild the original snapshot capture modal structure
+        modalContentDiv.innerHTML = `
+            <div class="modal-header">
+                <h4 id="snapshot-modal-title">Capturing Security Snapshots</h4>
+                <button id="snapshot-modal-close" class="modal-close">&times;</button>
+            </div>
+
+            <div class="snapshot-info">
+                <p>Capturing snapshots from all cameras for patrol: <strong id="snapshot-patrol-name">Patrol Name</strong></p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="snapshot-progress">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="snapshot-progress-bar"></div>
+                </div>
+                <div class="progress-text" id="snapshot-progress-text">Preparing capture...</div>
+            </div>
+
+            <!-- Camera Grid -->
+            <div class="snapshot-cameras">
+                <!-- Camera 1 -->
+                <div class="snapshot-camera-slot" id="camera-slot-1">
+                    <div class="camera-header">
+                        <h5 id="camera-name-1">Camera 1 - Main Entrance</h5>
+                        <div id="camera-status-1" class="camera-status waiting">Waiting...</div>
+                    </div>
+                    <div class="camera-capture-view">
+                        <img id="camera-image-1" class="captured-image hidden" alt="Camera 1 Capture">
+                        <div id="camera-placeholder-1" class="capture-placeholder">Preparing...</div>
+                    </div>
+                </div>
+
+                <!-- Camera 2 -->
+                <div class="snapshot-camera-slot" id="camera-slot-2">
+                    <div class="camera-header">
+                        <h5 id="camera-name-2">Camera 2 - Parking Lot</h5>
+                        <div id="camera-status-2" class="camera-status waiting">Waiting...</div>
+                    </div>
+                    <div class="camera-capture-view">
+                        <img id="camera-image-2" class="captured-image hidden" alt="Camera 2 Capture">
+                        <div id="camera-placeholder-2" class="capture-placeholder">Preparing...</div>
+                    </div>
+                </div>
+
+                <!-- Camera 3 -->
+                <div class="snapshot-camera-slot" id="camera-slot-3">
+                    <div class="camera-header">
+                        <h5 id="camera-name-3">Camera 3 - Back Exit</h5>
+                        <div id="camera-status-3" class="camera-status waiting">Waiting...</div>
+                    </div>
+                    <div class="camera-capture-view">
+                        <img id="camera-image-3" class="captured-image hidden" alt="Camera 3 Capture">
+                        <div id="camera-placeholder-3" class="capture-placeholder">Preparing...</div>
+                    </div>
+                </div>
+
+                <!-- Camera 4 -->
+                <div class="snapshot-camera-slot" id="camera-slot-4">
+                    <div class="camera-header">
+                        <h5 id="camera-name-4">Camera 4 - Office Area</h5>
+                        <div id="camera-status-4" class="camera-status waiting">Waiting...</div>
+                    </div>
+                    <div class="camera-capture-view">
+                        <img id="camera-image-4" class="captured-image hidden" alt="Camera 4 Capture">
+                        <div id="camera-placeholder-4" class="capture-placeholder">Preparing...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="snapshot-actions hidden" id="snapshot-buttons">
+                <div class="form-actions">
+                    <button type="button" id="retry-snapshot-capture" class="patrol-btn secondary">
+                        🔄 Retry Capture
+                    </button>
+                    <button type="button" id="continue-to-analysis" class="patrol-btn primary">
+                        ➡️ Continue to Analysis
+                    </button>
+                </div>
+            </div>
+        `;
+
+        // Re-attach close button event listener
+        const closeBtn = modalContentDiv.querySelector('#snapshot-modal-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => this.closeSnapshotModal());
+        }
+
+        // Re-attach retry button event listener
+        const retryBtn = document.getElementById('retry-snapshot-capture');
+        if (retryBtn) {
+            retryBtn.addEventListener('click', () => {
+                if (this.captureProgress && this.captureProgress.patrolId) {
+                    this.retrySnapshotCapture(this.captureProgress.patrolId);
+                }
+            });
+        }
+
+        // Re-attach continue button event listener
+        const continueBtn = document.getElementById('continue-to-analysis');
+        if (continueBtn) {
+            continueBtn.addEventListener('click', () => {
+                const patrolId = continueBtn.dataset.patrolId;
+                if (patrolId) {
+                    this.continueToAnalysis(patrolId);
+                }
+            });
+        }
+    },
+
     showSnapshotCaptureModal() {
         const modal = document.getElementById('snapshot-modal');
         if (modal) {
+            // Rebuild modal structure to ensure all elements exist
+            this.rebuildSnapshotCaptureModal();
+
+            // Show modal
             modal.classList.remove('hidden');
 
             // Initialize modal content

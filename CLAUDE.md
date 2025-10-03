@@ -166,3 +166,4 @@ server/
 **Phase 2.3-2.5 (AI Analysis)**: 🔄 **IN DEVELOPMENT**
 - Next step: Implement sequential AI image analysis using OpenWebUI API
 - AI service configuration already available in `/config` file
+- if the port is being used probably it already run, just continue with testing or implementation. do not kill it, unless you need to restart the server.
