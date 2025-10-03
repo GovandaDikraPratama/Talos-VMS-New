@@ -55,6 +55,8 @@ function writePatrols(patrols) {
             status: patrol.status || 'draft',
             snapshots: patrol.snapshots || [],
             checklist: patrol.checklist || [],
+            analysisResults: patrol.analysisResults || [],
+            analyzedAt: patrol.analyzedAt || null,
             lastExecuted: patrol.lastExecuted || null
         }));
 
@@ -185,7 +187,7 @@ router.post('/', (req, res) => {
 // PUT /api/patrols/:id - Update patrol
 router.put('/:id', (req, res) => {
     try {
-        const { name, description, status } = req.body;
+        const { name, description, status, checklist } = req.body;
         const patrolId = req.params.id;
 
         // Validation
@@ -210,10 +212,10 @@ router.put('/:id', (req, res) => {
             });
         }
 
-        if (status && !['draft', 'capturing', 'ready', 'executed'].includes(status)) {
+        if (status && !['draft', 'capturing', 'captured', 'analyzed', 'ready', 'executed'].includes(status)) {
             return res.status(400).json({
                 success: false,
-                error: 'Invalid status. Must be draft, capturing, ready, or executed'
+                error: 'Invalid status. Must be draft, capturing, captured, analyzed, ready, or executed'
             });
         }
 
@@ -243,6 +245,12 @@ router.put('/:id', (req, res) => {
             description: description ? description.trim() : patrols[patrolIndex].description,
             status: status || patrols[patrolIndex].status
         };
+
+        // Update checklist if provided (Phase 2.4)
+        if (checklist && Array.isArray(checklist)) {
+            updatedPatrol.checklist = checklist;
+            console.log(`📋 Updated checklist for patrol "${name}" with ${checklist.length} items`);
+        }
 
         patrols[patrolIndex] = updatedPatrol;
 
@@ -367,7 +375,7 @@ router.post('/:id/capture-snapshots', async (req, res) => {
         // Update status based on capture results
         const successfulCaptures = snapshots.filter(s => s.success).length;
         if (successfulCaptures === 4) {
-            patrols[patrolIndex].status = 'ready'; // All captures successful
+            patrols[patrolIndex].status = 'captured'; // All captures successful, ready for analysis
         } else if (successfulCaptures > 0) {
             patrols[patrolIndex].status = 'partial'; // Some captures successful
         } else {
@@ -551,8 +559,30 @@ router.post('/:id/analyze-snapshots', async (req, res) => {
             failed: allResults.filter(r => !r.success).length
         };
 
-        // Update patrol with all analysis results
+        // Consolidate all checklists from analysisResults into a single patrol.checklist array
+        let consolidatedChecklist = [];
+        let checklistIdCounter = 1;
+
+        allResults.forEach(result => {
+            if (result.success && result.checklist && Array.isArray(result.checklist)) {
+                result.checklist.forEach(item => {
+                    consolidatedChecklist.push({
+                        id: checklistIdCounter++,
+                        item: item.item,
+                        category: item.category || 'general',
+                        priority: item.priority || 'medium',
+                        cameraId: result.cameraId,
+                        cameraName: result.cameraName
+                    });
+                });
+            }
+        });
+
+        console.log(`📋 Consolidated ${consolidatedChecklist.length} checklist items from ${allResults.length} cameras`);
+
+        // Update patrol with all analysis results and consolidated checklist
         patrols[patrolIndex].analysisResults = allResults;
+        patrols[patrolIndex].checklist = consolidatedChecklist;
         patrols[patrolIndex].status = 'analyzed';
         patrols[patrolIndex].analyzedAt = new Date().toISOString();
         writePatrols(patrols);
@@ -568,6 +598,53 @@ router.post('/:id/analyze-snapshots', async (req, res) => {
         res.status(500).json({
             success: false,
             error: 'Failed to analyze snapshots: ' + error.message
+        });
+    }
+});
+
+// POST /api/patrols/:id/save-template - Save analyzed patrol as ready template (Phase 2.4)
+router.post('/:id/save-template', (req, res) => {
+    try {
+        const patrolId = req.params.id;
+        const patrols = readPatrols();
+        const patrolIndex = patrols.findIndex(p => p.id === patrolId);
+
+        if (patrolIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                error: 'Patrol not found'
+            });
+        }
+
+        const patrol = patrols[patrolIndex];
+
+        // Validate that patrol has been analyzed
+        if (patrol.status !== 'analyzed') {
+            return res.status(400).json({
+                success: false,
+                error: 'Patrol must be analyzed before saving as template'
+            });
+        }
+
+        // Update status to ready
+        patrols[patrolIndex].status = 'ready';
+
+        if (writePatrols(patrols)) {
+            console.log(`✅ Patrol "${patrol.name}" saved as template with ${patrol.checklist?.length || 0} checklist items`);
+
+            res.json({
+                success: true,
+                message: 'Patrol template saved successfully',
+                patrol: patrols[patrolIndex]
+            });
+        } else {
+            throw new Error('Failed to write patrol data');
+        }
+    } catch (error) {
+        console.error('Error saving patrol template:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to save patrol template: ' + error.message
         });
     }
 });

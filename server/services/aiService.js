@@ -40,20 +40,36 @@ Provide a comprehensive analysis in plain text format.`;
 SECURITY ANALYSIS:
 {ANALYSIS_TEXT}
 
-Generate a JSON array of 3-7 actionable checklist items that can be physically verified. Each item should be:
-- Specific and observable (e.g., "Ensure fire extinguisher is mounted and visible")
-- Based on elements visible in the analyzed image
-- Actionable by patrol personnel
+Generate a JSON array of 3-7 SPECIFIC, OBSERVABLE, ACTIONABLE checklist items that patrol personnel can physically verify by looking at this exact location.
+
+IMPORTANT GUIDELINES:
+✓ GOOD items are specific and observable:
+  - "Verify main entrance door is fully closed and lock engaged"
+  - "Confirm fire extinguisher mounted on wall and pressure gauge in green zone"
+  - "Check emergency exit sign is illuminated and visible"
+  - "Ensure hallway floor is clear of obstructions and debris"
+
+✗ BAD items are vague and generic:
+  - "Check security" (too vague)
+  - "Monitor the area" (not actionable)
+  - "Ensure safety" (not specific)
+  - "Review access" (not observable)
+
+Each item MUST:
+- Reference specific physical elements visible in the analyzed image
+- Use action verbs: "Verify", "Confirm", "Check", "Ensure", "Inspect"
+- Be completable in 30 seconds by looking at the scene
+- Have clear pass/fail criteria
 
 Respond ONLY with a JSON array in this exact format:
 [
-  {"id": 1, "item": "Ensure door is closed and locked", "category": "access_control", "priority": "high"},
-  {"id": 2, "item": "Verify fire extinguisher is visible and accessible", "category": "fire_safety", "priority": "medium"},
-  {"id": 3, "item": "Check for obstructions in walkway", "category": "safety", "priority": "medium"}
+  {"id": 1, "item": "Verify main entrance door is fully closed with deadbolt engaged", "category": "access_control", "priority": "high"},
+  {"id": 2, "item": "Confirm fire extinguisher is mounted, visible, and pressure gauge shows green", "category": "fire_safety", "priority": "high"},
+  {"id": 3, "item": "Check hallway is clear of obstructions, debris, and trip hazards", "category": "safety_hazards", "priority": "medium"}
 ]
 
-Categories: access_control, fire_safety, emergency_exits, safety_hazards, security_equipment, lighting, housekeeping, maintenance
-Priorities: high, medium, low`;
+Available categories: access_control, fire_safety, emergency_exits, safety_hazards, security_equipment, lighting, housekeeping, maintenance
+Available priorities: high, medium, low`;
 
         // Progress tracking for current analysis session
         this.currentAnalysis = null;

@@ -18,6 +18,7 @@ const PatrolManagement = {
 
     // UI state management
     currentEditId: null,
+    currentPatrolId: null,
 
     // Capture workflow state
     isCapturingSnapshots: false,
@@ -221,27 +222,685 @@ const PatrolManagement = {
         const patrol = this.patrols.find(p => p.id === patrolId);
         if (!patrol) return;
 
-        const modal = document.getElementById('patrol-modal');
-        const modalTitle = document.getElementById('modal-title');
-        const submitBtnText = document.getElementById('submit-btn-text');
-        const nameField = document.getElementById('patrol-name');
-        const descField = document.getElementById('patrol-description');
+        // Check if patrol has analysis results - if so, show enhanced view
+        if (patrol.analysisResults && patrol.analysisResults.length > 0) {
+            this.showEnhancedEditView(patrol);
+        } else if (patrol.status === 'captured' && patrol.snapshots && patrol.snapshots.length > 0) {
+            // For captured patrols (with snapshots but no analysis), show snapshots with continue to analysis button
+            this.continuePatrolAnalysis(patrolId);
+        } else {
+            // Show basic edit form for draft patrols without snapshots
+            const modal = document.getElementById('patrol-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const submitBtnText = document.getElementById('submit-btn-text');
+            const nameField = document.getElementById('patrol-name');
+            const descField = document.getElementById('patrol-description');
 
-        if (modal && modalTitle && submitBtnText && nameField && descField) {
-            // Set form values
-            nameField.value = patrol.name;
-            descField.value = patrol.description || '';
-            this.currentEditId = patrolId;
+            if (modal && modalTitle && submitBtnText && nameField && descField) {
+                // Set form values
+                nameField.value = patrol.name;
+                descField.value = patrol.description || '';
+                this.currentEditId = patrolId;
 
-            // Set modal for editing
-            modalTitle.textContent = 'Edit Patrol';
-            submitBtnText.textContent = 'Update Patrol';
+                // Set modal for editing
+                modalTitle.textContent = 'Edit Patrol';
+                submitBtnText.textContent = 'Update Patrol';
 
-            // Show modal
-            modal.classList.remove('hidden');
+                // Show modal
+                modal.classList.remove('hidden');
 
-            // Focus on name field
-            setTimeout(() => nameField.focus(), 100);
+                // Focus on name field
+                setTimeout(() => nameField.focus(), 100);
+            }
+        }
+    },
+
+    showEnhancedEditView(patrol) {
+        const modal = document.getElementById('snapshot-modal');
+        if (!modal) {
+            console.error('❌ Enhanced view: Modal not found');
+            return;
+        }
+
+        // Store current patrol ID
+        this.currentEditId = patrol.id;
+
+        // Build the complete modal content using the same structure as snapshot capture
+        const modalContentDiv = modal.querySelector('.modal-content.snapshot-content');
+        if (!modalContentDiv) {
+            console.error('❌ Enhanced view: Modal content div not found');
+            return;
+        }
+
+        // Build patrol info section with editable name
+        const patrolInfoHTML = `
+            <div class="snapshot-info" style="background: white; padding: 20px 30px; border-bottom: 1px solid #e9ecef;">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; font-weight: 600; color: #2c3e50; margin-bottom: 8px; font-size: 14px;">
+                        Patrol Name
+                    </label>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="text" id="edit-patrol-name-input"
+                               value="${this.escapeHtml(patrol.name)}"
+                               style="flex: 1; padding: 10px 14px; border: 2px solid #e9ecef; border-radius: 6px; font-size: 14px; font-family: inherit;"
+                               maxlength="100">
+                        <button type="button" onclick="PatrolManagement.updatePatrolName()"
+                                class="patrol-btn" style="background: #3498db; color: white; padding: 10px 20px; min-width: auto;">
+                            💾 Update Name
+                        </button>
+                    </div>
+                </div>
+                <p style="margin: 0; color: #6c757d; font-size: 13px; line-height: 1.6;">
+                    <strong style="color: #2c3e50;">Description:</strong> ${this.escapeHtml(patrol.description || 'No description')}<br>
+                    <strong style="color: #2c3e50;">Created:</strong> ${this.formatDate(patrol.created)}<br>
+                    <strong style="color: #2c3e50;">Status:</strong> <span class="status-badge ${patrol.status}">${this.getStatusDisplayName(patrol.status)}</span>
+                </p>
+            </div>
+        `;
+
+        // Build camera grid using proper snapshot-cameras structure
+        let cameraGridHTML = '<div class="snapshot-cameras">';
+
+        for (let i = 1; i <= 4; i++) {
+            const snapshot = patrol.snapshots?.find(s => s.cameraId === i);
+            const analysisResult = patrol.analysisResults?.find(r => r.cameraId === i);
+            const cameraChecklist = patrol.checklist?.filter(c => c.cameraId === i) || [];
+
+            cameraGridHTML += `
+                <div class="snapshot-camera-slot" id="camera-slot-${i}">
+                    <div class="camera-header">
+                        <h5>Camera ${i} - ${this.CAMERA_NAMES[i-1]}</h5>
+                    </div>
+                    <div class="camera-capture-view">
+            `;
+
+            // Show snapshot
+            if (snapshot && snapshot.success) {
+                cameraGridHTML += `
+                    <img src="${snapshot.url}"
+                         class="captured-image"
+                         alt="Camera ${i}"
+                         style="display: block; margin-bottom: 12px;">
+                `;
+            }
+
+            // Show AI Analysis
+            if (analysisResult && analysisResult.success) {
+                cameraGridHTML += `
+                    <div style="margin-bottom: 12px; padding: 0 4px;">
+                        <h6 style="margin: 0 0 8px 0; color: #495057; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                            AI Analysis
+                        </h6>
+                        <div style="max-height: 120px; overflow-y: auto; padding: 10px; background: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 11px; line-height: 1.5; color: #374151;">
+                            ${this.escapeHtml(analysisResult.analysis).replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Show checklist items (no scroll, with edit/delete/reorder features)
+            cameraGridHTML += `
+                <div class="checklist-section" style="margin-top: 16px; padding: 0 4px; border-top: 1px solid #e5e7eb; padding-top: 12px;">
+                    <h6 style="margin: 0 0 10px 0; color: #495057; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                        Checklist (${cameraChecklist.length})
+                    </h6>
+                    <div class="checklist-items" data-camera="${i}">
+            `;
+
+            cameraChecklist.forEach((item, index) => {
+                const itemId = `${i}-${item.id || index + 1}`;
+                cameraGridHTML += `
+                    <div class="checklist-item" draggable="true" data-item-id="${itemId}" data-checklist-id="${item.id}" data-category="${this.escapeHtml(item.category || 'general')}" style="
+                        display: flex;
+                        align-items: flex-start;
+                        gap: 6px;
+                        padding: 8px;
+                        border-radius: 4px;
+                        transition: background 0.2s;
+                        margin-bottom: 6px;
+                        position: relative;
+                    ">
+                        <button class="item-action-btn move" style="
+                            background: none;
+                            border: none;
+                            cursor: grab;
+                            padding: 0;
+                            font-size: 12px;
+                            line-height: 1;
+                            color: #d1d5db;
+                            flex-shrink: 0;
+                        " title="Drag to reorder">⋮⋮</button>
+                        <input type="checkbox" class="checklist-checkbox" id="check-${itemId}" style="
+                            width: 16px;
+                            height: 16px;
+                            margin-top: 2px;
+                            cursor: pointer;
+                            flex-shrink: 0;
+                        ">
+                        <label for="check-${itemId}" class="checklist-label" style="
+                            flex: 1;
+                            font-size: 12px;
+                            color: #111827;
+                            cursor: pointer;
+                            line-height: 1.4;
+                            min-width: 0;
+                            word-wrap: break-word;
+                        ">${this.escapeHtml(item.item)}</label>
+                        <input type="text" class="edit-input" value="${this.escapeHtml(item.item)}" style="
+                            flex: 1;
+                            padding: 4px 6px;
+                            border: 2px solid #3b82f6;
+                            border-radius: 4px;
+                            font-size: 12px;
+                            outline: none;
+                            display: none;
+                        ">
+                        <span class="item-priority priority-${item.priority}" style="
+                            font-size: 10px;
+                            font-weight: 600;
+                            text-transform: uppercase;
+                            padding: 2px 6px;
+                            border-radius: 4px;
+                            flex-shrink: 0;
+                        ">${item.priority}</span>
+                        <div class="item-actions" style="
+                            display: flex;
+                            gap: 2px;
+                            opacity: 0;
+                            transition: opacity 0.2s;
+                        ">
+                            <button class="item-action-btn edit" style="
+                                background: none;
+                                border: none;
+                                cursor: pointer;
+                                padding: 2px 4px;
+                                border-radius: 3px;
+                                font-size: 12px;
+                                color: #6b7280;
+                            " title="Edit item">✏️</button>
+                            <button class="item-action-btn delete" style="
+                                background: none;
+                                border: none;
+                                cursor: pointer;
+                                padding: 2px 4px;
+                                border-radius: 3px;
+                                font-size: 12px;
+                                color: #6b7280;
+                            " title="Delete item">🗑️</button>
+                        </div>
+                        <div class="edit-actions" style="display: none; gap: 4px;">
+                            <button class="save-btn" style="
+                                padding: 4px 8px;
+                                border: none;
+                                border-radius: 4px;
+                                font-size: 11px;
+                                cursor: pointer;
+                                font-weight: 600;
+                                background: #10b981;
+                                color: white;
+                            ">Save</button>
+                            <button class="cancel-btn" style="
+                                padding: 4px 8px;
+                                border: none;
+                                border-radius: 4px;
+                                font-size: 11px;
+                                cursor: pointer;
+                                font-weight: 600;
+                                background: #e5e7eb;
+                                color: #374151;
+                            ">Cancel</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cameraGridHTML += `
+                    </div>
+                    <button class="add-item-btn" data-camera="${i}" style="
+                        width: 100%;
+                        padding: 8px;
+                        margin-top: 8px;
+                        border: 2px dashed #d1d5db;
+                        background: none;
+                        border-radius: 4px;
+                        color: #6b7280;
+                        font-size: 12px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                    ">+ Add New Item</button>
+                </div>
+            `;
+
+            cameraGridHTML += `</div></div>`;
+        }
+
+        cameraGridHTML += '</div>';
+
+        // Assemble complete modal content
+        modalContentDiv.innerHTML = `
+            <div class="modal-header">
+                <h4 id="snapshot-modal-title">📋 Edit Patrol</h4>
+                <button id="snapshot-modal-close" class="modal-close">&times;</button>
+            </div>
+            ${patrolInfoHTML}
+            ${cameraGridHTML}
+            <div class="snapshot-actions" id="snapshot-buttons">
+                <div class="form-actions">
+                    <button type="button" onclick="PatrolManagement.saveChecklistChanges()" class="patrol-btn" style="background: #10b981; color: white;">
+                        💾 Save Changes
+                    </button>
+                    <button type="button" onclick="PatrolManagement.closeSnapshotModal()" class="patrol-btn secondary">
+                        Close
+                    </button>
+                </div>
+            </div>
+        `;
+
+        // Re-attach close button event listener
+        const closeBtn = modalContentDiv.querySelector('#snapshot-modal-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => this.closeSnapshotModal());
+        }
+
+        // Initialize checklist functionality
+        this.initializeChecklistInteractions();
+
+        // Show modal
+        modal.classList.remove('hidden');
+    },
+
+    async saveChecklistChanges() {
+        if (!this.currentEditId) {
+            this.showError('No patrol selected');
+            return;
+        }
+
+        try {
+            // Collect all checklist items from all cameras
+            const consolidatedChecklist = [];
+            let checklistIdCounter = 1;
+
+            // Iterate through each camera's checklist
+            for (let cameraId = 1; cameraId <= 4; cameraId++) {
+                const container = document.querySelector(`.checklist-items[data-camera="${cameraId}"]`);
+                if (!container) continue;
+
+                const items = container.querySelectorAll('.checklist-item');
+                items.forEach(item => {
+                    const label = item.querySelector('.checklist-label');
+                    const prioritySpan = item.querySelector('.item-priority');
+
+                    if (label && label.textContent.trim()) {
+                        // Extract priority from class name
+                        let priority = 'medium';
+                        if (prioritySpan) {
+                            const priorityClasses = prioritySpan.className.split(' ');
+                            const priorityClass = priorityClasses.find(c => c.startsWith('priority-'));
+                            if (priorityClass) {
+                                priority = priorityClass.replace('priority-', '');
+                            }
+                        }
+
+                        // Get category from data attribute or infer from content
+                        let category = item.dataset.category || 'general';
+
+                        // If no category in data attribute (new items), infer from content
+                        if (category === 'general') {
+                            const itemText = label.textContent.trim().toLowerCase();
+                            if (itemText.includes('door') || itemText.includes('lock') || itemText.includes('entrance')) {
+                                category = 'access_control';
+                            } else if (itemText.includes('fire') || itemText.includes('extinguisher')) {
+                                category = 'fire_safety';
+                            } else if (itemText.includes('exit') || itemText.includes('emergency')) {
+                                category = 'emergency_exits';
+                            } else if (itemText.includes('hazard') || itemText.includes('safety')) {
+                                category = 'safety_hazards';
+                            } else if (itemText.includes('light')) {
+                                category = 'lighting';
+                            } else if (itemText.includes('clean') || itemText.includes('clutter')) {
+                                category = 'housekeeping';
+                            } else if (itemText.includes('maintenance') || itemText.includes('repair')) {
+                                category = 'maintenance';
+                            }
+                        }
+
+                        consolidatedChecklist.push({
+                            id: checklistIdCounter++,
+                            item: label.textContent.trim(),
+                            category: category,
+                            priority: priority,
+                            cameraId: cameraId,
+                            cameraName: this.CAMERA_NAMES[cameraId - 1]
+                        });
+                    }
+                });
+            }
+
+            console.log(`💾 Saving ${consolidatedChecklist.length} checklist items for patrol ${this.currentEditId}`);
+
+            // Get current patrol to preserve other fields
+            const patrol = this.patrols.find(p => p.id === this.currentEditId);
+            if (!patrol) {
+                throw new Error('Patrol not found');
+            }
+
+            // Send updated checklist to backend
+            const response = await fetch(`/api/patrols/${this.currentEditId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: patrol.name,
+                    description: patrol.description,
+                    checklist: consolidatedChecklist
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                console.log('✅ Checklist changes saved successfully');
+                this.showSuccess('Checklist changes saved successfully');
+
+                // Update local patrol data
+                patrol.checklist = consolidatedChecklist;
+
+                // Refresh table
+                await this.loadPatrols();
+            } else {
+                throw new Error(data.error || 'Failed to save checklist changes');
+            }
+        } catch (error) {
+            console.error('❌ Error saving checklist changes:', error);
+            this.showError('Failed to save checklist changes: ' + error.message);
+        }
+    },
+
+    initializeChecklistInteractions() {
+        // Hover effects for checklist items
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.background = '#f9fafb';
+                const actions = this.querySelector('.item-actions');
+                if (actions) actions.style.opacity = '1';
+                const moveBtn = this.querySelector('.move');
+                if (moveBtn) moveBtn.style.color = '#9ca3af';
+            });
+
+            item.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('editing')) {
+                    this.style.background = 'transparent';
+                    const actions = this.querySelector('.item-actions');
+                    if (actions) actions.style.opacity = '0';
+                    const moveBtn = this.querySelector('.move');
+                    if (moveBtn) moveBtn.style.color = '#d1d5db';
+                }
+            });
+        });
+
+        // Checkbox functionality
+        document.addEventListener('change', (e) => {
+            if (e.target.classList.contains('checklist-checkbox')) {
+                const item = e.target.closest('.checklist-item');
+                const label = item.querySelector('.checklist-label');
+                if (e.target.checked) {
+                    item.classList.add('completed');
+                    if (label) {
+                        label.style.textDecoration = 'line-through';
+                        label.style.color = '#9ca3af';
+                    }
+                } else {
+                    item.classList.remove('completed');
+                    if (label) {
+                        label.style.textDecoration = 'none';
+                        label.style.color = '#111827';
+                    }
+                }
+            }
+        });
+
+        // Edit button click
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('edit')) {
+                const item = e.target.closest('.checklist-item');
+                const label = item.querySelector('.checklist-label');
+                const input = item.querySelector('.edit-input');
+                const priority = item.querySelector('.item-priority');
+                const actions = item.querySelector('.item-actions');
+                const editActions = item.querySelector('.edit-actions');
+
+                if (label && input) {
+                    input.value = label.textContent.trim();
+                    label.style.display = 'none';
+                    input.style.display = 'block';
+                    if (priority) priority.style.display = 'none';
+                    if (actions) actions.style.display = 'none';
+                    if (editActions) editActions.style.display = 'flex';
+                    item.classList.add('editing');
+                    input.focus();
+                    input.select();
+                }
+            }
+        });
+
+        // Save edit
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('save-btn')) {
+                const item = e.target.closest('.checklist-item');
+                const label = item.querySelector('.checklist-label');
+                const input = item.querySelector('.edit-input');
+                const priority = item.querySelector('.item-priority');
+                const actions = item.querySelector('.item-actions');
+                const editActions = item.querySelector('.edit-actions');
+
+                if (input.value.trim() && label) {
+                    label.textContent = input.value.trim();
+                    label.style.display = 'block';
+                    input.style.display = 'none';
+                    if (priority) priority.style.display = 'block';
+                    if (actions) actions.style.display = 'flex';
+                    if (editActions) editActions.style.display = 'none';
+                    item.classList.remove('editing');
+                    item.style.background = 'transparent';
+
+                    // TODO: Save to backend
+                    console.log('✏️ Checklist item updated:', input.value);
+                }
+            }
+        });
+
+        // Cancel edit
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('cancel-btn')) {
+                const item = e.target.closest('.checklist-item');
+                const label = item.querySelector('.checklist-label');
+                const input = item.querySelector('.edit-input');
+                const priority = item.querySelector('.item-priority');
+                const actions = item.querySelector('.item-actions');
+                const editActions = item.querySelector('.edit-actions');
+
+                if (label && input) {
+                    label.style.display = 'block';
+                    input.style.display = 'none';
+                    if (priority) priority.style.display = 'block';
+                    if (actions) actions.style.display = 'flex';
+                    if (editActions) editActions.style.display = 'none';
+                    item.classList.remove('editing');
+                    item.style.background = 'transparent';
+                }
+            }
+        });
+
+        // Delete button
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('delete')) {
+                const item = e.target.closest('.checklist-item');
+                const label = item.querySelector('.checklist-label');
+                const text = label ? label.textContent.trim() : 'this item';
+
+                if (confirm(`Delete this checklist item?\n\n"${text}"`)) {
+                    item.style.transition = 'all 0.3s ease';
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(-10px)';
+
+                    setTimeout(() => {
+                        item.remove();
+                        console.log('🗑️ Checklist item deleted');
+                        // TODO: Update backend
+                    }, 300);
+                }
+            }
+        });
+
+        // Add item button
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('add-item-btn')) {
+                const cameraId = e.target.dataset.camera;
+                const container = e.target.previousElementSibling;
+                const itemCount = container.children.length + 1;
+                const newId = `${cameraId}-new-${Date.now()}`;
+
+                const newItem = document.createElement('div');
+                newItem.className = 'checklist-item editing';
+                newItem.draggable = true;
+                newItem.dataset.itemId = newId;
+                newItem.style.cssText = `
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 6px;
+                    padding: 8px;
+                    border-radius: 4px;
+                    transition: background 0.2s;
+                    margin-bottom: 6px;
+                    background: #f9fafb;
+                `;
+
+                newItem.innerHTML = `
+                    <button class="item-action-btn move" style="background: none; border: none; cursor: grab; padding: 0; font-size: 12px; color: #d1d5db; flex-shrink: 0;">⋮⋮</button>
+                    <input type="checkbox" class="checklist-checkbox" style="width: 16px; height: 16px; margin-top: 2px; cursor: pointer; flex-shrink: 0;">
+                    <label class="checklist-label" style="flex: 1; font-size: 12px; color: #111827; display: none;"></label>
+                    <input type="text" class="edit-input" placeholder="Enter checklist item..." style="flex: 1; padding: 4px 6px; border: 2px solid #3b82f6; border-radius: 4px; font-size: 12px; display: block;">
+                    <span class="item-priority priority-medium" style="font-size: 10px; font-weight: 600; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; display: none;">MED</span>
+                    <div class="item-actions" style="display: none; gap: 2px; opacity: 0;"></div>
+                    <div class="edit-actions" style="display: flex; gap: 4px;">
+                        <button class="save-btn" style="padding: 4px 8px; border: none; border-radius: 4px; font-size: 11px; cursor: pointer; font-weight: 600; background: #10b981; color: white;">Save</button>
+                        <button class="cancel-btn" style="padding: 4px 8px; border: none; border-radius: 4px; font-size: 11px; cursor: pointer; font-weight: 600; background: #e5e7eb; color: #374151;">Cancel</button>
+                    </div>
+                `;
+
+                container.appendChild(newItem);
+                const input = newItem.querySelector('.edit-input');
+                if (input) {
+                    input.focus();
+                }
+
+                console.log('➕ New checklist item added');
+            }
+        });
+
+        // Drag and drop functionality
+        this.initializeDragAndDrop();
+    },
+
+    initializeDragAndDrop() {
+        let draggedItem = null;
+
+        const setupDragHandlers = (item) => {
+            item.addEventListener('dragstart', function(e) {
+                draggedItem = this;
+                this.classList.add('dragging');
+                this.style.opacity = '0.5';
+                e.dataTransfer.effectAllowed = 'move';
+            });
+
+            item.addEventListener('dragend', function() {
+                this.classList.remove('dragging');
+                this.style.opacity = '1';
+                draggedItem = null;
+            });
+
+            item.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                if (!draggedItem || draggedItem === this) return;
+
+                const container = this.parentElement;
+                const afterElement = getDragAfterElement(container, e.clientY);
+
+                if (afterElement == null) {
+                    container.appendChild(draggedItem);
+                } else {
+                    container.insertBefore(draggedItem, afterElement);
+                }
+            });
+        };
+
+        const getDragAfterElement = (container, y) => {
+            const draggableElements = [...container.querySelectorAll('.checklist-item:not(.dragging)')];
+
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        };
+
+        // Initialize all checklist items
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            setupDragHandlers(item);
+        });
+    },
+
+    async updatePatrolName() {
+        const nameInput = document.getElementById('edit-patrol-name-input');
+        if (!nameInput || !this.currentEditId) {
+            this.showError('Unable to update patrol name');
+            return;
+        }
+
+        const newName = nameInput.value.trim();
+        if (!newName) {
+            this.showError('Patrol name cannot be empty');
+            nameInput.focus();
+            return;
+        }
+
+        try {
+            console.log(`📝 Updating patrol name to: "${newName}"`);
+
+            const response = await fetch(`/api/patrols/${this.currentEditId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name: newName })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                console.log('✅ Patrol name updated successfully');
+                this.showSuccess('Patrol name updated successfully');
+
+                // Update the patrol in local array
+                const patrol = this.patrols.find(p => p.id === this.currentEditId);
+                if (patrol) {
+                    patrol.name = newName;
+                }
+
+                // Refresh the table
+                await this.loadPatrols();
+            } else {
+                throw new Error(data.error || 'Failed to update patrol name');
+            }
+        } catch (error) {
+            console.error('❌ Error updating patrol name:', error);
+            this.showError('Failed to update patrol name: ' + error.message);
         }
     },
 
@@ -271,6 +930,34 @@ const PatrolManagement = {
         } catch (error) {
             console.error('❌ Error executing patrol:', error);
             this.showError('Failed to execute patrol: ' + error.message);
+        }
+    },
+
+    async savePatrolTemplate(patrolId) {
+        try {
+            console.log('💾 Saving patrol template:', patrolId);
+
+            const response = await fetch(`/api/patrols/${patrolId}/save-template`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                console.log('✅ Patrol template saved successfully');
+                this.showSuccess('Patrol template saved! You can now edit and execute this patrol.');
+
+                // Refresh table
+                await this.loadPatrols();
+
+                // Close modal
+                this.closeSnapshotModal();
+            } else {
+                throw new Error(data.error || 'Failed to save patrol template');
+            }
+        } catch (error) {
+            console.error('❌ Error saving patrol template:', error);
+            this.showError('Failed to save patrol template: ' + error.message);
         }
     },
 
@@ -635,6 +1322,8 @@ const PatrolManagement = {
 
         // Reset state
         this.isCapturingSnapshots = false;
+        this.currentEditId = null;  // Clear edit state
+        this.currentPatrolId = null;  // Clear patrol state
         this.captureProgress = null;
         this.isAnalyzingSnapshots = false;
     },
@@ -647,6 +1336,9 @@ const PatrolManagement = {
             this.showError('No patrol selected for analysis');
             return;
         }
+
+        // Store patrol ID for later use
+        this.currentPatrolId = patrolId;
 
         try {
             // Update modal title
@@ -717,13 +1409,16 @@ const PatrolManagement = {
                                 console.log('🎉 Analysis completed:', data.summary);
                                 if (modalTitle) modalTitle.textContent = '🤖 AI Analysis Complete';
 
-                                // Show completion buttons
+                                // Show completion buttons with Save Template option
                                 if (buttonContainer) {
                                     buttonContainer.classList.remove('hidden');
                                     buttonContainer.innerHTML = `
                                         <div class="form-actions">
-                                            <button type="button" onclick="PatrolManagement.closeSnapshotModal()" class="patrol-btn primary">
-                                                ✓ Done
+                                            <button type="button" onclick="PatrolManagement.savePatrolTemplate('${this.currentPatrolId}')" class="patrol-btn success">
+                                                💾 Save Patrol Template
+                                            </button>
+                                            <button type="button" onclick="PatrolManagement.closeSnapshotModal()" class="patrol-btn secondary">
+                                                Close
                                             </button>
                                         </div>
                                     `;
@@ -1366,6 +2061,7 @@ const PatrolManagement = {
         const statusMap = {
             'draft': 'Draft',
             'capturing': 'Capturing...',
+            'captured': 'Captured',
             'ready': 'Ready',
             'partial': 'Partial Capture',
             'failed': 'Capture Failed',
@@ -1374,6 +2070,35 @@ const PatrolManagement = {
             'executed': 'Executed'
         };
         return statusMap[status] || status;
+    },
+
+    async continuePatrolAnalysis(patrolId) {
+        console.log('🤖 Continuing analysis for patrol:', patrolId);
+
+        // Get patrol data
+        const patrol = this.patrols.find(p => p.id === patrolId);
+        if (!patrol) {
+            this.showError('Patrol not found');
+            return;
+        }
+
+        // Store patrol ID
+        this.currentPatrolId = patrolId;
+        this.captureProgress = {
+            patrolId: patrolId,
+            patrolName: patrol.name,
+            snapshots: patrol.snapshots || [],
+            completed: true
+        };
+
+        // Show snapshot modal with captured images and start analysis
+        this.showSnapshotCaptureModal();
+
+        // Display the captured snapshots
+        this.displayCapturedSnapshots(patrol.snapshots, patrolId);
+
+        // Auto-start analysis
+        await this.continueToAnalysis();
     },
 
     escapeHtml(text) {
