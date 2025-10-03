@@ -1,76 +1,76 @@
 [
   {
-    "id": "d7a3c701-95de-4b5f-96d4-1a37a1012f8e",
-    "name": "patrol night",
+    "id": "7dc462e2-3377-4cdf-92fa-ce8695362863",
+    "name": "sad",
     "description": "",
-    "created": "2025-10-02T18:03:31.134Z",
-    "status": "ready",
+    "created": "2025-10-03T06:05:57.571Z",
+    "status": "executed",
     "snapshots": [
       {
         "cameraId": 1,
         "cameraName": "Main Entrance",
         "success": true,
-        "timestamp": "2025-10-02T18:03:31.699Z",
+        "timestamp": "2025-10-03T06:05:58.244Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera1-2025-10-02T18-03-31-141Z.jpg",
-        "url": "/api/snapshots/patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera1-2025-10-02T18-03-31-141Z.jpg",
-        "filename": "patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera1-2025-10-02T18-03-31-141Z.jpg",
-        "size": 28170
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera1-2025-10-03T06-05-57-578Z.jpg",
+        "url": "/api/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera1-2025-10-03T06-05-57-578Z.jpg",
+        "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera1-2025-10-03T06-05-57-578Z.jpg",
+        "size": 44058
       },
       {
         "cameraId": 2,
         "cameraName": "Parking Lot",
         "success": true,
-        "timestamp": "2025-10-02T18:03:31.699Z",
+        "timestamp": "2025-10-03T06:05:58.244Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera2-2025-10-02T18-03-31-141Z.jpg",
-        "url": "/api/snapshots/patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera2-2025-10-02T18-03-31-141Z.jpg",
-        "filename": "patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera2-2025-10-02T18-03-31-141Z.jpg",
-        "size": 15554
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera2-2025-10-03T06-05-57-578Z.jpg",
+        "url": "/api/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera2-2025-10-03T06-05-57-578Z.jpg",
+        "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera2-2025-10-03T06-05-57-578Z.jpg",
+        "size": 24050
       },
       {
         "cameraId": 3,
         "cameraName": "Back Exit",
         "success": true,
-        "timestamp": "2025-10-02T18:03:31.699Z",
+        "timestamp": "2025-10-03T06:05:58.244Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera3-2025-10-02T18-03-31-141Z.jpg",
-        "url": "/api/snapshots/patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera3-2025-10-02T18-03-31-141Z.jpg",
-        "filename": "patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera3-2025-10-02T18-03-31-141Z.jpg",
-        "size": 15574
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera3-2025-10-03T06-05-57-578Z.jpg",
+        "url": "/api/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera3-2025-10-03T06-05-57-578Z.jpg",
+        "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera3-2025-10-03T06-05-57-578Z.jpg",
+        "size": 24798
       },
       {
         "cameraId": 4,
         "cameraName": "Office Area",
         "success": true,
-        "timestamp": "2025-10-02T18:03:31.699Z",
+        "timestamp": "2025-10-03T06:05:58.244Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera4-2025-10-02T18-03-31-141Z.jpg",
-        "url": "/api/snapshots/patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera4-2025-10-02T18-03-31-141Z.jpg",
-        "filename": "patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera4-2025-10-02T18-03-31-141Z.jpg",
-        "size": 14642
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera4-2025-10-03T06-05-57-578Z.jpg",
+        "url": "/api/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera4-2025-10-03T06-05-57-578Z.jpg",
+        "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera4-2025-10-03T06-05-57-578Z.jpg",
+        "size": 23786
       }
     ],
     "checklist": [
       {
         "id": 1,
-        "item": "Verify the main entrance door is fully closed with the deadbolt engaged",
-        "category": "access_control",
+        "item": "Verify paving stones are level and free of displacement",
+        "category": "safety_hazards",
         "priority": "high",
         "cameraId": 1,
         "cameraName": "Main Entrance"
       },
       {
         "id": 2,
-        "item": "Confirm a fire extinguisher is visible on the wall, and the pressure gauge is within the green zone",
-        "category": "fire_safety",
-        "priority": "high",
+        "item": "Check shrubs on either side of the paved area are trimmed and do not obstruct visibility",
+        "category": "maintenance",
+        "priority": "medium",
         "cameraId": 1,
         "cameraName": "Main Entrance"
       },
       {
         "id": 3,
-        "item": "Check the floor is clear of debris, packaging, and trip hazards",
+        "item": "Confirm no visible trip hazards (uneven stones or debris) present on the paved surface",
         "category": "safety_hazards",
         "priority": "high",
         "cameraId": 1,
@@ -78,7 +78,7 @@
       },
       {
         "id": 4,
-        "item": "Inspect the fluorescent lights – confirm they are operational and not visibly broken",
+        "item": "Inspect the area for adequate lighting; confirm minimal shadows are present",
         "category": "lighting",
         "priority": "medium",
         "cameraId": 1,
@@ -86,23 +86,23 @@
       },
       {
         "id": 5,
-        "item": "Verify the generator is not obstructing access to any other areas",
-        "category": "safety_hazards",
+        "item": "Verify no visible obstructions or hiding places are created by the shrubs",
+        "category": "security_equipment",
         "priority": "medium",
         "cameraId": 1,
         "cameraName": "Main Entrance"
       },
       {
         "id": 6,
-        "item": "Check for visible emergency exit signage and confirm it is unobstructed",
-        "category": "emergency_exits",
-        "priority": "medium",
+        "item": "Check paving surface for accumulation of dirt, leaves, or debris",
+        "category": "housekeeping",
+        "priority": "low",
         "cameraId": 1,
         "cameraName": "Main Entrance"
       },
       {
         "id": 7,
-        "item": "Assess the wall condition – confirm visible water stains and patching are documented",
+        "item": "Confirm the paved area is free from any signs of water accumulation or drainage issues",
         "category": "maintenance",
         "priority": "low",
         "cameraId": 1,
@@ -110,7 +110,7 @@
       },
       {
         "id": 8,
-        "item": "Verify the open garage door is fully retracted and secured",
+        "item": "Verify the main entrance door is fully closed and the deadbolt is engaged.",
         "category": "access_control",
         "priority": "high",
         "cameraId": 2,
@@ -118,15 +118,15 @@
       },
       {
         "id": 9,
-        "item": "Confirm a visible fire extinguisher is mounted on the wall and its pressure gauge reading is within the green zone",
-        "category": "fire_safety",
+        "item": "Confirm the overhead lighting fixture is visibly damaged and not functioning.",
+        "category": "lighting",
         "priority": "high",
         "cameraId": 2,
         "cameraName": "Parking Lot"
       },
       {
         "id": 10,
-        "item": "Check the hallway floor for visible obstructions, debris, and tripping hazards – specifically, assess the position of scattered tools.",
+        "item": "Check the hallway floor for visible stains, debris, and a partially covering rug.",
         "category": "safety_hazards",
         "priority": "high",
         "cameraId": 2,
@@ -134,39 +134,39 @@
       },
       {
         "id": 11,
-        "item": "Verify the overhead lighting is functional and provides adequate illumination throughout the space.",
-        "category": "lighting",
-        "priority": "medium",
-        "cameraId": 2,
-        "cameraName": "Parking Lot"
-      },
-      {
-        "id": 12,
-        "item": "Inspect the open door for any signs of forced entry or tampering.",
+        "item": "Inspect the door hinges for signs of rust or looseness.",
         "category": "access_control",
         "priority": "medium",
         "cameraId": 2,
         "cameraName": "Parking Lot"
       },
       {
-        "id": 13,
-        "item": "Confirm the presence of visible signage regarding safety procedures and emergency exits.",
-        "category": "signage",
+        "id": 12,
+        "item": "Verify the flower pot is stable and not obstructing the pathway.",
+        "category": "housekeeping",
         "priority": "low",
+        "cameraId": 2,
+        "cameraName": "Parking Lot"
+      },
+      {
+        "id": 13,
+        "item": "Confirm there are no visible obstructions blocking emergency exit signage.",
+        "category": "emergency_exits",
+        "priority": "medium",
         "cameraId": 2,
         "cameraName": "Parking Lot"
       },
       {
         "id": 14,
-        "item": "Check the lift truck for any visible damage or fluid leaks.",
-        "category": "maintenance",
-        "priority": "low",
+        "item": "Check the door’s locking mechanism for smooth operation.",
+        "category": "access_control",
+        "priority": "medium",
         "cameraId": 2,
         "cameraName": "Parking Lot"
       },
       {
         "id": 15,
-        "item": "Verify main entrance door is fully closed and deadbolt engaged",
+        "item": "Verify main entrance door is fully closed with deadbolt engaged",
         "category": "access_control",
         "priority": "high",
         "cameraId": 3,
@@ -174,7 +174,7 @@
       },
       {
         "id": 16,
-        "item": "Confirm fire extinguisher is visible and mounted on the wall",
+        "item": "Confirm fire extinguisher is mounted on the wall and pressure gauge shows green",
         "category": "fire_safety",
         "priority": "high",
         "cameraId": 3,
@@ -182,7 +182,7 @@
       },
       {
         "id": 17,
-        "item": "Check hallway floor is clear of reflective surfaces and trip hazards",
+        "item": "Check hallway is clear of the white object (container) and any other obstructions",
         "category": "safety_hazards",
         "priority": "high",
         "cameraId": 3,
@@ -190,7 +190,7 @@
       },
       {
         "id": 18,
-        "item": "Inspect lighting source; confirm angle is adjusted to minimize glare on pavement",
+        "item": "Inspect the overhead lighting; confirm brightness and consistent illumination",
         "category": "lighting",
         "priority": "medium",
         "cameraId": 3,
@@ -198,89 +198,81 @@
       },
       {
         "id": 19,
-        "item": "Verify presence of a rug near the entrance and note its impact on visibility",
-        "category": "housekeeping",
-        "priority": "low",
+        "item": "Verify the electrical outlet near the door is free of damage or deterioration",
+        "category": "maintenance",
+        "priority": "medium",
         "cameraId": 3,
         "cameraName": "Back Exit"
       },
       {
         "id": 20,
-        "item": "Confirm no signage is present at the entrance area.",
-        "category": "compliance",
+        "item": "Check that emergency exit signage is visible and unobstructed",
+        "category": "emergency_exits",
         "priority": "medium",
         "cameraId": 3,
         "cameraName": "Back Exit"
       },
       {
         "id": 21,
-        "item": "Observe if the garage door track shows any signs of damage or misalignment.",
-        "category": "maintenance",
+        "item": "Confirm the door handle and locking mechanism appear functional",
+        "category": "access_control",
         "priority": "low",
         "cameraId": 3,
         "cameraName": "Back Exit"
       },
       {
         "id": 22,
-        "item": "test",
-        "category": "general",
-        "priority": "medium",
-        "cameraId": 3,
-        "cameraName": "Back Exit"
-      },
-      {
-        "id": 23,
-        "item": "Verify the main door is closed and the deadbolt is engaged",
+        "item": "Verify main entrance door is secured with a deadbolt engaged",
         "category": "access_control",
         "priority": "high",
         "cameraId": 4,
         "cameraName": "Office Area"
       },
       {
-        "id": 24,
-        "item": "Confirm a fire extinguisher is visible on the wall",
+        "id": 23,
+        "item": "Confirm fire extinguisher is visible and unobstructed",
         "category": "fire_safety",
         "priority": "high",
         "cameraId": 4,
         "cameraName": "Office Area"
       },
       {
-        "id": 25,
-        "item": "Check the floor for visible debris, obstructions, and trip hazards",
+        "id": 24,
+        "item": "Check hallway floor for trip hazards and obstructions",
         "category": "safety_hazards",
         "priority": "high",
         "cameraId": 4,
         "cameraName": "Office Area"
       },
       {
+        "id": 25,
+        "item": "Inspect the room’s shelves for signs of instability or damage",
+        "category": "maintenance",
+        "priority": "medium",
+        "cameraId": 4,
+        "cameraName": "Office Area"
+      },
+      {
         "id": 26,
-        "item": "Inspect the lighting - is it adequately illuminating the room?",
-        "category": "lighting",
+        "item": "Confirm visibility of emergency exit signage",
+        "category": "emergency_exits",
         "priority": "medium",
         "cameraId": 4,
         "cameraName": "Office Area"
       },
       {
         "id": 27,
-        "item": "Verify the shelving units are stacked neatly and do not obstruct any pathway",
-        "category": "housekeeping",
-        "priority": "medium",
-        "cameraId": 4,
-        "cameraName": "Office Area"
-      },
-      {
-        "id": 28,
-        "item": "Confirm the room is free of large accumulations of cardboard or other combustible materials",
+        "item": "Assess the presence of cardboard boxes obstructing the emergency exit",
         "category": "safety_hazards",
         "priority": "medium",
         "cameraId": 4,
         "cameraName": "Office Area"
       },
       {
-        "id": 29,
-        "item": "Inspect the door's locking mechanism to ensure it functions correctly",
-        "category": "access_control",
-        "priority": "medium",
+        "id": 28,
+        "item": "Observe the general cleanliness and organization of the room, noting any spilled liquids or accumulations of debris",
+        "category": "housekeeping",
+        "priority": "low",
         "cameraId": 4,
         "cameraName": "Office Area"
       }
@@ -289,724 +281,135 @@
       {
         "success": true,
         "camera": "Main Entrance (Camera 1)",
-        "analysis": "Okay, here’s a detailed analysis of the security camera image, broken down as requested:\n\n**Overall Impression:** The image presents a somewhat neglected and potentially unsafe environment. While the space appears to be a storage area or utility room, it's evident that maintenance and housekeeping are lacking.\n\n**1. Security Concerns (10:00:00):**\n\n* **Lack of Visible Security Measures:** There are no cameras visible in this shot, and the image suggests a lack of active surveillance.  This is the biggest immediate concern.\n* **Potential Vulnerability:** The open door and the general lack of controls suggest a potential vulnerability to unauthorized access.  Someone could easily enter the room without detection.\n* **No Access Control:**  There’s no apparent access control system (lock, keycard, etc.), further highlighting the security risk.\n\n**2. Facility Maintenance (10:00:00):**\n\n* **Wall Damage:** There’s visible damage to the walls, particularly water stains and what appears to be patching. This indicates a potential leak issue and suggests neglected repairs.\n* **Equipment Condition:** The fluorescent lights look old and potentially inefficient. They could be contributing to the overall dimness of the space.  The presence of a large, bulky generator suggests it's critical equipment, but its condition is unclear. \n* **Infrastructure Issues:** The overall state suggests a lack of regular maintenance.\n\n\n**3. Cleaning & Housekeeping (10:00:00):**\n\n* **Significant Clutter:** The floor is covered in debris, packaging material, and tools, representing a serious housekeeping issue.\n* **Lack of Organization:** Items are scattered haphazardly, making it difficult to navigate the space and increasing the risk of tripping.\n* **Hygiene Concerns:**  The clutter and debris raise concerns about hygiene and potential contamination.\n\n\n**4. Safety Issues (10:00:00):**\n\n* **Trip Hazards:** The debris and scattered items on the floor are significant trip hazards.\n* **Obstructions:** The large generator is partially blocking access to other areas, posing a potential safety risk.\n* **Fire Hazard:**  The generator, if not properly maintained, could pose a fire hazard. The absence of a fire extinguisher is concerning.\n* **Emergency Exits:** The accessibility of emergency exits is unclear due to the clutter.\n\n\n\n**5. Compliance (10:00:00):**\n\n* **Lack of Safety Signage:** There is no visible fire safety signage, evacuation plans, or other relevant safety information.\n* **Emergency Lighting:** No emergency lighting is immediately visible, which is a critical compliance issue.\n* **No Safety Equipment:** A fire extinguisher is not visible, indicating a non-compliance with safety regulations.\n\n**Recommendations:**\n\n* **Immediate Security Assessment:**  A thorough security assessment is needed to identify vulnerabilities and implement appropriate controls (cameras, access control).\n* **Maintenance Program:**  A comprehensive maintenance program should be established to address wall damage, equipment upkeep, and overall facility condition.\n* **Housekeeping Protocols:** Implement strict housekeeping protocols to ensure regular cleaning and organization.\n* **Safety Equipment Provision:** Acquire and install fire extinguishers, emergency lighting, and ensure clear evacuation routes are marked.\n* **Safety Training:** Provide staff with safety training related to the equipment and potential hazards.\n\n\nDo you want me to focus on a particular aspect of the analysis, such as a specific hazard or a suggested corrective action?",
+        "analysis": "Okay, here's a detailed analysis of the security camera image, broken down into the requested categories:\n\n**Overall Impression:** The image depicts a paved area outside what appears to be a building, possibly a commercial or institutional one. The scene is relatively tidy but warrants several observations regarding security, maintenance, and potential safety issues.\n\n**1. Security Concerns:**\n\n*   **Lack of Obvious Security Measures:** There’s no visible security camera in the image itself, which is a significant concern. This could mean the area is inadequately monitored.\n*   **Open Access:** The paved area is exposed and has no physical barriers to prevent unauthorized access.  The lack of any fencing or perimeter control makes it vulnerable.\n*   **Potential Blind Spots:** The camera’s perspective offers a partial view. It's unclear if there are any blind spots around the building's perimeter that are not visible from this angle.\n*   **No Foot Traffic:** The area appears deserted, which could be a problem. A lack of activity makes it easy for something unusual to go unnoticed.\n\n**2. Facility Maintenance:**\n\n*   **Paving:** The paving stones are generally clean, but there is some weathering and slight discoloration, suggesting a need for periodic cleaning and potentially repair/replacement of worn stones.\n*   **Landscaping:** The shrubs on either side appear somewhat overgrown, which could eventually obstruct visibility. Regular trimming is required.\n*   **Building Condition:**  The building itself is not visible, making it difficult to assess its condition. However, the overall appearance suggests the need for regular inspections and maintenance.\n*   **Potential Drainage Issues:** The paved surface may require regular cleaning to prevent debris accumulation which can lead to drainage problems.\n\n**3. Cleaning & Housekeeping:**\n\n*   **Cleanliness:** The paved area is relatively clean.\n*   **Clutter:** There is minimal visible clutter.\n*   **Organization:** The scene is tidy and organized. \n\n**4. Safety Issues:**\n\n*   **Trip Hazards:** The paving stones, if uneven or displaced, could present a tripping hazard. Inspection and repairs would be necessary to address this.\n*   **Visibility:** The lack of lighting makes the area dark at night, increasing the risk of trip hazards and potentially concealing any security issues.\n*   **Obstructions:** The shrubs obscure some of the view and potentially provide hiding places. \n\n**5. Compliance:**\n\n*   **Safety Equipment:** No visible fire extinguishers or safety equipment are present. These would be required for a building of this type.\n*   **Signage:** There is no visible signage (e.g., emergency exits, safety instructions).\n*   **Emergency Lighting:**  No emergency lighting is visible, exacerbating safety concerns, especially at night.\n*   **Lack of Access Control:** The area is open to the public, without any control measures to restrict access.\n\n\n**Recommendations:**\n\n*   **Install Security Cameras:** Immediately install visible security cameras covering all entry points and critical areas.\n*   **Improve Lighting:** Install adequate lighting for nighttime visibility.\n*   **Regular Inspections:** Conduct regular inspections of the paving, landscaping, and building.\n*   **Maintain Signage:** Post clear safety signage.\n*   **Implement Access Control:**  Establish measures to control access to the area.\n*   **Maintain Clear Pathways:** Ensure pathways are free of obstructions and well-maintained.\n\n\n\nDo you want me to focus on a specific area of the image, such as a particular element or suggest further investigation?",
         "checklist": [
           {
             "id": 1,
-            "item": "Verify the main entrance door is fully closed with the deadbolt engaged",
-            "category": "access_control",
+            "item": "Verify paving stones are level and free of displacement",
+            "category": "safety_hazards",
             "priority": "high"
           },
           {
             "id": 2,
-            "item": "Confirm a fire extinguisher is visible on the wall, and the pressure gauge is within the green zone",
-            "category": "fire_safety",
-            "priority": "high"
+            "item": "Check shrubs on either side of the paved area are trimmed and do not obstruct visibility",
+            "category": "maintenance",
+            "priority": "medium"
           },
           {
             "id": 3,
-            "item": "Check the floor is clear of debris, packaging, and trip hazards",
+            "item": "Confirm no visible trip hazards (uneven stones or debris) present on the paved surface",
             "category": "safety_hazards",
             "priority": "high"
           },
           {
             "id": 4,
-            "item": "Inspect the fluorescent lights – confirm they are operational and not visibly broken",
+            "item": "Inspect the area for adequate lighting; confirm minimal shadows are present",
             "category": "lighting",
             "priority": "medium"
           },
           {
             "id": 5,
-            "item": "Verify the generator is not obstructing access to any other areas",
-            "category": "safety_hazards",
+            "item": "Verify no visible obstructions or hiding places are created by the shrubs",
+            "category": "security_equipment",
             "priority": "medium"
           },
           {
             "id": 6,
-            "item": "Check for visible emergency exit signage and confirm it is unobstructed",
+            "item": "Check paving surface for accumulation of dirt, leaves, or debris",
+            "category": "housekeeping",
+            "priority": "low"
+          },
+          {
+            "id": 7,
+            "item": "Confirm the paved area is free from any signs of water accumulation or drainage issues",
+            "category": "maintenance",
+            "priority": "low"
+          }
+        ],
+        "timestamp": "2025-10-03T06:06:14.157Z",
+        "modelUsed": "gemma3:latest",
+        "timings": {
+          "stage1Time": 11484,
+          "stage2Time": 2856,
+          "totalTime": 14342
+        },
+        "performance": {
+          "originalSize": 44058,
+          "processedSize": 44058,
+          "compressed": false
+        },
+        "cameraId": 1,
+        "cameraName": "Main Entrance",
+        "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera1-2025-10-03T06-05-57-578Z.jpg"
+      },
+      {
+        "success": true,
+        "camera": "Parking Lot (Camera 2)",
+        "analysis": "Okay, here’s a detailed analysis of the security camera image, broken down as requested:\n\n**Overall Impression:** The image shows a dimly lit hallway or corridor, likely within a commercial or institutional building. The overall impression is one of neglect and a need for immediate attention to maintenance and safety.\n\n**1. Security Concerns (03/10/2025):**\n\n*   **Low Lighting:** The primary security concern is the extremely low lighting. This significantly reduces visibility, making it difficult to identify individuals or potential threats. This dramatically increases the risk of criminal activity.\n*   **Lack of Obvious Security Measures:** There appear to be no visible security cameras or alarms, suggesting a serious lapse in security protocols.\n*   **Potential Unauthorized Access:** There's a partially open door, indicating potential unauthorized access. The security of this doorway requires immediate scrutiny. The state of the door itself doesn't appear to be in excellent condition, which could be a weak point.\n\n**2. Facility Maintenance (03/10/2025):**\n\n*   **General Disrepair:** The hallway exhibits significant wear and tear. The flooring has stains and discoloration.\n*   **Paint Condition:** The walls show peeling paint and damage, indicating a lack of regular maintenance.\n*   **Door Condition:** The door itself is old, with signs of damage and possible rust. The hinges and locking mechanism should be inspected for proper functionality.\n*   **Lighting Infrastructure:** The overhead lighting is visibly damaged and not functioning correctly, contributing to the overall poor illumination.\n\n\n**3. Cleaning & Housekeeping (03/10/2025):**\n\n*   **Clutter:** There is a rug and some decorative items (a flower pot) which contribute to the feeling of clutter and suggest a lack of a regular cleaning schedule.\n*   **Floor Condition:** The floor is dirty, with visible stains and possibly tracked-in debris.\n*   **Lack of Organization:** The overall appearance is disorganized, suggesting a need for improved housekeeping practices.\n\n\n\n**4. Safety Issues (03/10/2025):**\n\n*   **Trip Hazard:** The rug partially covering the floor creates a significant trip hazard, particularly in low lighting conditions.\n*   **Obstruction:** The partially open door creates a potential obstruction.\n*   **Emergency Exit Access:** While not clearly visible, the general disarray suggests that emergency exits might not be clearly marked or easily accessible.\n*   **Lack of Fire Safety Equipment:** It’s impossible to determine definitively from this view, but the lack of visible fire extinguishers or alarm pull stations is a major safety concern.\n\n\n**5. Compliance (03/10/2025):**\n\n*   **Lack of Signage:** There’s no visible signage indicating emergency exits, fire safety procedures, or other relevant information.\n*   **Lack of Emergency Lighting:** There's no visible emergency lighting.  This is critical for maintaining visibility during a power outage.\n*   **Overall Compliance:** The facility is not compliant with basic safety standards due to the lack of signage, emergency lighting, and overall maintenance.\n\n**Recommendations:**\n\n*   **Immediate Lighting Upgrade:** Prioritize replacing or repairing the existing lighting system.\n*   **Security Assessment:** Conduct a thorough security assessment, including installation of security cameras and alarms.\n*   **Maintenance Schedule:** Implement a regular maintenance schedule to address repairs, cleaning, and overall upkeep.\n*   **Signage:** Install clear and visible signage regarding emergency exits, fire safety, and other critical information.\n*   **Safety Equipment:** Install fire extinguishers and emergency lighting.\n\nThis analysis provides a detailed overview based on the image provided. Further investigation would be needed to fully understand the scope of the issues and develop a comprehensive remediation plan.",
+        "checklist": [
+          {
+            "id": 1,
+            "item": "Verify the main entrance door is fully closed and the deadbolt is engaged.",
+            "category": "access_control",
+            "priority": "high"
+          },
+          {
+            "id": 2,
+            "item": "Confirm the overhead lighting fixture is visibly damaged and not functioning.",
+            "category": "lighting",
+            "priority": "high"
+          },
+          {
+            "id": 3,
+            "item": "Check the hallway floor for visible stains, debris, and a partially covering rug.",
+            "category": "safety_hazards",
+            "priority": "high"
+          },
+          {
+            "id": 4,
+            "item": "Inspect the door hinges for signs of rust or looseness.",
+            "category": "access_control",
+            "priority": "medium"
+          },
+          {
+            "id": 5,
+            "item": "Verify the flower pot is stable and not obstructing the pathway.",
+            "category": "housekeeping",
+            "priority": "low"
+          },
+          {
+            "id": 6,
+            "item": "Confirm there are no visible obstructions blocking emergency exit signage.",
             "category": "emergency_exits",
             "priority": "medium"
           },
           {
             "id": 7,
-            "item": "Assess the wall condition – confirm visible water stains and patching are documented",
-            "category": "maintenance",
-            "priority": "low"
-          }
-        ],
-        "timestamp": "2025-10-02T18:03:49.452Z",
-        "modelUsed": "gemma3:latest",
-        "timings": {
-          "stage1Time": 12212,
-          "stage2Time": 2756,
-          "totalTime": 14970
-        },
-        "performance": {
-          "originalSize": 28170,
-          "processedSize": 28170,
-          "compressed": false
-        },
-        "cameraId": 1,
-        "cameraName": "Main Entrance",
-        "filename": "patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera1-2025-10-02T18-03-31-141Z.jpg"
-      },
-      {
-        "success": true,
-        "camera": "Parking Lot (Camera 2)",
-        "analysis": "Okay, here’s a detailed assessment of the security camera image, broken down as requested:\n\n**Overall Impression:** The image depicts a dimly lit garage or workshop space. The conditions suggest a possible lack of proper maintenance and a need for improved organization and safety protocols.\n\n**1. Security Concerns (01:11:00):**\n\n*   **Limited Visibility:** The low lighting significantly reduces visibility. This is a primary security concern, making it difficult to identify individuals and detect potential threats.\n*   **Lack of Clear Surveillance:** There are no visible security cameras or monitoring equipment in the frame, meaning there is no active surveillance of this space.\n*   **Potential Unauthorized Access:** The open door and lack of controls present a potential entry point for unauthorized individuals.\n*   **Shadows and Obscuration:** The deep shadows create areas of concealment, potentially hiding activities.\n\n**2. Facility Maintenance (01:11:00):**\n\n*   **Equipment Condition:**\n    *   The lift truck appears relatively clean but aged.  It is critical to schedule regular maintenance and inspections.\n    *   The floor is stained and dusty. \n*   **Infrastructure Issues:**\n    *   The floor is noticeably dirty and has several stains, suggesting a lack of regular cleaning and potentially spills.\n    *   The overhead lighting appears inadequate, contributing to the dim environment.\n*   **Wear and Tear:**  The overall impression is one of neglect. The level of dust and stains indicates a lack of proactive maintenance.\n\n**3. Cleaning & Housekeeping (01:11:00):**\n\n*   **Cleanliness:** The space is generally dirty, with dust and grime accumulating on surfaces, especially the floor.\n*   **Clutter:** There’s a noticeable amount of debris and potentially tools left lying around, which increases the risk of trips and falls and creates a disorganized environment.\n*   **Organization:** The space appears poorly organized. Tools, equipment, and materials are not stored in a logical or efficient manner.\n*   **Hygiene:** The dirty conditions pose a hygiene risk, potentially affecting the cleanliness of the work performed in the space.\n\n**4. Safety Issues (01:11:00):**\n\n*   **Fire Hazards:** There are no visible fire extinguishers or suppression systems in the frame.  A fire hazard exists without these safety devices.\n*   **Obstructions:** Several tools and items are scattered across the floor, creating a serious trip hazard.\n*   **Emergency Exit Accessibility:** It’s difficult to assess the accessibility of emergency exits due to the clutter and the dim lighting. Clear pathways need to be ensured.\n*   **Trip Hazards:** As mentioned above, the strewn tools and debris create significant trip hazards.\n\n**5. Compliance (01:11:00):**\n\n*   **Visibility of Safety Equipment:** There’s no clear evidence of readily visible safety equipment (fire extinguishers, first aid kit, etc.).\n*   **Proper Signage:** There's no visible signage regarding safety procedures, emergency exits, or hazard warnings.\n*   **Emergency Lighting:**  The emergency lighting is not readily visible and is likely inadequate given the overall lighting situation. It’s unclear if it’s functioning properly.\n\n\n**Recommendations:**\n\n*   **Immediate Action:** Prioritize cleaning and decluttering the space.\n*   **Safety Equipment Installation:** Install readily accessible safety equipment (fire extinguishers, first aid kit, etc.).\n*   **Lighting Upgrade:**  Implement adequate and bright lighting throughout the facility.\n*   **Regular Inspections:** Establish a routine inspection schedule to identify and address maintenance needs and safety hazards.\n*   **Signage Implementation:** Install appropriate safety signage.\n*   **Employee Training:** Conduct training on safety procedures and emergency protocols.\n\nTo provide a more precise assessment, more detailed images or a wider view of the facility would be beneficial.",
-        "checklist": [
-          {
-            "id": 1,
-            "item": "Verify the open garage door is fully retracted and secured",
-            "category": "access_control",
-            "priority": "high"
-          },
-          {
-            "id": 2,
-            "item": "Confirm a visible fire extinguisher is mounted on the wall and its pressure gauge reading is within the green zone",
-            "category": "fire_safety",
-            "priority": "high"
-          },
-          {
-            "id": 3,
-            "item": "Check the hallway floor for visible obstructions, debris, and tripping hazards – specifically, assess the position of scattered tools.",
-            "category": "safety_hazards",
-            "priority": "high"
-          },
-          {
-            "id": 4,
-            "item": "Verify the overhead lighting is functional and provides adequate illumination throughout the space.",
-            "category": "lighting",
-            "priority": "medium"
-          },
-          {
-            "id": 5,
-            "item": "Inspect the open door for any signs of forced entry or tampering.",
+            "item": "Check the door’s locking mechanism for smooth operation.",
             "category": "access_control",
             "priority": "medium"
-          },
-          {
-            "id": 6,
-            "item": "Confirm the presence of visible signage regarding safety procedures and emergency exits.",
-            "category": "signage",
-            "priority": "low"
-          },
-          {
-            "id": 7,
-            "item": "Check the lift truck for any visible damage or fluid leaks.",
-            "category": "maintenance",
-            "priority": "low"
           }
         ],
-        "timestamp": "2025-10-02T18:03:59.683Z",
+        "timestamp": "2025-10-03T06:06:23.986Z",
         "modelUsed": "gemma3:latest",
         "timings": {
-          "stage1Time": 7369,
-          "stage2Time": 2860,
-          "totalTime": 10230
+          "stage1Time": 7151,
+          "stage2Time": 2676,
+          "totalTime": 9829
         },
         "performance": {
-          "originalSize": 15554,
-          "processedSize": 15554,
+          "originalSize": 24050,
+          "processedSize": 24050,
           "compressed": false
         },
         "cameraId": 2,
         "cameraName": "Parking Lot",
-        "filename": "patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera2-2025-10-02T18-03-31-141Z.jpg"
+        "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera2-2025-10-03T06-05-57-578Z.jpg"
       },
       {
         "success": true,
         "camera": "Back Exit (Camera 3)",
-        "analysis": "Okay, here’s a detailed assessment of the security camera image, broken down into the requested categories:\n\n**Overall Impression:** The scene presents a relatively well-maintained garage or storage area. However, there are several areas requiring attention to improve security, maintenance, and safety.\n\n**1. Security Concerns (01:11:35)**\n\n*   **Lack of Visible Security System:** The image lacks clear evidence of a functioning security system. There are no visible cameras, alarm panels, or motion sensors. This represents a significant vulnerability.\n*   **Potential Access Points:** The wide-open garage door and lack of barriers create a wide-open access point.  It’s easily accessible to anyone.\n*   **Limited Visibility:** The bright light reflecting off the pavement creates glare, reducing visibility in crucial areas around the entrance.\n*   **No Security Personnel:** There are no visible signs of security personnel present.\n\n**2. Facility Maintenance (01:11:35)**\n\n*   **Garage Door Condition:** The garage door appears to be in reasonable condition, though a closer inspection would be needed to confirm it's operating smoothly and not exhibiting any signs of damage.\n*   **Flooring:** The flooring is clean and appears to be in good condition. However, some areas show wear and tear, particularly around the door and where the light reflects.\n*   **Lighting:**  The excessive bright reflection on the pavement is the main issue, significantly reducing visibility.  The light source isn't clearly identified, and its angle needs to be controlled.\n*   **Overall Condition:** The space has a general impression of being cared for but needs ongoing attention to prevent deterioration.\n\n**3. Cleaning & Housekeeping (01:11:35)**\n\n*   **Cleanliness:** The floor is noticeably clean, indicating regular sweeping.\n*   **Clutter:** There is a rug and some boxes near the entrance, contributing to potential clutter. \n*   **Organization:** The arrangement of items seems somewhat haphazard. A more organized storage system would improve functionality.\n*   **Hygiene:** Cleanliness is good, but adding a small trash receptacle would be beneficial.\n\n\n**4. Safety Issues (01:11:35)**\n\n*   **Fire Hazards:** There are no immediately obvious fire hazards, but proper storage of flammable materials is crucial.\n*   **Obstructions:** The rug and boxes partially obstruct the entrance, potentially causing a trip hazard.\n*   **Emergency Exit Accessibility:** The entrance is clear, suggesting easy access in an emergency.  However, visibility at the entrance needs to be improved.\n*   **Trip Hazards:** The rug and reflective surfaces, especially under the bright light, pose a significant trip hazard.\n\n**5. Compliance (01:11:35)**\n\n*   **Safety Equipment:**  There is no visible safety equipment (fire extinguisher, first aid kit). Their absence is a major concern.\n*   **Signage:** There is no signage, which could include emergency exits, safety instructions, or warning signs.\n*   **Emergency Lighting:** No emergency lighting is visible. In the event of a power outage, the lack of emergency lighting would drastically reduce visibility. \n\n**Recommendations:**\n\n*   **Install a Security System:** Prioritize installation of visible security cameras and an alarm system.\n*   **Improve Lighting:** Address the excessive reflection by adjusting the light source or adding a diffuser.\n*   **Enhance Safety Features:** Provide a fire extinguisher and first aid kit.  Clearly mark emergency exits.\n*   **Implement Signage:**  Post clear signage for safety instructions and emergency procedures.\n*   **Organize Storage:** Implement a storage system to reduce clutter and improve accessibility. \n*   **Regular Maintenance:** Conduct regular inspections to ensure the garage door operates smoothly and that all safety equipment is in good working order.\n\n\n\nDo you want me to elaborate on any specific area or provide additional details?",
-        "checklist": [
-          {
-            "id": 1,
-            "item": "Verify main entrance door is fully closed and deadbolt engaged",
-            "category": "access_control",
-            "priority": "high"
-          },
-          {
-            "id": 2,
-            "item": "Confirm fire extinguisher is visible and mounted on the wall",
-            "category": "fire_safety",
-            "priority": "high"
-          },
-          {
-            "id": 3,
-            "item": "Check hallway floor is clear of reflective surfaces and trip hazards",
-            "category": "safety_hazards",
-            "priority": "high"
-          },
-          {
-            "id": 4,
-            "item": "Inspect lighting source; confirm angle is adjusted to minimize glare on pavement",
-            "category": "lighting",
-            "priority": "medium"
-          },
-          {
-            "id": 5,
-            "item": "Verify presence of a rug near the entrance and note its impact on visibility",
-            "category": "housekeeping",
-            "priority": "low"
-          },
-          {
-            "id": 6,
-            "item": "Confirm no signage is present at the entrance area.",
-            "category": "compliance",
-            "priority": "medium"
-          },
-          {
-            "id": 7,
-            "item": "Observe if the garage door track shows any signs of damage or misalignment.",
-            "category": "maintenance",
-            "priority": "low"
-          }
-        ],
-        "timestamp": "2025-10-02T18:04:09.783Z",
-        "modelUsed": "gemma3:latest",
-        "timings": {
-          "stage1Time": 7415,
-          "stage2Time": 2683,
-          "totalTime": 10100
-        },
-        "performance": {
-          "originalSize": 15574,
-          "processedSize": 15574,
-          "compressed": false
-        },
-        "cameraId": 3,
-        "cameraName": "Back Exit",
-        "filename": "patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera3-2025-10-02T18-03-31-141Z.jpg"
-      },
-      {
-        "success": true,
-        "camera": "Office Area (Camera 4)",
-        "analysis": "Okay, here’s a detailed analysis of the security camera image, broken down into the requested categories:\n\n**Overall Impression:** The image depicts a storage or utility room that appears to be somewhat neglected and lacking in proper maintenance and organization. There are several immediate issues raising concerns regarding safety and security.\n\n**1. Security Concerns:**\n\n* **Lack of Visibility:** The room is largely obscured by stacked items, significantly reducing visibility. This creates a blind spot and makes it easy for unauthorized individuals to enter unnoticed.\n* **Potential Access Point:** The single door (not fully visible) represents a potential access point. Without proper locking mechanisms or surveillance, it’s a significant vulnerability.\n* **Unsecured Items:** The haphazard stacking of items could be exploited to gain access to contents.\n\n**2. Facility Maintenance:**\n\n* **Structural Issues:** It's difficult to assess the full structural condition of the room from this image, but there is evidence of disuse and potential neglect (dust accumulation, worn surfaces).\n* **Equipment Condition:**  The shelving appears old and somewhat worn. The paint is peeling in areas, indicating a lack of recent maintenance.\n* **Infrastructure:** No apparent issues with the floor, walls or ceiling can be clearly identified.\n\n**3. Cleaning & Housekeeping:**\n\n* **Extreme Clutter:** The room is overwhelmingly cluttered with stacked boxes, bags, and various items. This significantly impacts visibility and creates a hazardous environment.\n* **Lack of Organization:** There's no discernible organizational system; everything is piled haphazardly.\n* **Hygiene Concerns:** The lack of cleaning contributes to a dusty and potentially unsanitary environment. The floor appears dirty and has debris.\n\n**4. Safety Issues:**\n\n* **Obstruction of Emergency Exits:** It’s impossible to definitively assess if emergency exits are blocked. However, the severe clutter makes it highly likely that they could be obstructed, delaying evacuation.\n* **Trip Hazards:** The piles of boxes and materials create numerous trip hazards.\n* **Potential Fire Hazard:** The accumulation of cardboard and other combustible materials represents a potential fire hazard.\n* **Lack of Fire Extinguisher:** There is no visible fire extinguisher.\n\n**5. Compliance:**\n\n* **Missing Safety Equipment:** No visible fire extinguisher, first aid kit, or emergency lighting is present, creating a significant compliance gap.\n* **Lack of Signage:**  There's no indication of emergency exit signage or warning labels.\n* **Lighting:**  The room is poorly lit, further limiting visibility and compounding the safety issues.\n\n**Recommendations:**\n\n* **Immediate Action:**  Conduct a thorough cleaning and organization of the room.\n* **Implement a Storage System:** Establish a clear and organized system for storing items.\n* **Secure the Door:** Ensure the door has a functioning locking mechanism and consider installing a security camera.\n* **Provide Safety Equipment:** Install a fire extinguisher and emergency lighting.\n* **Regular Inspections:**  Implement a regular inspection schedule to ensure ongoing compliance and identify potential hazards.\n* **Clear Pathways:** Ensure all pathways are clear of obstructions.\n\n\n\n**Disclaimer:** This analysis is based solely on the provided security camera image. A full on-site inspection is necessary to conduct a more thorough assessment and uncover any additional issues.",
-        "checklist": [
-          {
-            "id": 1,
-            "item": "Verify the main door is closed and the deadbolt is engaged",
-            "category": "access_control",
-            "priority": "high"
-          },
-          {
-            "id": 2,
-            "item": "Confirm a fire extinguisher is visible on the wall",
-            "category": "fire_safety",
-            "priority": "high"
-          },
-          {
-            "id": 3,
-            "item": "Check the floor for visible debris, obstructions, and trip hazards",
-            "category": "safety_hazards",
-            "priority": "high"
-          },
-          {
-            "id": 4,
-            "item": "Inspect the lighting - is it adequately illuminating the room?",
-            "category": "lighting",
-            "priority": "medium"
-          },
-          {
-            "id": 5,
-            "item": "Verify the shelving units are stacked neatly and do not obstruct any pathway",
-            "category": "housekeeping",
-            "priority": "medium"
-          },
-          {
-            "id": 6,
-            "item": "Confirm the room is free of large accumulations of cardboard or other combustible materials",
-            "category": "safety_hazards",
-            "priority": "medium"
-          },
-          {
-            "id": 7,
-            "item": "Inspect the door's locking mechanism to ensure it functions correctly",
-            "category": "access_control",
-            "priority": "medium"
-          }
-        ],
-        "timestamp": "2025-10-02T18:04:18.732Z",
-        "modelUsed": "gemma3:latest",
-        "timings": {
-          "stage1Time": 6232,
-          "stage2Time": 2717,
-          "totalTime": 8949
-        },
-        "performance": {
-          "originalSize": 14642,
-          "processedSize": 14642,
-          "compressed": false
-        },
-        "cameraId": 4,
-        "cameraName": "Office Area",
-        "filename": "patrol-d7a3c701-95de-4b5f-96d4-1a37a1012f8e-camera4-2025-10-02T18-03-31-141Z.jpg"
-      }
-    ],
-    "analyzedAt": "2025-10-02T18:04:18.733Z",
-    "lastExecuted": null
-  },
-  {
-    "id": "e35ce569-e5b2-439b-8f72-4ffdde11b245",
-    "name": "patrol pagi",
-    "description": "",
-    "created": "2025-10-02T18:04:48.264Z",
-    "status": "ready",
-    "snapshots": [
-      {
-        "cameraId": 1,
-        "cameraName": "Main Entrance",
-        "success": true,
-        "timestamp": "2025-10-02T18:04:48.835Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera1-2025-10-02T18-04-48-271Z.jpg",
-        "url": "/api/snapshots/patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera1-2025-10-02T18-04-48-271Z.jpg",
-        "filename": "patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera1-2025-10-02T18-04-48-271Z.jpg",
-        "size": 28182
-      },
-      {
-        "cameraId": 2,
-        "cameraName": "Parking Lot",
-        "success": true,
-        "timestamp": "2025-10-02T18:04:48.835Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera2-2025-10-02T18-04-48-271Z.jpg",
-        "url": "/api/snapshots/patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera2-2025-10-02T18-04-48-271Z.jpg",
-        "filename": "patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera2-2025-10-02T18-04-48-271Z.jpg",
-        "size": 15558
-      },
-      {
-        "cameraId": 3,
-        "cameraName": "Back Exit",
-        "success": true,
-        "timestamp": "2025-10-02T18:04:48.835Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera3-2025-10-02T18-04-48-271Z.jpg",
-        "url": "/api/snapshots/patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera3-2025-10-02T18-04-48-271Z.jpg",
-        "filename": "patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera3-2025-10-02T18-04-48-271Z.jpg",
-        "size": 15566
-      },
-      {
-        "cameraId": 4,
-        "cameraName": "Office Area",
-        "success": true,
-        "timestamp": "2025-10-02T18:04:48.835Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera4-2025-10-02T18-04-48-271Z.jpg",
-        "url": "/api/snapshots/patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera4-2025-10-02T18-04-48-271Z.jpg",
-        "filename": "patrol-e35ce569-e5b2-439b-8f72-4ffdde11b245-camera4-2025-10-02T18-04-48-271Z.jpg",
-        "size": 14626
-      }
-    ],
-    "checklist": [],
-    "analysisResults": [],
-    "analyzedAt": null,
-    "lastExecuted": null
-  },
-  {
-    "id": "946d630f-52c6-4f36-af39-57bf586a3080",
-    "name": "dase2",
-    "description": "",
-    "created": "2025-10-03T02:48:48.894Z",
-    "status": "ready",
-    "snapshots": [
-      {
-        "cameraId": 1,
-        "cameraName": "Main Entrance",
-        "success": true,
-        "timestamp": "2025-10-03T02:48:49.608Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera1-2025-10-03T02-48-48-909Z.jpg",
-        "url": "/api/snapshots/patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera1-2025-10-03T02-48-48-909Z.jpg",
-        "filename": "patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera1-2025-10-03T02-48-48-909Z.jpg",
-        "size": 45670
-      },
-      {
-        "cameraId": 2,
-        "cameraName": "Parking Lot",
-        "success": true,
-        "timestamp": "2025-10-03T02:48:49.608Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera2-2025-10-03T02-48-48-909Z.jpg",
-        "url": "/api/snapshots/patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera2-2025-10-03T02-48-48-909Z.jpg",
-        "filename": "patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera2-2025-10-03T02-48-48-909Z.jpg",
-        "size": 22234
-      },
-      {
-        "cameraId": 3,
-        "cameraName": "Back Exit",
-        "success": true,
-        "timestamp": "2025-10-03T02:48:49.608Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera3-2025-10-03T02-48-48-909Z.jpg",
-        "url": "/api/snapshots/patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera3-2025-10-03T02-48-48-909Z.jpg",
-        "filename": "patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera3-2025-10-03T02-48-48-909Z.jpg",
-        "size": 24314
-      },
-      {
-        "cameraId": 4,
-        "cameraName": "Office Area",
-        "success": true,
-        "timestamp": "2025-10-03T02:48:49.608Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera4-2025-10-03T02-48-48-909Z.jpg",
-        "url": "/api/snapshots/patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera4-2025-10-03T02-48-48-909Z.jpg",
-        "filename": "patrol-946d630f-52c6-4f36-af39-57bf586a3080-camera4-2025-10-03T02-48-48-909Z.jpg",
-        "size": 23786
-      }
-    ],
-    "checklist": [],
-    "analysisResults": [],
-    "analyzedAt": null,
-    "lastExecuted": null
-  },
-  {
-    "id": "4e5e6602-fc64-4945-8e57-35260b1ca33c",
-    "name": "sd32",
-    "description": "",
-    "created": "2025-10-03T02:49:19.815Z",
-    "status": "ready",
-    "snapshots": [
-      {
-        "cameraId": 1,
-        "cameraName": "Main Entrance",
-        "success": true,
-        "timestamp": "2025-10-03T02:49:20.790Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera1-2025-10-03T02-49-19-825Z.jpg",
-        "url": "/api/snapshots/patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera1-2025-10-03T02-49-19-825Z.jpg",
-        "filename": "patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera1-2025-10-03T02-49-19-825Z.jpg",
-        "size": 45486
-      },
-      {
-        "cameraId": 2,
-        "cameraName": "Parking Lot",
-        "success": true,
-        "timestamp": "2025-10-03T02:49:20.790Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera2-2025-10-03T02-49-19-825Z.jpg",
-        "url": "/api/snapshots/patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera2-2025-10-03T02-49-19-825Z.jpg",
-        "filename": "patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera2-2025-10-03T02-49-19-825Z.jpg",
-        "size": 22170
-      },
-      {
-        "cameraId": 3,
-        "cameraName": "Back Exit",
-        "success": true,
-        "timestamp": "2025-10-03T02:49:20.790Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera3-2025-10-03T02-49-19-825Z.jpg",
-        "url": "/api/snapshots/patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera3-2025-10-03T02-49-19-825Z.jpg",
-        "filename": "patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera3-2025-10-03T02-49-19-825Z.jpg",
-        "size": 24290
-      },
-      {
-        "cameraId": 4,
-        "cameraName": "Office Area",
-        "success": true,
-        "timestamp": "2025-10-03T02:49:20.790Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera4-2025-10-03T02-49-19-825Z.jpg",
-        "url": "/api/snapshots/patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera4-2025-10-03T02-49-19-825Z.jpg",
-        "filename": "patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera4-2025-10-03T02-49-19-825Z.jpg",
-        "size": 23770
-      }
-    ],
-    "checklist": [
-      {
-        "id": 1,
-        "item": "Verify the driveway’s tiled surface shows no significant cracks or unevenness beyond cosmetic imperfections.",
-        "category": "maintenance",
-        "priority": "high",
-        "cameraId": 1,
-        "cameraName": "Main Entrance"
-      },
-      {
-        "id": 2,
-        "item": "Confirm the overgrown shrub on the right side of the driveway is trimmed to a height that does not obstruct visibility.",
-        "category": "safety_hazards",
-        "priority": "high",
-        "cameraId": 1,
-        "cameraName": "Main Entrance"
-      },
-      {
-        "id": 3,
-        "item": "Check for adequate exterior lighting – assess if existing natural light is sufficient for safe nighttime operation.",
-        "category": "lighting",
-        "priority": "high",
-        "cameraId": 1,
-        "cameraName": "Main Entrance"
-      },
-      {
-        "id": 4,
-        "item": "Verify the driveway surface is free of visible dirt, debris, or standing water.",
-        "category": "housekeeping",
-        "priority": "medium",
-        "cameraId": 1,
-        "cameraName": "Main Entrance"
-      },
-      {
-        "id": 5,
-        "item": "Confirm the paved driveway surface is smooth and does not present any immediate trip hazards.",
-        "category": "safety_hazards",
-        "priority": "medium",
-        "cameraId": 1,
-        "cameraName": "Main Entrance"
-      },
-      {
-        "id": 6,
-        "item": "Assess the visibility of the driveway and surrounding area – note any areas with reduced visibility.",
-        "category": "security_equipment",
-        "priority": "low",
-        "cameraId": 1,
-        "cameraName": "Main Entrance"
-      },
-      {
-        "id": 7,
-        "item": "Check drainage channels are clear and unobstructed.",
-        "category": "maintenance",
-        "priority": "low",
-        "cameraId": 1,
-        "cameraName": "Main Entrance"
-      },
-      {
-        "id": 8,
-        "item": "Verify main entrance door is fully closed with deadbolt engaged",
-        "category": "access_control",
-        "priority": "high",
-        "cameraId": 2,
-        "cameraName": "Parking Lot"
-      },
-      {
-        "id": 9,
-        "item": "Confirm fire extinguisher is mounted on the wall and the pressure gauge is within the green zone",
-        "category": "fire_safety",
-        "priority": "high",
-        "cameraId": 2,
-        "cameraName": "Parking Lot"
-      },
-      {
-        "id": 10,
-        "item": "Check hallway floor is clear of boxes and debris, no trip hazards present",
-        "category": "safety_hazards",
-        "priority": "high",
-        "cameraId": 2,
-        "cameraName": "Parking Lot"
-      },
-      {
-        "id": 11,
-        "item": "Inspect lighting fixture – confirm it is operational and providing adequate illumination",
-        "category": "lighting",
-        "priority": "medium",
-        "cameraId": 2,
-        "cameraName": "Parking Lot"
-      },
-      {
-        "id": 12,
-        "item": "Verify there are no obstructions blocking the emergency exit pathway",
-        "category": "emergency_exits",
-        "priority": "medium",
-        "cameraId": 2,
-        "cameraName": "Parking Lot"
-      },
-      {
-        "id": 13,
-        "item": "Check the floor for accumulated dust and debris; document observed levels",
-        "category": "housekeeping",
-        "priority": "low",
-        "cameraId": 2,
-        "cameraName": "Parking Lot"
-      },
-      {
-        "id": 14,
-        "item": "Confirm the presence of any safety signage – emergency exit, hazard warnings",
-        "category": "compliance",
-        "priority": "low",
-        "cameraId": 2,
-        "cameraName": "Parking Lot"
-      },
-      {
-        "id": 15,
-        "item": "Verify main entrance door is closed and the deadbolt is engaged",
-        "category": "access_control",
-        "priority": "high",
-        "cameraId": 3,
-        "cameraName": "Back Exit"
-      },
-      {
-        "id": 16,
-        "item": "Confirm a fire extinguisher is visible in the storage area and the pressure gauge reading is within the green zone",
-        "category": "fire_safety",
-        "priority": "high",
-        "cameraId": 3,
-        "cameraName": "Back Exit"
-      },
-      {
-        "id": 17,
-        "item": "Check the hallway floor is clear of boxes and debris, identifying any potential trip hazards",
-        "category": "safety_hazards",
-        "priority": "high",
-        "cameraId": 3,
-        "cameraName": "Back Exit"
-      },
-      {
-        "id": 18,
-        "item": "Inspect the primary lighting fixture; confirm it’s operational and not producing excessive glare",
-        "category": "lighting",
-        "priority": "medium",
-        "cameraId": 3,
-        "cameraName": "Back Exit"
-      },
-      {
-        "id": 19,
-        "item": "Verify the emergency exit sign is illuminated and unobstructed",
-        "category": "emergency_exits",
-        "priority": "medium",
-        "cameraId": 3,
-        "cameraName": "Back Exit"
-      },
-      {
-        "id": 20,
-        "item": "Confirm the chair is removed from the hallway to eliminate a trip hazard",
-        "category": "safety_hazards",
-        "priority": "medium",
-        "cameraId": 3,
-        "cameraName": "Back Exit"
-      },
-      {
-        "id": 21,
-        "item": "Observe the storage shelving; check for any visible dust or dirt and ensure no boxes obstruct access",
-        "category": "housekeeping",
-        "priority": "low",
-        "cameraId": 3,
-        "cameraName": "Back Exit"
-      },
-      {
-        "id": 22,
-        "item": "Verify main entrance door is closed and the deadbolt is engaged",
-        "category": "access_control",
-        "priority": "high",
-        "cameraId": 4,
-        "cameraName": "Office Area"
-      },
-      {
-        "id": 23,
-        "item": "Confirm the spill kit is visible and accessible, with contents intact",
-        "category": "safety_hazards",
-        "priority": "high",
-        "cameraId": 4,
-        "cameraName": "Office Area"
-      },
-      {
-        "id": 24,
-        "item": "Check the floor surface for uneven tiles, debris, and potential trip hazards",
-        "category": "safety_hazards",
-        "priority": "high",
-        "cameraId": 4,
-        "cameraName": "Office Area"
-      },
-      {
-        "id": 25,
-        "item": "Inspect cleaning chemicals for proper labeling and secure containment",
-        "category": "safety_hazards",
-        "priority": "medium",
-        "cameraId": 4,
-        "cameraName": "Office Area"
-      },
-      {
-        "id": 26,
-        "item": "Verify the presence and visibility of emergency exit signage",
-        "category": "emergency_exits",
-        "priority": "high",
-        "cameraId": 4,
-        "cameraName": "Office Area"
-      },
-      {
-        "id": 27,
-        "item": "Check that shelving is stable and items are stacked securely, preventing potential collapse",
-        "category": "maintenance",
-        "priority": "medium",
-        "cameraId": 4,
-        "cameraName": "Office Area"
-      },
-      {
-        "id": 28,
-        "item": "Confirm the room is free of excessive clutter and obstructions",
-        "category": "housekeeping",
-        "priority": "medium",
-        "cameraId": 4,
-        "cameraName": "Office Area"
-      }
-    ],
-    "analysisResults": [
-      {
-        "success": true,
-        "camera": "Main Entrance (Camera 1)",
-        "analysis": "Okay, here’s a detailed analysis of the security camera image, broken down into the requested categories:\n\n**Overall Impression:** The scene appears to be a driveway or access point to a building, likely a commercial or institutional property. The overall impression is one of a reasonably well-maintained area, but with several areas needing attention.\n\n**1. Security Concerns (09:00):**\n\n*   **Lack of Visible Security Measures:** The most significant concern is the apparent lack of visible security measures beyond the camera itself. There’s no apparent security gate, guardhouse, or visible security personnel.\n*   **Potential Blind Spots:** The camera’s position does create some potential blind spots to the left and right of the driveway, particularly near the side of the building.  This could allow for unauthorized access.\n*   **Vehicle Access:** While there is no immediate evidence of an issue, the driveway design facilitates easy vehicle access, which requires appropriate measures for security and potential control.\n*   **No Visible Alarm System:** There is no visible signage or indication of an alarm system, which could be a vulnerability.\n\n**2. Facility Maintenance (09:00):**\n\n*   **Pavement Condition:** The tiled pavement is relatively clean and in good condition. However, there are some small cracks and unevenness in the tiles, which are mostly cosmetic but could represent a trip hazard over time.\n*   **Driveway Surface:** The driveway surface itself (as far as visible) appears to be well-maintained, with a smooth, paved surface.\n*   **Drainage:** There are drainage channels along the sides of the driveway, which are functional.\n*   **Landscaping:** The shrubs and greenery are generally well-kept, but one shrub is slightly overgrown and could obstruct visibility.\n\n\n**3. Cleaning & Housekeeping (09:00):**\n\n*   **Driveway Surface Cleanliness:** The tiled driveway is generally clean, with no visible dirt or debris.\n*   **Clutter:** There is no noticeable clutter on the driveway itself.\n*   **Organization:** The area is tidy and organized, with a straightforward layout.\n*   **Hygiene:** The overall impression is one of good hygiene, as there’s no apparent dirt or grime.\n\n**4. Safety Issues (09:00):**\n\n*   **Trip Hazards:**  As noted above, the minor unevenness in the tiles could represent a trip hazard, especially in low-light conditions.\n*   **Obstructions:** The overgrown shrub is a potential visual obstruction, especially for vehicles.\n*   **Emergency Exit:**  It's impossible to determine emergency exit accessibility from this image.  However, the clear pathway suggests that emergency exits are accessible.\n*   **Lighting:**  The image shows adequate natural light, but the lack of artificial lighting is a concern.  Proper exterior lighting is vital for safety and security, especially at night.\n\n\n**5. Compliance (09:00):**\n\n*   **Visibility of Safety Equipment:**  There's no visible fire extinguisher or other safety equipment within view.\n*   **Signage:** There are no visible warning signs or regulatory signage in the immediate vicinity.\n*   **Emergency Lighting:** No emergency lighting is apparent from this shot.\n*   **Color Coding:**  The consistent color scheme of the driveway and surrounding area suggests a deliberate design choice.\n\n**Recommendations:**\n\n*   **Install Exterior Lighting:** Implement a robust exterior lighting system to enhance safety and security, particularly during evening and nighttime hours.\n*   **Maintain Landscaping:** Regularly trim shrubs and vegetation to maintain clear visibility and prevent obstructions.\n*   **Conduct Regular Inspections:**  Implement a schedule for pavement inspections and repairs to address cracks and unevenness.\n*   **Consider Security Measures:** Based on the location's needs, consider installing security gates, access control systems, or additional security personnel.\n\n---\n\nDo you want me to focus on a specific area of this analysis or provide a different kind of assessment (e.g., a risk assessment based on this image)?",
-        "checklist": [
-          {
-            "id": 1,
-            "item": "Verify the driveway’s tiled surface shows no significant cracks or unevenness beyond cosmetic imperfections.",
-            "category": "maintenance",
-            "priority": "high"
-          },
-          {
-            "id": 2,
-            "item": "Confirm the overgrown shrub on the right side of the driveway is trimmed to a height that does not obstruct visibility.",
-            "category": "safety_hazards",
-            "priority": "high"
-          },
-          {
-            "id": 3,
-            "item": "Check for adequate exterior lighting – assess if existing natural light is sufficient for safe nighttime operation.",
-            "category": "lighting",
-            "priority": "high"
-          },
-          {
-            "id": 4,
-            "item": "Verify the driveway surface is free of visible dirt, debris, or standing water.",
-            "category": "housekeeping",
-            "priority": "medium"
-          },
-          {
-            "id": 5,
-            "item": "Confirm the paved driveway surface is smooth and does not present any immediate trip hazards.",
-            "category": "safety_hazards",
-            "priority": "medium"
-          },
-          {
-            "id": 6,
-            "item": "Assess the visibility of the driveway and surrounding area – note any areas with reduced visibility.",
-            "category": "security_equipment",
-            "priority": "low"
-          },
-          {
-            "id": 7,
-            "item": "Check drainage channels are clear and unobstructed.",
-            "category": "maintenance",
-            "priority": "low"
-          }
-        ],
-        "timestamp": "2025-10-03T02:49:39.464Z",
-        "modelUsed": "gemma3:latest",
-        "timings": {
-          "stage1Time": 13723,
-          "stage2Time": 2954,
-          "totalTime": 16679
-        },
-        "performance": {
-          "originalSize": 45486,
-          "processedSize": 45486,
-          "compressed": false
-        },
-        "cameraId": 1,
-        "cameraName": "Main Entrance",
-        "filename": "patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera1-2025-10-03T02-49-19-825Z.jpg"
-      },
-      {
-        "success": true,
-        "camera": "Parking Lot (Camera 2)",
-        "analysis": "Okay, here's a detailed analysis of the security camera image, broken down into the requested categories:\n\n**Overall Impression:** The image depicts a somewhat neglected storage room or utility space. There are several immediate concerns regarding safety, maintenance, and potential security vulnerabilities. \n\n**1. Security Concerns (03/10):**\n\n* **Lack of Visibility:** The room is largely dark, making it difficult to discern details and potentially concealing activity.\n* **Door Security:** The main door is unlocked and slightly ajar. This is a significant security vulnerability. It's likely an exterior door, but the unlocked state presents a substantial risk.\n* **No Visible Security Measures:** There are no apparent security cameras, alarm systems, or other deterrents in view.\n* **Potential for Unauthorized Access:**  The unlocked door significantly increases the risk of unauthorized entry.\n\n\n**2. Facility Maintenance (03/20):**\n\n* **Dust and Dirt:** The floor is covered in dust and debris, indicating a lack of regular cleaning. \n* **Wear and Tear:** There's visible wear and tear on the walls and floor.  The paint is chipping in areas.\n* **Lighting:** The lighting is poor. While there is a light fixture, it’s not providing adequate illumination.\n* **Equipment Condition:** A box of items sits on the floor. The items within are obscured, however, it is not obvious from this image that the equipment is in good working order.\n\n\n**3. Cleaning & Housekeeping (03/25):**\n\n* **Significant Clutter:** The floor is cluttered with boxes and items. \n* **Lack of Organization:** The items are not neatly arranged, adding to the overall sense of disarray.\n* **Hygiene Concerns:** The accumulation of dust and debris raises concerns about hygiene and potential pest issues.\n\n\n**4. Safety Issues (03/22):**\n\n* **Obstruction:** Boxes and equipment are blocking pathways and potentially creating trip hazards.\n* **Fire Hazard:** There is a cardboard box near the wall and floor, representing a potential fire hazard if flammable materials are present.\n* **Emergency Exit Accessibility:** It's difficult to assess emergency exit accessibility due to the clutter and dark conditions. \n* **Trip Hazards:** The boxes and debris create potential trip hazards.\n\n**5. Compliance (03/27):**\n\n* **Missing Safety Equipment:** There is no visible fire extinguisher or other safety equipment in the image. \n* **Lack of Signage:** There are no safety signs, emergency exit markers, or hazard warnings present.\n* **Emergency Lighting:** No emergency lighting is visible.\n\n**Recommendations:**\n\n* **Secure the Door:** Immediately lock the door to prevent unauthorized access.\n* **Improve Lighting:** Install brighter, more reliable lighting.\n* **Implement a Cleaning Schedule:** Establish a regular cleaning routine to remove dust and debris.\n* **Organize the Space:**  Develop a system for organizing and storing items.\n* **Install Safety Equipment:** Procure and properly position a fire extinguisher and other safety equipment.\n* **Install Signage:** Clearly display safety signs and emergency exit markers.\n* **Regular Inspections:** Conduct routine inspections to identify and address maintenance issues. \n\n\n**Disclaimer:** *This analysis is based solely on the provided image. A physical inspection of the location would be necessary to confirm these observations and assess the full extent of any issues.*",
+        "analysis": "Okay, here’s a detailed analysis of the security camera image, broken down into the requested categories:\n\n**Overall Impression:** The image depicts a seemingly commercial or institutional space, possibly a warehouse or office area.  The overall impression is one of reasonable order, but with several areas needing attention for improved safety, security, and maintenance.\n\n**1. Security Concerns:**\n\n* **Unsecured Door:** The most immediate concern is the large, open door. While this may be a doorway, it represents a significant potential security vulnerability. It’s wide open, offering easy access. There is no visible security system to this door, and it's not secured.\n* **Lack of Visible Surveillance:** The image doesn’t show any visible security cameras, which is a significant drawback. This creates a blind spot and reduces the deterrent effect of any security measures.\n* **No Controlled Access:** There’s no apparent access control system (e.g., keypads, card readers) visible, increasing the risk of unauthorized entry.\n* **Limited Visibility:** The open door reduces visibility into the space beyond the immediate entrance.\n\n\n\n**2. Facility Maintenance:**\n\n* **Flooring:** The flooring appears clean but has some minor scratches and scuffs, indicating wear and tear. It is a smooth tile surface.\n* **Lighting:** Overhead lighting appears adequate, but could potentially be improved for brighter, more consistent illumination. \n* **Door Hardware:** The door handle and locking mechanism appear to be standard and functional, but their condition isn't readily apparent from this image. It's a good idea to inspect the mechanisms regularly.\n* **Ventilation System:**  A vent is visible, indicating some form of HVAC system.  The condition of the vent itself is difficult to assess, but it should be inspected for dust accumulation and proper airflow.\n\n\n**3. Cleaning & Housekeeping:**\n\n* **Overall Cleanliness:** The floor looks relatively clean, which is positive.\n* **Clutter:** There’s a red bin, and a white object (possibly a chair or container) sitting on the floor, creating some visual clutter.\n* **Organization:** There’s a lack of clear organizational principles; the items are not neatly arranged.\n* **Hygiene:** While the floor is clean, there isn’t anything to determine the cleanliness of the surrounding areas or the frequency of cleaning.\n\n\n**4. Safety Issues:**\n\n* **Trip Hazards:** The object on the floor (the white container) is a clear trip hazard. It needs to be moved or properly secured.\n* **Obstructions:** The open doorway itself is a potential obstruction.\n* **Fire Hazard:** Although not immediately visible, there is an electrical outlet nearby. Electrical outlets should be inspected regularly for damage or deterioration.\n* **Emergency Exit:**  The location of emergency exits isn’t apparent.  There should be clear signage indicating exit routes and escape procedures.\n\n\n\n**5. Compliance:**\n\n* **Safety Equipment:** No visible fire extinguishers, first aid kits, or other safety equipment are immediately apparent.  These should be readily accessible and clearly marked.\n* **Signage:** There’s no visible signage regarding safety procedures, emergency exits, or other important information.\n* **Emergency Lighting:** There’s no visible emergency lighting system, which would be crucial in the event of a power outage.\n\n\n**Recommendations:**\n\n* **Secure the Door:** Immediately address the unsecured door. Install a proper locking mechanism and consider a door alarm.\n* **Install Cameras:** Implement a comprehensive security camera system covering all access points.\n* **Address Trip Hazard:** Remove or secure the object on the floor.\n* **Implement Safety Protocols:** Establish and visibly display safety procedures, including emergency exit routes and fire safety guidelines.\n* **Regular Maintenance:** Conduct regular inspections of the facility, focusing on door hardware, electrical systems, and safety equipment.\n\n\nWould you like me to elaborate on any specific area, or perhaps offer recommendations based on a particular type of facility (e.g., warehouse, office, retail)?",
         "checklist": [
           {
             "id": 1,
@@ -1016,302 +419,508 @@
           },
           {
             "id": 2,
-            "item": "Confirm fire extinguisher is mounted on the wall and the pressure gauge is within the green zone",
+            "item": "Confirm fire extinguisher is mounted on the wall and pressure gauge shows green",
             "category": "fire_safety",
             "priority": "high"
           },
           {
             "id": 3,
-            "item": "Check hallway floor is clear of boxes and debris, no trip hazards present",
+            "item": "Check hallway is clear of the white object (container) and any other obstructions",
             "category": "safety_hazards",
             "priority": "high"
           },
           {
             "id": 4,
-            "item": "Inspect lighting fixture – confirm it is operational and providing adequate illumination",
+            "item": "Inspect the overhead lighting; confirm brightness and consistent illumination",
             "category": "lighting",
             "priority": "medium"
           },
           {
             "id": 5,
-            "item": "Verify there are no obstructions blocking the emergency exit pathway",
-            "category": "emergency_exits",
-            "priority": "medium"
-          },
-          {
-            "id": 6,
-            "item": "Check the floor for accumulated dust and debris; document observed levels",
-            "category": "housekeeping",
-            "priority": "low"
-          },
-          {
-            "id": 7,
-            "item": "Confirm the presence of any safety signage – emergency exit, hazard warnings",
-            "category": "compliance",
-            "priority": "low"
-          }
-        ],
-        "timestamp": "2025-10-03T02:49:48.679Z",
-        "modelUsed": "gemma3:latest",
-        "timings": {
-          "stage1Time": 6510,
-          "stage2Time": 2704,
-          "totalTime": 9215
-        },
-        "performance": {
-          "originalSize": 22170,
-          "processedSize": 22170,
-          "compressed": false
-        },
-        "cameraId": 2,
-        "cameraName": "Parking Lot",
-        "filename": "patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera2-2025-10-03T02-49-19-825Z.jpg"
-      },
-      {
-        "success": true,
-        "camera": "Back Exit (Camera 3)",
-        "analysis": "Okay, here’s a detailed analysis of the security camera image, broken down into the categories you requested:\n\n**Overall Impression:** The image presents a commercial or potentially industrial space, likely a warehouse or storage facility. The condition is generally unremarkable, but there are several areas needing attention regarding maintenance, safety, and potentially security.\n\n**1. Security Concerns (03/10/2022):**\n\n* **Limited Visibility:** The primary concern is a significant lack of visibility. The large, open space, combined with the way the light falls, creates substantial blind spots. It’s difficult to see what's happening in the back of the room.\n* **Potential for Unauthorized Access:** The open door suggests easy access. Without visible security measures (cameras, alarms) inside, it represents a vulnerability.\n* **Lack of Surveillance:**  There’s no visible security camera mounted in the frame. This is a major deficiency.\n* **Door Security:** The door itself looks relatively standard, but doesn't appear to have any advanced locking mechanisms or electronic access control.\n\n**2. Facility Maintenance (03/10/2022):**\n\n* **Flooring:** The floor is clean, but shows signs of wear and tear - it appears to have some staining and slight discoloration.\n* **Lighting:** The lighting is primarily artificial and doesn’t appear to be well-designed for the space. It's a bright, direct light source that creates harsh shadows and contributes to the visual blind spots.  \n* **Storage Shelving:** The shelving appears functional but could benefit from a regular inspection and possible maintenance – some dust and dirt is visible.\n\n\n**3. Cleaning & Housekeeping (03/10/2022):**\n\n* **Cleanliness:** The floor is noticeably clean, which is a positive.\n* **Clutter:** There is a few boxes and a chair.  A more organized layout would improve workflow and visibility.\n* **Organization:** There's a lack of obvious organization. A more systematic approach to storage would be beneficial.\n\n**4. Safety Issues (03/10/2022):**\n\n* **Trip Hazards:** The chair in the foreground is a clear trip hazard, especially in low light conditions.\n* **Obstruction:** Boxes are obstructing the passage, potentially creating a risk.\n* **Fire Hazards:** There are no immediately obvious fire hazards, but the lack of fire extinguishers or a fire suppression system is concerning.\n* **Emergency Exit Accessibility:** The open door poses a risk if it's not secured properly.  A clear escape route is crucial, but the visibility issues complicate this.\n\n\n**5. Compliance (03/10/2022):**\n\n* **Safety Equipment:** No visible fire extinguishers or other safety equipment are present. This is a major omission.\n* **Signage:** There is no prominent signage for emergency procedures or safety instructions.\n* **Emergency Lighting:** There is no visible emergency lighting system.\n* **Lighting Standards**: The lighting levels do not meet best practices for high-visibility environments.\n\n\n\n**Recommendations:**\n\n* **Install Security Cameras:** Crucially, install security cameras at key points to monitor access and activity.\n* **Improve Lighting:**  Consider installing more diffused or adjustable lighting to reduce glare and blind spots.\n* **Implement Signage:**  Post clear signage for emergency procedures, safety guidelines, and access restrictions.\n* **Supply Safety Equipment:**  Install fire extinguishers and a fire suppression system.\n* **Regular Maintenance:** Establish a schedule for routine cleaning, inspection, and maintenance of the facility.\n* **Organize Storage:**  Implement a system for organized storage to improve visibility and workflow.\n\n\n\nLet me know if you would like me to elaborate on any specific aspect of this analysis!",
-        "checklist": [
-          {
-            "id": 1,
-            "item": "Verify main entrance door is closed and the deadbolt is engaged",
-            "category": "access_control",
-            "priority": "high"
-          },
-          {
-            "id": 2,
-            "item": "Confirm a fire extinguisher is visible in the storage area and the pressure gauge reading is within the green zone",
-            "category": "fire_safety",
-            "priority": "high"
-          },
-          {
-            "id": 3,
-            "item": "Check the hallway floor is clear of boxes and debris, identifying any potential trip hazards",
-            "category": "safety_hazards",
-            "priority": "high"
-          },
-          {
-            "id": 4,
-            "item": "Inspect the primary lighting fixture; confirm it’s operational and not producing excessive glare",
-            "category": "lighting",
-            "priority": "medium"
-          },
-          {
-            "id": 5,
-            "item": "Verify the emergency exit sign is illuminated and unobstructed",
-            "category": "emergency_exits",
-            "priority": "medium"
-          },
-          {
-            "id": 6,
-            "item": "Confirm the chair is removed from the hallway to eliminate a trip hazard",
-            "category": "safety_hazards",
-            "priority": "medium"
-          },
-          {
-            "id": 7,
-            "item": "Observe the storage shelving; check for any visible dust or dirt and ensure no boxes obstruct access",
-            "category": "housekeeping",
-            "priority": "low"
-          }
-        ],
-        "timestamp": "2025-10-03T02:49:58.810Z",
-        "modelUsed": "gemma3:latest",
-        "timings": {
-          "stage1Time": 7139,
-          "stage2Time": 2989,
-          "totalTime": 10131
-        },
-        "performance": {
-          "originalSize": 24290,
-          "processedSize": 24290,
-          "compressed": false
-        },
-        "cameraId": 3,
-        "cameraName": "Back Exit",
-        "filename": "patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera3-2025-10-03T02-49-19-825Z.jpg"
-      },
-      {
-        "success": true,
-        "camera": "Office Area (Camera 4)",
-        "analysis": "Okay, here’s a detailed analysis of the security camera image, broken down as requested:\n\n**Overall Impression:** The image depicts what appears to be a small storage or utility room, likely within a commercial or institutional setting. There are some immediate concerns regarding cleanliness, organization, and potential safety hazards.\n\n**1. Security Concerns:**\n\n*   **Lack of Visible Security Measures:** There are no visible security cameras, alarms, or other security systems. This represents a significant security vulnerability.\n*   **Potential Access Point:** The door is not closed, and the area appears vulnerable to unauthorized entry. No locks or visible security measures are in place. \n*   **No Surveillance:** The absence of cameras creates a blind spot and reduces the ability to monitor activity.\n\n**2. Facility Maintenance:**\n\n*   **Surface Condition:** The walls and floor show signs of wear and tear – small stains, scuffs, and general aging.  The floor tile is not pristine, suggesting infrequent cleaning.\n*   **Equipment Condition:** The cleaning supplies are in various condition - some containers are dented or show signs of age. \n*   **Storage:** The shelving appears a bit worn, and some items are stacked precariously, indicating a potential instability if not properly maintained.\n\n\n\n**3. Cleaning & Housekeeping:**\n\n*   **Cleanliness:** The room is visibly dirty. There’s a significant amount of dust, debris, and possibly chemical residue on the surfaces, shelves, and floor.\n*   **Clutter:**  The room is cluttered with various cleaning supplies, stacked boxes, and loose items. This contributes to the overall mess and reduces usable space.\n*   **Organization:** The items are not neatly organized.  This increases the risk of spills, accidents, and makes it difficult to locate specific supplies.\n*   **Hygiene:** The state of the room indicates a potential hygiene issue. The dust and debris accumulation suggests infrequent cleaning, raising concerns about potential bacterial growth.\n\n**4. Safety Issues:**\n\n*   **Chemical Storage:** The large quantities of cleaning chemicals are a significant hazard. Improper storage could lead to spills, fumes, and potential injuries.\n*   **Obstructions:**  Boxes and stacked items obstruct access to certain areas, creating a potential tripping hazard.\n*   **Trip Hazards:**  The uneven floor surface, combined with the clutter, creates several potential trip hazards.\n*   **Lack of Safety Signage:** There are no clear safety warning signs related to chemical handling or general safety protocols.\n\n\n**5. Compliance:**\n\n*   **Visibility of Safety Equipment:** While there's a spill kit, its visibility and accessibility are questionable due to the clutter.\n*   **Proper Signage:** There is no evidence of emergency exit signs or hazard warnings.\n*   **Emergency Lighting:** The image doesn't show any emergency lighting systems, which is a critical omission.\n\n\n\n**Recommendations:**\n\n*   **Immediate Action:** Secure the room immediately to prevent unauthorized access.\n*   **Cleaning & Organization:** Conduct a thorough cleaning and organization of the room, focusing on removing clutter and organizing supplies.\n*   **Chemical Storage:**  Implement proper chemical storage procedures, including appropriate shelving, ventilation, and spill containment measures.\n*   **Safety Measures:** Install emergency exit signage, hazard warnings, and emergency lighting. \n*   **Regular Inspections:** Establish a schedule for regular cleaning, maintenance, and safety inspections. \n\n---\n\nDo you want me to focus on a particular aspect of the analysis (e.g., just the safety hazards, or the organization of the supplies)?",
-        "checklist": [
-          {
-            "id": 1,
-            "item": "Verify main entrance door is closed and the deadbolt is engaged",
-            "category": "access_control",
-            "priority": "high"
-          },
-          {
-            "id": 2,
-            "item": "Confirm the spill kit is visible and accessible, with contents intact",
-            "category": "safety_hazards",
-            "priority": "high"
-          },
-          {
-            "id": 3,
-            "item": "Check the floor surface for uneven tiles, debris, and potential trip hazards",
-            "category": "safety_hazards",
-            "priority": "high"
-          },
-          {
-            "id": 4,
-            "item": "Inspect cleaning chemicals for proper labeling and secure containment",
-            "category": "safety_hazards",
-            "priority": "medium"
-          },
-          {
-            "id": 5,
-            "item": "Verify the presence and visibility of emergency exit signage",
-            "category": "emergency_exits",
-            "priority": "high"
-          },
-          {
-            "id": 6,
-            "item": "Check that shelving is stable and items are stacked securely, preventing potential collapse",
+            "item": "Verify the electrical outlet near the door is free of damage or deterioration",
             "category": "maintenance",
             "priority": "medium"
           },
           {
-            "id": 7,
-            "item": "Confirm the room is free of excessive clutter and obstructions",
-            "category": "housekeeping",
+            "id": 6,
+            "item": "Check that emergency exit signage is visible and unobstructed",
+            "category": "emergency_exits",
             "priority": "medium"
+          },
+          {
+            "id": 7,
+            "item": "Confirm the door handle and locking mechanism appear functional",
+            "category": "access_control",
+            "priority": "low"
           }
         ],
-        "timestamp": "2025-10-03T02:50:08.335Z",
+        "timestamp": "2025-10-03T06:06:34.183Z",
         "modelUsed": "gemma3:latest",
         "timings": {
-          "stage1Time": 6824,
-          "stage2Time": 2699,
-          "totalTime": 9525
+          "stage1Time": 7503,
+          "stage2Time": 2693,
+          "totalTime": 10197
         },
         "performance": {
-          "originalSize": 23770,
-          "processedSize": 23770,
+          "originalSize": 24798,
+          "processedSize": 24798,
+          "compressed": false
+        },
+        "cameraId": 3,
+        "cameraName": "Back Exit",
+        "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera3-2025-10-03T06-05-57-578Z.jpg"
+      },
+      {
+        "success": true,
+        "camera": "Office Area (Camera 4)",
+        "analysis": "Okay, here’s a detailed analysis of the security camera image, broken down into the requested categories:\n\n**Overall Impression:** The image depicts a storage or utility room, likely within a commercial or institutional setting. The space is cluttered, suggesting a lack of regular maintenance and organization. There are several potential safety and operational concerns.\n\n**1. Security Concerns (03/10/2025):**\n\n* **No Immediate Visible Threats:** There's no obvious sign of forced entry, suspicious individuals, or immediate security breaches visible within the frame. However, the state of disarray makes it harder to maintain consistent surveillance.\n* **Weak Access Control:** The room’s door isn’t secured with a lock in the image. This is a significant vulnerability. Someone could easily access the room without authorization.\n* **Lack of Surveillance:** There are no visible cameras within the room itself, further compounding the security risk.\n\n\n**2. Facility Maintenance (03/10/2025):**\n\n* **Significant Disrepair:** The shelves are somewhat worn and potentially unstable. A proper inspection is needed to assess their structural integrity.\n* **Unlevel Surfaces:** Some shelving appears slightly tilted, potentially indicating settling or improper installation.\n* **Poor Lighting:** The room is dimly lit, which impacts visibility and potentially poses a hazard.  Better lighting would improve safety and allow for more thorough inspections. \n* **Floor Condition:** The floor has some stains and marks, suggesting it could use a proper cleaning and potentially resealing.\n\n\n**3. Cleaning & Housekeeping (03/10/2025):**\n\n* **Severe Clutter:** The room is exceptionally cluttered with various cleaning supplies, cardboard boxes, and discarded materials. This creates obstacles, hinders movement, and makes it difficult to assess the true condition of the space.\n* **Poor Organization:** Supplies are haphazardly stacked, making it difficult to locate specific items and increasing the risk of spills.\n* **Hygiene Concerns:**  The mess creates a potential breeding ground for bacteria and pests.  The presence of spilled liquid and accumulated debris raises concerns about hygiene.\n* **Lack of Cleaning Equipment:** No visible cleaning equipment (mop, bucket, etc.) are in the image, suggesting a deficiency in cleaning protocols.\n\n**4. Safety Issues (03/10/2025):**\n\n* **Obstruction of Emergency Exits:** The large cardboard boxes are positioned close to the door, potentially obstructing access in an emergency.\n* **Trip Hazards:** The clutter, boxes, and uneven floor create numerous trip hazards.\n* **Spill Hazards:**  Several open containers and potential spills (evident from the stains) create a slip and fall risk.\n* **Fire Hazard:** The accumulation of cardboard and other combustible materials represents a potential fire hazard.\n\n\n\n**5. Compliance (03/10/2025):**\n\n* **Missing Safety Equipment:** There is no visible fire extinguisher, first aid kit, or other emergency safety equipment. \n* **Lack of Signage:** No safety signage is present, indicating a potential violation of regulations concerning hazard warnings, evacuation procedures, and emergency contact information.\n* **Emergency Lighting:** It is impossible to determine from the image whether the room is equipped with emergency lighting, but given the poor lighting conditions, it's highly likely to be deficient.\n\n\n**Recommendations:**\n\n* **Immediate Security Action:** Install a secure lock on the door.\n* **Hazard Assessment:** Conduct a thorough structural assessment of the shelves.\n* **Deep Cleaning & Organization:** Implement a comprehensive cleaning and organization protocol.\n* **Safety Equipment Procurement:** Immediately acquire and properly position fire extinguishers, first aid kits, and other emergency supplies.\n* **Lighting Upgrade:** Install sufficient and adequate lighting.\n* **Signage Implementation:** Install necessary safety signage.\n* **Regular Inspections:** Establish a schedule for regular inspections to address maintenance issues and ensure compliance with safety standards.\n\nLet me know if you’d like me to elaborate on any specific aspect of this analysis!",
+        "checklist": [
+          {
+            "id": 1,
+            "item": "Verify main entrance door is secured with a deadbolt engaged",
+            "category": "access_control",
+            "priority": "high"
+          },
+          {
+            "id": 2,
+            "item": "Confirm fire extinguisher is visible and unobstructed",
+            "category": "fire_safety",
+            "priority": "high"
+          },
+          {
+            "id": 3,
+            "item": "Check hallway floor for trip hazards and obstructions",
+            "category": "safety_hazards",
+            "priority": "high"
+          },
+          {
+            "id": 4,
+            "item": "Inspect the room’s shelves for signs of instability or damage",
+            "category": "maintenance",
+            "priority": "medium"
+          },
+          {
+            "id": 5,
+            "item": "Confirm visibility of emergency exit signage",
+            "category": "emergency_exits",
+            "priority": "medium"
+          },
+          {
+            "id": 6,
+            "item": "Assess the presence of cardboard boxes obstructing the emergency exit",
+            "category": "safety_hazards",
+            "priority": "medium"
+          },
+          {
+            "id": 7,
+            "item": "Observe the general cleanliness and organization of the room, noting any spilled liquids or accumulations of debris",
+            "category": "housekeeping",
+            "priority": "low"
+          }
+        ],
+        "timestamp": "2025-10-03T06:06:44.429Z",
+        "modelUsed": "gemma3:latest",
+        "timings": {
+          "stage1Time": 7620,
+          "stage2Time": 2623,
+          "totalTime": 10246
+        },
+        "performance": {
+          "originalSize": 23786,
+          "processedSize": 23786,
           "compressed": false
         },
         "cameraId": 4,
         "cameraName": "Office Area",
-        "filename": "patrol-4e5e6602-fc64-4945-8e57-35260b1ca33c-camera4-2025-10-03T02-49-19-825Z.jpg"
+        "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera4-2025-10-03T06-05-57-578Z.jpg"
       }
     ],
-    "analyzedAt": "2025-10-03T02:50:08.336Z",
-    "lastExecuted": null
+    "analyzedAt": "2025-10-03T06:06:44.430Z",
+    "lastExecuted": "2025-10-03T06:08:18.580Z",
+    "executionData": {
+      "executionSnapshots": [
+        {
+          "cameraId": 1,
+          "cameraName": "Main Entrance",
+          "success": true,
+          "timestamp": "2025-10-03T06:06:58.213Z",
+          "error": null,
+          "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera1-2025-10-03T06-06-57-222Z.jpg",
+          "url": "/api/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera1-2025-10-03T06-06-57-222Z.jpg",
+          "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera1-2025-10-03T06-06-57-222Z.jpg",
+          "size": 43954
+        },
+        {
+          "cameraId": 2,
+          "cameraName": "Parking Lot",
+          "success": true,
+          "timestamp": "2025-10-03T06:06:58.213Z",
+          "error": null,
+          "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera2-2025-10-03T06-06-57-222Z.jpg",
+          "url": "/api/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera2-2025-10-03T06-06-57-222Z.jpg",
+          "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera2-2025-10-03T06-06-57-222Z.jpg",
+          "size": 24174
+        },
+        {
+          "cameraId": 3,
+          "cameraName": "Back Exit",
+          "success": true,
+          "timestamp": "2025-10-03T06:06:58.213Z",
+          "error": null,
+          "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera3-2025-10-03T06-06-57-222Z.jpg",
+          "url": "/api/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera3-2025-10-03T06-06-57-222Z.jpg",
+          "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera3-2025-10-03T06-06-57-222Z.jpg",
+          "size": 24794
+        },
+        {
+          "cameraId": 4,
+          "cameraName": "Office Area",
+          "success": true,
+          "timestamp": "2025-10-03T06:06:58.213Z",
+          "error": null,
+          "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera4-2025-10-03T06-06-57-222Z.jpg",
+          "url": "/api/snapshots/patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera4-2025-10-03T06-06-57-222Z.jpg",
+          "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera4-2025-10-03T06-06-57-222Z.jpg",
+          "size": 23578
+        }
+      ],
+      "capturedAt": "2025-10-03T06:06:58.213Z",
+      "executionAnalysis": [
+        {
+          "success": true,
+          "camera": "Main Entrance (Camera 1)",
+          "analysis": "The image depicts the main entrance of a building. The door appears to be closed, and the hallway floor is clear of obvious obstructions. The scene is generally well-lit, although shadows are present.",
+          "verifiedItems": [
+            1,
+            3
+          ],
+          "reasoning": {
+            "1": "Verified because the door is fully closed and appears to be engaged, indicating a secure state.",
+            "3": "Verified because the hallway floor is clearly visible and free of obstructions."
+          },
+          "timestamp": "2025-10-03T06:07:00.416Z",
+          "modelUsed": "gemma3:latest",
+          "checklistTotal": 7,
+          "verifiedCount": 2,
+          "performance": {
+            "originalSize": 43954,
+            "processedSize": 43954,
+            "compressed": false
+          },
+          "cameraId": 1,
+          "cameraName": "Main Entrance",
+          "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera1-2025-10-03T06-06-57-222Z.jpg"
+        },
+        {
+          "success": true,
+          "camera": "Parking Lot (Camera 2)",
+          "analysis": "The image depicts a parking lot scene with a hallway leading to a doorway. The main entrance door is visible, and the overhead lighting fixture is present. The hallway floor is partially covered by a rug.",
+          "verifiedItems": [
+            8,
+            10,
+            12
+          ],
+          "reasoning": {
+            "8": "Verified because I can see the main door is fully closed with deadbolt engaged",
+            "10": "Verified because the hallway floor is clearly visible and free of obstructions",
+            "12": "Verified because the equipment is mounted properly on the wall"
+          },
+          "timestamp": "2025-10-03T06:07:03.448Z",
+          "modelUsed": "gemma3:latest",
+          "checklistTotal": 7,
+          "verifiedCount": 3,
+          "performance": {
+            "originalSize": 24174,
+            "processedSize": 24174,
+            "compressed": false
+          },
+          "cameraId": 2,
+          "cameraName": "Parking Lot",
+          "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera2-2025-10-03T06-06-57-222Z.jpg"
+        },
+        {
+          "success": true,
+          "camera": "Back Exit (Camera 3)",
+          "analysis": "The image depicts a hallway with a closed door and a visible deadbolt. There is a clear pathway through the hallway, and the overall environment appears secure. The lighting seems adequate.",
+          "verifiedItems": [
+            15,
+            17
+          ],
+          "reasoning": {
+            "15": "Verified because I can see the main door is fully closed with deadbolt engaged",
+            "17": "Verified because the hallway floor is clearly visible and free of obstructions"
+          },
+          "timestamp": "2025-10-03T06:07:05.578Z",
+          "modelUsed": "gemma3:latest",
+          "checklistTotal": 7,
+          "verifiedCount": 2,
+          "performance": {
+            "originalSize": 24794,
+            "processedSize": 24794,
+            "compressed": false
+          },
+          "cameraId": 3,
+          "cameraName": "Back Exit",
+          "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera3-2025-10-03T06-06-57-222Z.jpg"
+        },
+        {
+          "success": true,
+          "camera": "Office Area (Camera 4)",
+          "analysis": "The image depicts a standard office area. The main door appears to be closed, and there are no obvious hazards on the hallway floor. The equipment is mounted properly on the wall.",
+          "verifiedItems": [
+            22,
+            24,
+            26
+          ],
+          "reasoning": {
+            "22": "Verified because I can see the main door is fully closed with deadbolt engaged",
+            "24": "Verified because the hallway floor is clearly visible and free of obstructions",
+            "26": "Verified because the equipment is mounted properly on the wall"
+          },
+          "timestamp": "2025-10-03T06:07:07.977Z",
+          "modelUsed": "gemma3:latest",
+          "checklistTotal": 7,
+          "verifiedCount": 3,
+          "performance": {
+            "originalSize": 23578,
+            "processedSize": 23578,
+            "compressed": false
+          },
+          "cameraId": 4,
+          "cameraName": "Office Area",
+          "filename": "patrol-7dc462e2-3377-4cdf-92fa-ce8695362863-camera4-2025-10-03T06-06-57-222Z.jpg"
+        }
+      ],
+      "analyzedAt": "2025-10-03T06:07:07.978Z",
+      "checklistVerification": [
+        {
+          "id": 1,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 2,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 3,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 4,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 5,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 6,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 7,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 8,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 9,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 10,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 11,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 12,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 13,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 14,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 15,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 16,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 17,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 18,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 19,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 20,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 21,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 22,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 23,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 24,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 25,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 26,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 27,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 28,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        }
+      ],
+      "completedAt": "2025-10-03T06:08:18.580Z"
+    }
   },
   {
-    "id": "8b89e8b2-1dea-4c28-8097-d0d5414e16aa",
-    "name": "sds",
+    "id": "2c0aca39-f8a3-424f-a694-20481bc9716d",
+    "name": "ddsf",
     "description": "",
-    "created": "2025-10-03T03:47:01.936Z",
-    "status": "captured",
+    "created": "2025-10-03T07:00:27.572Z",
+    "status": "executed",
     "snapshots": [
       {
         "cameraId": 1,
         "cameraName": "Main Entrance",
         "success": true,
-        "timestamp": "2025-10-03T03:47:01.950Z",
+        "timestamp": "2025-10-03T07:00:28.226Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera1-2025-10-03T03-47-01-946Z.jpg",
-        "url": "/api/snapshots/patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera1-2025-10-03T03-47-01-946Z.jpg",
-        "filename": "patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera1-2025-10-03T03-47-01-946Z.jpg",
-        "size": 577
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera1-2025-10-03T07-00-27-581Z.jpg",
+        "url": "/api/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera1-2025-10-03T07-00-27-581Z.jpg",
+        "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera1-2025-10-03T07-00-27-581Z.jpg",
+        "size": 44718
       },
       {
         "cameraId": 2,
         "cameraName": "Parking Lot",
         "success": true,
-        "timestamp": "2025-10-03T03:47:01.950Z",
+        "timestamp": "2025-10-03T07:00:28.226Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera2-2025-10-03T03-47-01-946Z.jpg",
-        "url": "/api/snapshots/patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera2-2025-10-03T03-47-01-946Z.jpg",
-        "filename": "patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera2-2025-10-03T03-47-01-946Z.jpg",
-        "size": 577
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera2-2025-10-03T07-00-27-581Z.jpg",
+        "url": "/api/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera2-2025-10-03T07-00-27-581Z.jpg",
+        "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera2-2025-10-03T07-00-27-581Z.jpg",
+        "size": 23950
       },
       {
         "cameraId": 3,
         "cameraName": "Back Exit",
         "success": true,
-        "timestamp": "2025-10-03T03:47:01.950Z",
+        "timestamp": "2025-10-03T07:00:28.226Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera3-2025-10-03T03-47-01-946Z.jpg",
-        "url": "/api/snapshots/patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera3-2025-10-03T03-47-01-946Z.jpg",
-        "filename": "patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera3-2025-10-03T03-47-01-946Z.jpg",
-        "size": 577
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera3-2025-10-03T07-00-27-581Z.jpg",
+        "url": "/api/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera3-2025-10-03T07-00-27-581Z.jpg",
+        "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera3-2025-10-03T07-00-27-581Z.jpg",
+        "size": 24666
       },
       {
         "cameraId": 4,
         "cameraName": "Office Area",
         "success": true,
-        "timestamp": "2025-10-03T03:47:01.950Z",
+        "timestamp": "2025-10-03T07:00:28.226Z",
         "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera4-2025-10-03T03-47-01-946Z.jpg",
-        "url": "/api/snapshots/patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera4-2025-10-03T03-47-01-946Z.jpg",
-        "filename": "patrol-8b89e8b2-1dea-4c28-8097-d0d5414e16aa-camera4-2025-10-03T03-47-01-946Z.jpg",
-        "size": 577
-      }
-    ],
-    "checklist": [],
-    "analysisResults": [],
-    "analyzedAt": null,
-    "lastExecuted": null
-  },
-  {
-    "id": "0e35b2a8-15b9-4fc3-a6db-27336ade39de",
-    "name": "sad",
-    "description": "",
-    "created": "2025-10-03T03:50:47.804Z",
-    "status": "ready",
-    "snapshots": [
-      {
-        "cameraId": 1,
-        "cameraName": "Main Entrance",
-        "success": true,
-        "timestamp": "2025-10-03T03:50:48.477Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera1-2025-10-03T03-50-47-812Z.jpg",
-        "url": "/api/snapshots/patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera1-2025-10-03T03-50-47-812Z.jpg",
-        "filename": "patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera1-2025-10-03T03-50-47-812Z.jpg",
-        "size": 41426
-      },
-      {
-        "cameraId": 2,
-        "cameraName": "Parking Lot",
-        "success": true,
-        "timestamp": "2025-10-03T03:50:48.477Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera2-2025-10-03T03-50-47-812Z.jpg",
-        "url": "/api/snapshots/patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera2-2025-10-03T03-50-47-812Z.jpg",
-        "filename": "patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera2-2025-10-03T03-50-47-812Z.jpg",
-        "size": 20346
-      },
-      {
-        "cameraId": 3,
-        "cameraName": "Back Exit",
-        "success": true,
-        "timestamp": "2025-10-03T03:50:48.477Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera3-2025-10-03T03-50-47-812Z.jpg",
-        "url": "/api/snapshots/patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera3-2025-10-03T03-50-47-812Z.jpg",
-        "filename": "patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera3-2025-10-03T03-50-47-812Z.jpg",
-        "size": 29398
-      },
-      {
-        "cameraId": 4,
-        "cameraName": "Office Area",
-        "success": true,
-        "timestamp": "2025-10-03T03:50:48.477Z",
-        "error": null,
-        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera4-2025-10-03T03-50-47-812Z.jpg",
-        "url": "/api/snapshots/patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera4-2025-10-03T03-50-47-812Z.jpg",
-        "filename": "patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera4-2025-10-03T03-50-47-812Z.jpg",
-        "size": 22554
+        "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera4-2025-10-03T07-00-27-581Z.jpg",
+        "url": "/api/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera4-2025-10-03T07-00-27-581Z.jpg",
+        "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera4-2025-10-03T07-00-27-581Z.jpg",
+        "size": 23226
       }
     ],
     "checklist": [
       {
         "id": 1,
-        "item": "Verify the loading bay door is securely closed and the locking mechanism is engaged",
+        "item": "Verify the loading dock gate is fully closed and secured with a visible locking mechanism",
         "category": "access_control",
         "priority": "high",
         "cameraId": 1,
@@ -1319,55 +928,55 @@
       },
       {
         "id": 2,
-        "item": "Check the visible fire extinguisher is present, unobstructed, and appears undamaged",
-        "category": "fire_safety",
-        "priority": "high",
-        "cameraId": 1,
-        "cameraName": "Main Entrance"
-      },
-      {
-        "id": 3,
-        "item": "Inspect the pavement for large cracks and trip hazards, noting their extent",
+        "item": "Check the paving stones for cracks, chips, and uneven surfaces; note any areas presenting a trip hazard",
         "category": "safety_hazards",
         "priority": "high",
         "cameraId": 1,
         "cameraName": "Main Entrance"
       },
       {
-        "id": 4,
-        "item": "Confirm the loading bay lighting is operational and providing adequate illumination",
-        "category": "lighting",
-        "priority": "medium",
-        "cameraId": 1,
-        "cameraName": "Main Entrance"
-      },
-      {
-        "id": 5,
-        "item": "Verify the emergency exit signage is clearly visible and unobstructed",
-        "category": "emergency_exits",
-        "priority": "high",
-        "cameraId": 1,
-        "cameraName": "Main Entrance"
-      },
-      {
-        "id": 6,
-        "item": "Inspect the loading bay equipment (ramp) for signs of rust, damage, or instability",
+        "id": 3,
+        "item": "Inspect the metal handrail/barrier for signs of rust or corrosion",
         "category": "maintenance",
         "priority": "medium",
         "cameraId": 1,
         "cameraName": "Main Entrance"
       },
       {
-        "id": 7,
-        "item": "Check for accumulated debris or clutter in the loading bay area.",
+        "id": 4,
+        "item": "Confirm the presence and visibility of any security cameras and assess their operational status (if discernible)",
+        "category": "security_equipment",
+        "priority": "medium",
+        "cameraId": 1,
+        "cameraName": "Main Entrance"
+      },
+      {
+        "id": 5,
+        "item": "Check for overgrown vegetation obstructing visibility of the loading dock and surrounding area",
+        "category": "safety_hazards",
+        "priority": "low",
+        "cameraId": 1,
+        "cameraName": "Main Entrance"
+      },
+      {
+        "id": 6,
+        "item": "Verify the absence of any debris, discarded packaging, or general housekeeping issues on the paved surface",
         "category": "housekeeping",
         "priority": "low",
         "cameraId": 1,
         "cameraName": "Main Entrance"
       },
       {
+        "id": 7,
+        "item": "Confirm the lack of visible emergency lighting fixtures or signs indicating emergency exit routes",
+        "category": "emergency_exits",
+        "priority": "high",
+        "cameraId": 1,
+        "cameraName": "Main Entrance"
+      },
+      {
         "id": 8,
-        "item": "Verify main entrance door is unlatched and the deadbolt is engaged",
+        "item": "Verify main door is closed and the deadbolt is engaged",
         "category": "access_control",
         "priority": "high",
         "cameraId": 2,
@@ -1375,55 +984,55 @@
       },
       {
         "id": 9,
-        "item": "Confirm fire extinguisher is visible on the wall, and the pressure gauge shows a green indicator",
-        "category": "fire_safety",
-        "priority": "high",
-        "cameraId": 2,
-        "cameraName": "Parking Lot"
-      },
-      {
-        "id": 10,
-        "item": "Check the floor for obstructions, debris, and potential trip hazards",
+        "item": "Check the floor for obstructions and debris; confirm no trip hazards are present",
         "category": "safety_hazards",
         "priority": "high",
         "cameraId": 2,
         "cameraName": "Parking Lot"
       },
       {
-        "id": 11,
-        "item": "Inspect the shelving units; confirm they are stable and not tilted or overloaded",
+        "id": 10,
+        "item": "Inspect shelving for signs of damage, instability, or excessive dust",
         "category": "maintenance",
         "priority": "medium",
         "cameraId": 2,
         "cameraName": "Parking Lot"
       },
       {
-        "id": 12,
-        "item": "Verify that the lighting is standard fluorescent and adequately illuminates the space",
+        "id": 11,
+        "item": "Confirm the lighting is sufficient to illuminate all areas within the room",
         "category": "lighting",
-        "priority": "low",
-        "cameraId": 2,
-        "cameraName": "Parking Lot"
-      },
-      {
-        "id": 13,
-        "item": "Check for stacked boxes against walls; confirm they are not excessively high or unstable",
-        "category": "housekeeping",
         "priority": "medium",
         "cameraId": 2,
         "cameraName": "Parking Lot"
       },
       {
+        "id": 12,
+        "item": "Verify that the door handle and locking mechanism appear functional",
+        "category": "access_control",
+        "priority": "medium",
+        "cameraId": 2,
+        "cameraName": "Parking Lot"
+      },
+      {
+        "id": 13,
+        "item": "Check for visible signs of water damage (stains, discoloration) on the wall",
+        "category": "maintenance",
+        "priority": "low",
+        "cameraId": 2,
+        "cameraName": "Parking Lot"
+      },
+      {
         "id": 14,
-        "item": "Confirm the emergency exit sign is visible and illuminated",
-        "category": "emergency_exits",
-        "priority": "high",
+        "item": "Confirm the presence of any safety signage (e.g., evacuation routes) is visible",
+        "category": "compliance",
+        "priority": "low",
         "cameraId": 2,
         "cameraName": "Parking Lot"
       },
       {
         "id": 15,
-        "item": "Verify main doorway is fully closed and the locking mechanism is engaged",
+        "item": "Verify main entrance door is fully closed with deadbolt engaged",
         "category": "access_control",
         "priority": "high",
         "cameraId": 3,
@@ -1431,15 +1040,15 @@
       },
       {
         "id": 16,
-        "item": "Confirm the nearest fire extinguisher is visible and appears to be mounted on the wall",
-        "category": "fire_safety",
+        "item": "Confirm lighting fixture is present and visibly operational",
+        "category": "lighting",
         "priority": "high",
         "cameraId": 3,
         "cameraName": "Back Exit"
       },
       {
         "id": 17,
-        "item": "Check the floor for significant staining, debris, and potential trip hazards",
+        "item": "Check for trip hazard – red throw rug is present and secured or removed",
         "category": "safety_hazards",
         "priority": "high",
         "cameraId": 3,
@@ -1447,15 +1056,15 @@
       },
       {
         "id": 18,
-        "item": "Inspect the overhead lighting fixtures to confirm they are intact and not significantly damaged",
-        "category": "lighting",
-        "priority": "medium",
+        "item": "Confirm presence of clear emergency exit signage and visibility",
+        "category": "emergency_exits",
+        "priority": "high",
         "cameraId": 3,
         "cameraName": "Back Exit"
       },
       {
         "id": 19,
-        "item": "Verify the floor is clear of stacked items and obstructions in the primary aisle",
+        "item": "Inspect the floor for dirt, grime, or signs of water damage",
         "category": "housekeeping",
         "priority": "medium",
         "cameraId": 3,
@@ -1463,31 +1072,31 @@
       },
       {
         "id": 20,
-        "item": "Confirm the presence of any visible signage regarding emergency procedures or contact information",
-        "category": "signage",
+        "item": "Assess if plastic storage containers are present and do not obstruct the doorway",
+        "category": "housekeeping",
         "priority": "medium",
         "cameraId": 3,
         "cameraName": "Back Exit"
       },
       {
         "id": 21,
-        "item": "Observe the doorframe for any signs of damage or potential weakness",
-        "category": "access_control",
-        "priority": "low",
+        "item": "Confirm the red plastic storage containers are not flammable or blocking any egress path",
+        "category": "safety_hazards",
+        "priority": "medium",
         "cameraId": 3,
         "cameraName": "Back Exit"
       },
       {
         "id": 22,
-        "item": "Verify the metal shelving is inspected for rust and corrosion and note the extent of the corrosion",
-        "category": "maintenance",
+        "item": "Verify main entrance door is fully closed and lock engaged",
+        "category": "access_control",
         "priority": "high",
         "cameraId": 4,
         "cameraName": "Office Area"
       },
       {
         "id": 23,
-        "item": "Confirm a fire extinguisher is NOT present and note the absence of any fire safety equipment",
+        "item": "Confirm fire extinguisher is mounted on the wall and the pressure gauge reading is within the green zone",
         "category": "fire_safety",
         "priority": "high",
         "cameraId": 4,
@@ -1495,41 +1104,41 @@
       },
       {
         "id": 24,
-        "item": "Check the lighting is inadequate and note the dimness of the room",
+        "item": "Check hallway is clear of stacked storage bins and debris",
+        "category": "safety_hazards",
+        "priority": "high",
+        "cameraId": 4,
+        "cameraName": "Office Area"
+      },
+      {
+        "id": 25,
+        "item": "Inspect lighting – confirm sufficient illumination within the room",
         "category": "lighting",
         "priority": "medium",
         "cameraId": 4,
         "cameraName": "Office Area"
       },
       {
-        "id": 25,
-        "item": "Inspect the floor for visible spills and stains, specifically noting the presence of chemical residues",
+        "id": 26,
+        "item": "Verify plastic storage bins are undamaged and not displaying signs of wear or scratching",
         "category": "housekeeping",
         "priority": "medium",
         "cameraId": 4,
         "cameraName": "Office Area"
       },
       {
-        "id": 26,
-        "item": "Verify that shelving is piled high with supplies, obstructing access and creating potential trip hazards",
+        "id": 27,
+        "item": "Check for visible spills on the floor and confirm no obstructions to movement",
         "category": "safety_hazards",
         "priority": "medium",
-        "cameraId": 4,
-        "cameraName": "Office Area"
-      },
-      {
-        "id": 27,
-        "item": "Confirm the absence of any safety signage related to chemical handling or emergency procedures",
-        "category": "compliance",
-        "priority": "low",
         "cameraId": 4,
         "cameraName": "Office Area"
       },
       {
         "id": 28,
-        "item": "Inspect the floor for tripping hazards created by accumulated cleaning supplies",
-        "category": "safety_hazards",
-        "priority": "medium",
+        "item": "Confirm no emergency exit sign is obstructed and is clearly visible",
+        "category": "emergency_exits",
+        "priority": "high",
         "cameraId": 4,
         "cameraName": "Office Area"
       }
@@ -1538,261 +1147,590 @@
       {
         "success": true,
         "camera": "Main Entrance (Camera 1)",
-        "analysis": "Okay, here's a detailed analysis of the security camera image, broken down into the requested categories:\n\n**Overall Impression:** The image depicts a seemingly commercial outdoor area, likely a parking lot or loading dock.  There are several areas of concern relating to safety and maintenance.\n\n**1. Security Concerns:**\n\n* **Lack of Visible Security Personnel:** There’s no indication of security guards or cameras actively monitoring the area. This is a significant vulnerability.\n* **Limited Visibility:** The area is partially obscured by landscaping and vehicles, reducing the range of observation and creating potential blind spots.\n* **Access Point Vulnerability:** The open loading bay area offers immediate access to the building interior. Without security presence, this is a major point of entry for unauthorized individuals.\n* **No Active Surveillance:** While there are cameras visible, they appear to be focused inward rather than providing a broad overview of the area. This limits their effectiveness in detecting potential threats.\n\n**2. Facility Maintenance:**\n\n* **Pavement Condition:** The pavement is significantly weathered and shows significant wear and tear. Large cracks are visible, creating tripping hazards and a generally neglected appearance.\n* **Lighting Issues:** The lighting is very poor, with shadows obscuring the area and further reducing visibility. The existing lights appear to be inadequate.\n* **Signage:**  There is very little visible signage. Emergency contact information or warning signs regarding loading/unloading operations are absent.\n* **Loading Bay Equipment:** The loading bay equipment (ramp, etc.) appears old and potentially in need of repair or replacement.  Rust and degradation are evident.\n\n\n**3. Cleaning & Housekeeping:**\n\n* **General Mess:** The area is generally dirty and cluttered. There’s debris (leaf litter, discarded materials) scattered around, suggesting a lack of regular cleaning.\n* **Lack of Organization:** The loading bay area isn't organized. Items are piled haphazardly, contributing to the overall impression of disarray. \n* **Hygiene Concerns:** The general dirtiness raises concerns about potential hygiene issues, particularly in a commercial environment.\n\n**4. Safety Issues:**\n\n* **Trip Hazards:** The cracked pavement constitutes a major trip hazard, especially for personnel moving goods.\n* **Obstructions:** Large vehicles parked haphazardly obstruct walkways and access routes.\n* **Emergency Exit Accessibility:** The emergency exit pathway is partially blocked by parked vehicles and debris, severely limiting access in case of an emergency.\n* **Fire Hazard:**  The accumulation of debris and potential for spilled liquids creates a potential fire hazard.\n\n\n**5. Compliance:**\n\n* **Missing Safety Equipment:** There’s no visible fire extinguisher, first aid kit, or other safety equipment.\n* **Lack of Signage:**  As mentioned earlier, the absence of appropriate signage (emergency exits, loading/unloading procedures, hazard warnings) is a significant compliance issue.\n* **Poor Lighting:**  The inadequate lighting does not meet minimum safety standards, particularly during evening hours.\n* **Emergency Lighting:** The image doesn’t show any emergency lighting.\n\n**Recommendations:**\n\n* **Immediate Action:** Prioritize the repair of the pavement to eliminate trip hazards.\n* **Security Enhancement:** Implement a security guard presence or upgrade surveillance systems with broader coverage.\n* **Regular Maintenance:** Establish a regular cleaning and maintenance schedule for the area.\n* **Signage Installation:** Install clear signage regarding loading/unloading procedures, safety warnings, and emergency exits.\n* **Equipment Inspection:** Conduct a thorough inspection of the loading bay equipment and address any maintenance needs.\n* **Lighting Upgrade:** Invest in brighter, more strategically placed lighting to improve visibility.\n\n\nDo you want me to focus on a particular aspect of the analysis, or would you like me to elaborate on a specific recommendation?",
+        "analysis": "Okay, here’s a detailed analysis of the security camera image, broken down as requested:\n\n**Overall Impression:** The image depicts a commercial or industrial outdoor area – likely a loading dock or service entrance. There are several areas of concern that require attention regarding security, maintenance, and safety.\n\n**1. Security Concerns:**\n\n* **Lack of Visible Security Personnel:** The most immediate concern is the complete absence of security personnel. A security guard would be crucial for deterring unauthorized access and monitoring activity.\n* **No Active Surveillance Equipment (Beyond the Camera):** While the camera is present, it is a single, stationary camera. There's no apparent additional surveillance system (e.g., motion-activated lights, secondary cameras). This creates blind spots and reduces the effectiveness of any security measures.\n* **Unsecured Loading Dock:** The dock itself appears open and unguarded.  This presents a significant vulnerability for theft or unauthorized access.  A solid gate or barrier is clearly needed.\n* **Potential for Tailgating:** The open nature of the dock makes it easy for someone to simply walk in, creating a \"tailgating\" risk.\n\n**2. Facility Maintenance:**\n\n* **Damaged Paving:** There is significant wear and tear evident in the paving stones. Many are cracked, chipped, and uneven, creating trip hazards. This needs immediate repair.\n* **Rusting Metalwork:** The metal handrail/barrier and potentially the loading dock supports show signs of rust, indicating a lack of preventative maintenance and potential structural issues.\n* **Overgrown Vegetation:** There are several shrubs and plants encroaching onto the paved area, obscuring visibility and potentially creating obstructions.\n* **General Disrepair:**  The overall appearance suggests a lack of regular maintenance, impacting the aesthetic appeal and potentially the functionality of the space.\n\n\n**3. Cleaning & Housekeeping:**\n\n* **Clutter & Debris:** There is a noticeable amount of debris and potentially discarded packaging scattered on the pavement. Regular sweeping or cleaning is needed.\n* **Lack of Organization:** The space appears disorganized –  no clear defined areas.\n* **Hygiene:**  The debris suggests a potential hygiene issue, particularly in an area likely used for deliveries.\n\n\n**4. Safety Issues:**\n\n* **Trip Hazards:** The damaged paving stones are the most immediate safety hazard, presenting a significant risk of falls.\n* **Obstructions:** The overgrown vegetation creates obstructions, hindering visibility and potentially blocking emergency access.\n* **Emergency Exit Accessibility:** While not directly visible, the lack of a clear pathway and obstructions suggest potential difficulties in accessing emergency exits.\n* **Lighting:**  There is no visible lighting in the area, creating a significant safety hazard, especially during evening hours or inclement weather.\n\n\n\n**5. Compliance:**\n\n* **Missing Safety Equipment:** There's no readily apparent fire extinguisher, first aid kit, or other safety equipment visible. This is a serious deficiency.\n* **Lack of Signage:** There are no prominent safety signs (e.g., \"Caution - Wet Floor,\" \"Emergency Exit,\" \"No Unauthorized Access\").\n* **Emergency Lighting:**  As previously noted, the lack of emergency lighting is a critical omission.\n\n\n**Recommendations:**\n\n* **Immediate Repairs:** Address the damaged paving stones immediately to eliminate the trip hazard.\n* **Implement Security Measures:**  Install a security guard, implement a visible surveillance system, and install a locking gate.\n* **Regular Maintenance:**  Schedule regular inspections and maintenance to address issues promptly.\n* **Safety Equipment:** Install appropriate safety equipment and ensure clear signage.\n* **Lighting:** Install adequate lighting for safety and security.\n\n\nDo you want me to elaborate on any specific aspect of this analysis, or perhaps focus on a particular recommendation?",
         "checklist": [
           {
             "id": 1,
-            "item": "Verify the loading bay door is securely closed and the locking mechanism is engaged",
+            "item": "Verify the loading dock gate is fully closed and secured with a visible locking mechanism",
             "category": "access_control",
             "priority": "high"
           },
           {
             "id": 2,
-            "item": "Check the visible fire extinguisher is present, unobstructed, and appears undamaged",
-            "category": "fire_safety",
-            "priority": "high"
-          },
-          {
-            "id": 3,
-            "item": "Inspect the pavement for large cracks and trip hazards, noting their extent",
+            "item": "Check the paving stones for cracks, chips, and uneven surfaces; note any areas presenting a trip hazard",
             "category": "safety_hazards",
             "priority": "high"
           },
           {
-            "id": 4,
-            "item": "Confirm the loading bay lighting is operational and providing adequate illumination",
-            "category": "lighting",
-            "priority": "medium"
-          },
-          {
-            "id": 5,
-            "item": "Verify the emergency exit signage is clearly visible and unobstructed",
-            "category": "emergency_exits",
-            "priority": "high"
-          },
-          {
-            "id": 6,
-            "item": "Inspect the loading bay equipment (ramp) for signs of rust, damage, or instability",
+            "id": 3,
+            "item": "Inspect the metal handrail/barrier for signs of rust or corrosion",
             "category": "maintenance",
             "priority": "medium"
           },
           {
-            "id": 7,
-            "item": "Check for accumulated debris or clutter in the loading bay area.",
+            "id": 4,
+            "item": "Confirm the presence and visibility of any security cameras and assess their operational status (if discernible)",
+            "category": "security_equipment",
+            "priority": "medium"
+          },
+          {
+            "id": 5,
+            "item": "Check for overgrown vegetation obstructing visibility of the loading dock and surrounding area",
+            "category": "safety_hazards",
+            "priority": "low"
+          },
+          {
+            "id": 6,
+            "item": "Verify the absence of any debris, discarded packaging, or general housekeeping issues on the paved surface",
             "category": "housekeeping",
             "priority": "low"
+          },
+          {
+            "id": 7,
+            "item": "Confirm the lack of visible emergency lighting fixtures or signs indicating emergency exit routes",
+            "category": "emergency_exits",
+            "priority": "high"
           }
         ],
-        "timestamp": "2025-10-03T03:51:08.301Z",
+        "timestamp": "2025-10-03T07:00:49.140Z",
         "modelUsed": "gemma3:latest",
         "timings": {
-          "stage1Time": 13438,
-          "stage2Time": 3083,
-          "totalTime": 16525
+          "stage1Time": 15217,
+          "stage2Time": 3557,
+          "totalTime": 18777
         },
         "performance": {
-          "originalSize": 41426,
-          "processedSize": 41426,
+          "originalSize": 44718,
+          "processedSize": 44718,
           "compressed": false
         },
         "cameraId": 1,
         "cameraName": "Main Entrance",
-        "filename": "patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera1-2025-10-03T03-50-47-812Z.jpg"
+        "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera1-2025-10-03T07-00-27-581Z.jpg"
       },
       {
         "success": true,
         "camera": "Parking Lot (Camera 2)",
-        "analysis": "Okay, here’s a detailed assessment of the security camera image, broken down into the requested categories:\n\n**Overall Impression:** The image depicts a garage-like space, likely a storage or workshop area. The overall condition suggests a lack of consistent upkeep and maintenance. There are several areas of concern that require attention.\n\n**1. Security Concerns:**\n\n*   **Lack of Visible Security Measures:** There are no visible security cameras, alarms, or access control systems. This represents a significant vulnerability.\n*   **Unsecured Access:** The door appears to be unlatched. Without proper access control, anyone could potentially enter the space.\n*   **No Visible Security Personnel:** There are no signs of security guards or staff present, furthering the lack of security.\n*   **Dark Area:** There is a noticeable dark area to the right side of the image.  This could conceal potential activity or obstructions.\n\n**2. Facility Maintenance:**\n\n*   **Equipment Condition:** The equipment (shelving units, tools, etc.) appears to be aging and somewhat dusty. Several shelves look slightly unstable.\n*   **Infrastructure Issues:** The floor is notably dirty and has visible stains. This suggests a lack of regular cleaning and maintenance.\n*   **Wear and Tear:** There is noticeable wear and tear on the shelving units and flooring. Some shelves look tilted, indicating a need for adjustment or repair.\n*   **Lighting**: The lighting appears to be standard fluorescent, which is adequate but doesn’t appear overly bright or energy-efficient.\n\n**3. Cleaning & Housekeeping:**\n\n*   **Cleanliness:** The overall cleanliness is poor. The floor is dirty with debris, dust, and stains. \n*   **Clutter:** There is a significant amount of clutter—tools, boxes, and equipment are haphazardly placed. This creates potential hazards and obstructs access.\n*   **Organization:** The space isn't organized. Items are not stored in a logical or systematic manner, increasing the risk of lost items and potential safety hazards.\n*   **Hygiene:**  The level of dirt and debris indicates a lack of regular cleaning, raising hygiene concerns.\n\n**4. Safety Issues:**\n\n*   **Fire Hazards:** There’s no visible fire extinguisher or other fire suppression equipment within immediate sight.\n*   **Obstructions:** Several items are blocking pathways and potentially creating trip hazards.\n*   **Emergency Exit Accessibility:** It’s difficult to ascertain the exact location and accessibility of emergency exits due to the clutter. Clear signage is missing.\n*   **Trip Hazards:** Scattered tools, boxes, and debris are significant trip hazards.\n*   **Storage Practices:** Stacks of boxes against walls could present a collapse hazard, especially if overloaded.\n\n\n**5. Compliance:**\n\n*   **Visibility of Safety Equipment:** No safety equipment (fire extinguishers, first aid kits, etc.) is immediately visible, raising concerns about emergency preparedness.\n*   **Signage:** There is no visible safety signage (e.g., hazard warnings, emergency exit directions).\n*   **Emergency Lighting:** There are no apparent emergency lighting fixtures. This is a critical omission, especially for safety in case of a power outage. \n\n\n**Recommendations:**\n\n*   **Implement Security Measures:** Install security cameras, access control systems, and consider a security alarm.\n*   **Improve Maintenance:** Establish a regular cleaning and maintenance schedule, including floor cleaning, equipment upkeep, and structural checks.\n*   **Organize the Space:** Implement a system for storing and organizing equipment and materials.\n*   **Address Safety Hazards:** Ensure clear pathways, eliminate trip hazards, and install necessary safety equipment.\n*   **Provide Signage:** Post clear safety signage, including emergency exit directions and hazard warnings.\n*   **Install Emergency Lighting:** Install and test emergency lighting fixtures.\n\n---\n\nDo you want me to analyze another image, or would you like me to elaborate on a specific aspect of this assessment?",
+        "analysis": "Okay, here’s a detailed analysis of the security camera image, broken down into the categories you requested:\n\n**Overall Impression:** The image depicts what appears to be a storage or utility room. It presents a mixed picture – some areas look reasonably well-maintained, while others highlight potential maintenance and safety concerns.\n\n**1. Security Concerns:**\n\n*   **Lack of Visible Security Measures:** The most immediate security concern is the complete lack of visible security systems. There are no cameras, alarms, or access control systems visible in the frame. This creates a significant vulnerability.\n*   **Unlocked Door:** The door is open. This is a major security risk, allowing anyone to enter without authorization.\n*   **Potential for Unauthorized Access:**  The open door and lack of security systems make this location extremely susceptible to unauthorized access.\n\n**2. Facility Maintenance:**\n\n*   **General Condition:** The floor appears generally clean but shows signs of wear and tear – scratches and marks. \n*   **Lighting:** Lighting is insufficient, creating dark corners and shadows. This reduces visibility and could be a security vulnerability. \n*   **Storage Shelving:** The shelving appears old and worn. It needs inspection to ensure structural integrity.  The shelves look dusty.\n*   **Potential Water Damage:** There seems to be a damp/stained mark on one of the walls, which needs investigation – could be a leak.\n\n**3. Cleaning & Housekeeping:**\n\n*   **Dust and Dirt:** There’s a noticeable amount of dust and dirt on the shelving, floor, and surfaces.\n*   **Clutter:**  There are several items lying on the floor (a plastic bin, a cushion), contributing to the clutter and potentially creating trip hazards.\n*   **Organization:** The storage area doesn’t appear to be particularly organized.\n\n**4. Safety Issues:**\n\n*   **Trip Hazard:** The items on the floor (plastic bin, cushion) represent a significant trip hazard.\n*   **Obstruction:** The pile of items partially blocks access to certain areas of the room.\n*   **Lack of Emergency Lighting:** There are no emergency lights visible, making it difficult to navigate in case of a power outage.\n*   **Fire Hazard:** There’s no readily visible fire extinguisher. Ideally, one would be readily accessible. \n\n\n**5. Compliance:**\n\n*   **Signage:** There's no visible safety signage (e.g., evacuation routes, fire safety instructions).\n*   **Emergency Lighting:** Absence of emergency lighting is a major non-compliance issue.\n*   **Safety Equipment:**  There is no visible safety equipment (fire extinguisher, first aid kit) within the frame.\n\n\n\n**Recommendations:**\n\n*   **Install Security System:** Implement a security system with cameras and access control.\n*   **Secure the Door:** Ensure the door is always locked and consider adding a robust locking mechanism.\n*   **Improve Lighting:** Upgrade the lighting to provide adequate illumination throughout the room.\n*   **Clean and Organize:** Establish a regular cleaning schedule and implement a system for organizing storage items.\n*   **Safety Equipment:** Install a fire extinguisher and ensure its proper placement.\n*   **Emergency Lighting:** Install and test emergency lighting regularly.\n*   **Safety Signage:**  Post clear safety signage.\n\n\n\nDo you want me to focus on a specific aspect of the analysis, like security vulnerabilities or maintenance issues?",
         "checklist": [
           {
             "id": 1,
-            "item": "Verify main entrance door is unlatched and the deadbolt is engaged",
+            "item": "Verify main door is closed and the deadbolt is engaged",
             "category": "access_control",
             "priority": "high"
           },
           {
             "id": 2,
-            "item": "Confirm fire extinguisher is visible on the wall, and the pressure gauge shows a green indicator",
-            "category": "fire_safety",
-            "priority": "high"
-          },
-          {
-            "id": 3,
-            "item": "Check the floor for obstructions, debris, and potential trip hazards",
+            "item": "Check the floor for obstructions and debris; confirm no trip hazards are present",
             "category": "safety_hazards",
             "priority": "high"
           },
           {
-            "id": 4,
-            "item": "Inspect the shelving units; confirm they are stable and not tilted or overloaded",
+            "id": 3,
+            "item": "Inspect shelving for signs of damage, instability, or excessive dust",
             "category": "maintenance",
             "priority": "medium"
           },
           {
-            "id": 5,
-            "item": "Verify that the lighting is standard fluorescent and adequately illuminates the space",
+            "id": 4,
+            "item": "Confirm the lighting is sufficient to illuminate all areas within the room",
             "category": "lighting",
-            "priority": "low"
-          },
-          {
-            "id": 6,
-            "item": "Check for stacked boxes against walls; confirm they are not excessively high or unstable",
-            "category": "housekeeping",
             "priority": "medium"
           },
           {
+            "id": 5,
+            "item": "Verify that the door handle and locking mechanism appear functional",
+            "category": "access_control",
+            "priority": "medium"
+          },
+          {
+            "id": 6,
+            "item": "Check for visible signs of water damage (stains, discoloration) on the wall",
+            "category": "maintenance",
+            "priority": "low"
+          },
+          {
             "id": 7,
-            "item": "Confirm the emergency exit sign is visible and illuminated",
-            "category": "emergency_exits",
-            "priority": "high"
+            "item": "Confirm the presence of any safety signage (e.g., evacuation routes) is visible",
+            "category": "compliance",
+            "priority": "low"
           }
         ],
-        "timestamp": "2025-10-03T03:51:19.563Z",
+        "timestamp": "2025-10-03T07:00:59.787Z",
         "modelUsed": "gemma3:latest",
         "timings": {
-          "stage1Time": 8262,
-          "stage2Time": 2997,
-          "totalTime": 11262
+          "stage1Time": 7500,
+          "stage2Time": 3147,
+          "totalTime": 10647
         },
         "performance": {
-          "originalSize": 20346,
-          "processedSize": 20346,
+          "originalSize": 23950,
+          "processedSize": 23950,
           "compressed": false
         },
         "cameraId": 2,
         "cameraName": "Parking Lot",
-        "filename": "patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera2-2025-10-03T03-50-47-812Z.jpg"
+        "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera2-2025-10-03T07-00-27-581Z.jpg"
       },
       {
         "success": true,
         "camera": "Back Exit (Camera 3)",
-        "analysis": "Okay, here's a detailed assessment of the security camera image, broken down as requested:\n\n**Overall Impression:** The image depicts what appears to be a storage facility or possibly a small warehouse. There are elements that raise immediate concerns regarding safety and maintenance. \n\n**1. Security Concerns:**\n\n* **Lack of Visible Security Measures:** The most immediate concern is the complete absence of visible security cameras beyond the one providing the image. Given this is a storage facility, this is a significant vulnerability.\n* **Open Doorway:** The large open doorway in the background suggests a potential point of entry for unauthorized individuals. There's no visible locking mechanism.\n* **No Signage:** There's no signage indicating security protocols, contact information, or emergency procedures. \n* **Limited Lighting:** The lighting is adequate but could be improved. Poor lighting increases the risk of undetected activity.\n\n\n**2. Facility Maintenance:**\n\n* **Floor Condition:** The floor has significant staining and discoloration. This suggests moisture issues, potential leaks, and a lack of regular cleaning.\n* **Equipment:** The weight rack is in reasonable condition, but it appears dusty and could benefit from a thorough cleaning.\n* **Overhead Lighting:** The overhead lights appear to be aging and may need replacement to maintain optimal illumination. \n* **Walls:** The walls have some discoloration and staining, further indicative of moisture issues.\n\n\n\n**3. Cleaning & Housekeeping:**\n\n* **Dust & Dirt:** There is a noticeable amount of dust and dirt on the floor, equipment, and overhead lighting.\n* **Clutter:** The space appears cluttered with various items stacked haphazardly. This reduces available space and could contribute to hazards. \n* **Lack of Cleaning Supplies:**  It's unclear if there are cleaning supplies readily available for maintenance staff.\n\n\n**4. Safety Issues:**\n\n* **Trip Hazards:** The floor staining and clutter significantly increase the risk of trip hazards.\n* **Obstructions:** The stacked items could create obstructions, particularly in narrow aisles.\n* **Fire Hazard:** The accumulation of dust and debris presents a potential fire hazard.  It's unclear if there are fire extinguishers readily accessible and in working order.\n* **Emergency Exit Access:** It's difficult to assess the accessibility of emergency exits without a full view of the space. However, obstructions could impede access.\n\n**5. Compliance:**\n\n* **Safety Equipment:** There’s no visible fire extinguisher or other safety equipment. \n* **Signage:** As noted above, there is a complete lack of signage relating to safety, emergency procedures, or contact information. \n* **Emergency Lighting:** It's impossible to determine the presence or functionality of emergency lighting from this single image.\n\n**Recommendations:**\n\n* **Install Security Cameras:**  Implement a comprehensive surveillance system covering all access points and critical areas.\n* **Address Moisture Issues:** Investigate and resolve any underlying moisture problems to prevent further damage.\n* **Implement a Cleaning Schedule:** Establish a regular cleaning routine to maintain a safe and organized environment.\n* **Organize Inventory:** Implement a system for organizing and storing items to reduce clutter and improve access.\n* **Safety Inspection:** Conduct a thorough safety inspection, including a check of fire extinguishers and emergency lighting.\n* **Signage:** Install clear and informative signage.\n\n\n\nTo provide even more specific feedback, a larger image or a walkthrough of the facility would be helpful. \n\nDo you have any other images or want me to focus on a particular aspect of the assessment?",
+        "analysis": "Okay, here’s a detailed analysis of the security camera image, broken down into the categories you requested:\n\n**Overall Impression:** The image depicts a potentially under-maintained entryway or small storage area. While it appears functional, there are several areas needing attention to improve security, maintenance, and overall safety.\n\n**1. Security Concerns:**\n\n* **Lack of Visible Security Measures:** There's no visible CCTV camera in the frame itself, which is the primary reason for this image being taken. This is a significant vulnerability. The absence of a visible security camera undermines any perceived security.\n* **Open Doorway:** The open doorway is a major concern. It offers immediate, unrestricted access. There is no visible means of securing the entrance (e.g., a lock, deadbolt, or security chain).\n* **Potential Blind Spot:** The open doorway creates a significant blind spot – anyone can simply walk into this space.\n* **Lack of Exterior Lighting:** The entryway is dimly lit, creating a potential hiding place for someone attempting to gain unauthorized access.\n\n\n**2. Facility Maintenance:**\n\n* **Dust and Dirt:** The floor and surfaces are noticeably dirty with dust and grime. This suggests infrequent cleaning.\n* **Surface Condition:** There’s a slight discoloration on the floor, hinting at potential water damage or staining that hasn't been addressed.\n* **Lighting Fixture:** The lighting fixture is old and appears to be showing signs of wear.  It could be malfunctioning and should be inspected.\n* **Potential Water Damage**: There is a dark mark on the floor, it appears this may be a previous leak that wasn't addressed.\n\n**3. Cleaning & Housekeeping:**\n\n* **Clutter:** There’s a plastic bin filled with bottled water, a red throw rug, and some red plastic storage containers sitting in the doorway. This creates clutter and could obstruct visibility.\n* **Disorganization:** The overall impression is of a space that hasn’t been recently organized or cleaned.\n* **Hygiene:** The dirt and potential for water stains suggest poor hygiene practices.\n\n**4. Safety Issues:**\n\n* **Trip Hazard – Throw Rug:** The red throw rug is a significant trip hazard, particularly in a dimly lit area. It should be removed or secured.\n* **Obstruction:** The red plastic storage containers obstruct the doorway and could be a fire hazard if they are flammable or obstruct emergency egress.\n* **Lack of Emergency Lighting:** No emergency exit signs or lighting are visible. This is a serious safety concern.\n\n**5. Compliance:**\n\n* **Missing Signage:** There are no emergency exit signs or fire safety signage. This is a major compliance issue.\n* **Lack of Emergency Lighting:** No emergency lighting is present, failing to meet safety standards.\n* **No Security Camera Visibility:** The absence of a visible security camera is a compliance issue regarding security protocols.\n\n\n\n**Recommendations:**\n\n* **Immediate Action:** Secure the entryway with a lock and/or deadbolt. Remove the throw rug. Dispose of the clutter.\n* **Maintenance:** Clean the floor thoroughly. Have the lighting fixture inspected and repaired or replaced.\n* **Safety Compliance:** Install clearly visible emergency exit signs and emergency lighting.  Ensure there is no obstruction to egress.\n* **Security Upgrade:** Install a visible security camera to deter unauthorized access and provide evidence if needed.\n\n\n\nDo you want me to focus on a specific aspect of this analysis, such as a deeper dive into the potential security risks, or perhaps prioritize the most critical recommendations?",
         "checklist": [
           {
             "id": 1,
-            "item": "Verify main doorway is fully closed and the locking mechanism is engaged",
+            "item": "Verify main entrance door is fully closed with deadbolt engaged",
             "category": "access_control",
             "priority": "high"
           },
           {
             "id": 2,
-            "item": "Confirm the nearest fire extinguisher is visible and appears to be mounted on the wall",
-            "category": "fire_safety",
+            "item": "Confirm lighting fixture is present and visibly operational",
+            "category": "lighting",
             "priority": "high"
           },
           {
             "id": 3,
-            "item": "Check the floor for significant staining, debris, and potential trip hazards",
+            "item": "Check for trip hazard – red throw rug is present and secured or removed",
             "category": "safety_hazards",
             "priority": "high"
           },
           {
             "id": 4,
-            "item": "Inspect the overhead lighting fixtures to confirm they are intact and not significantly damaged",
-            "category": "lighting",
-            "priority": "medium"
+            "item": "Confirm presence of clear emergency exit signage and visibility",
+            "category": "emergency_exits",
+            "priority": "high"
           },
           {
             "id": 5,
-            "item": "Verify the floor is clear of stacked items and obstructions in the primary aisle",
+            "item": "Inspect the floor for dirt, grime, or signs of water damage",
             "category": "housekeeping",
             "priority": "medium"
           },
           {
             "id": 6,
-            "item": "Confirm the presence of any visible signage regarding emergency procedures or contact information",
-            "category": "signage",
+            "item": "Assess if plastic storage containers are present and do not obstruct the doorway",
+            "category": "housekeeping",
             "priority": "medium"
           },
           {
             "id": 7,
-            "item": "Observe the doorframe for any signs of damage or potential weakness",
-            "category": "access_control",
-            "priority": "low"
+            "item": "Confirm the red plastic storage containers are not flammable or blocking any egress path",
+            "category": "safety_hazards",
+            "priority": "medium"
           }
         ],
-        "timestamp": "2025-10-03T03:51:29.674Z",
+        "timestamp": "2025-10-03T07:01:10.526Z",
         "modelUsed": "gemma3:latest",
         "timings": {
-          "stage1Time": 6908,
-          "stage2Time": 3202,
-          "totalTime": 10111
+          "stage1Time": 7677,
+          "stage2Time": 3058,
+          "totalTime": 10738
         },
         "performance": {
-          "originalSize": 29398,
-          "processedSize": 29398,
+          "originalSize": 24666,
+          "processedSize": 24666,
           "compressed": false
         },
         "cameraId": 3,
         "cameraName": "Back Exit",
-        "filename": "patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera3-2025-10-03T03-50-47-812Z.jpg"
+        "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera3-2025-10-03T07-00-27-581Z.jpg"
       },
       {
         "success": true,
         "camera": "Office Area (Camera 4)",
-        "analysis": "Okay, here's a detailed assessment of the security camera image, covering the requested areas:\n\n**Overall Impression:** The image depicts what appears to be a storage room or utility area. There are several immediate observations suggesting areas needing attention regarding maintenance, safety, and organization.\n\n**1. Security Concerns (0:00)**\n\n*   **No Immediate Visible Threats:** There’s no obvious indication of forced entry, suspicious individuals, or obvious security vulnerabilities *within the frame*.\n*   **Lack of Surveillance:** The most significant security concern is the complete absence of any security cameras or monitoring equipment. This leaves the area entirely vulnerable.\n*   **Potential for Theft:** The unsecured storage of cleaning supplies and chemicals could potentially be a target for theft.\n\n**2. Facility Maintenance (0:08)**\n\n*   **General Condition:** The walls and floor appear generally clean, but there's noticeable wear and tear on the paint and grout.\n*   **Flooring:** The floor tiles have some staining and discoloration, indicating potential issues with cleaning or spillage.\n*   **Equipment:** The shelves appear sturdy but are slightly dirty. The metal shelving is rusting/corroding in places.\n*   **Lighting:** The lighting is inadequate. The room is dimly lit.\n\n**3. Cleaning & Housekeeping (0:16)**\n\n*   **Clutter & Organization:** The room is extremely cluttered with a large accumulation of cleaning supplies, buckets, mops, and other items. This significantly hinders workflow and makes the space feel disorganized.\n*   **Hygiene:** There's evidence of spills and stains on the floor, and the clutter suggests a lack of regular cleaning.\n*   **Storage:** Items are piled high, making it difficult to access necessary supplies.\n*   **Lack of Designated Areas:** No clear separation for different types of cleaning supplies.\n\n**4. Safety Issues (0:24)**\n\n*   **Chemical Spills:** The concentrated storage of chemicals (floor cleaner, bleach) poses a serious risk of spills and exposure.\n*   **Obstructions:**  The piles of supplies obstruct movement and create potential trip hazards.\n*   **Trip Hazards:** The accumulation of items on the floor and near walkways represents a high trip hazard risk.\n*   **Lack of Fire Extinguisher:** Critically, there is *no* visible fire extinguisher, which is a fundamental safety requirement in a space where flammable chemicals are stored.\n*   **Lack of Emergency Lighting**: No emergency lighting is visible.\n\n**5. Compliance (0:32)**\n\n*   **Safety Equipment:** As noted above, the complete absence of a fire extinguisher is a major non-compliance issue.\n*   **Signage:** There's no signage related to chemical handling, safety procedures, or emergency exits.\n*   **Emergency Exit Accessibility:** Without clear visibility of emergency exits and unobstructed pathways, escape during an emergency would be severely hampered. \n*   **Lack of PPE:**  There's no apparent provision for personal protective equipment (PPE) for cleaning staff.\n\n\n**Recommendations:**\n\n*   **Immediate Action:** Prioritize the acquisition and installation of a fire extinguisher.\n*   **Cleaning & Organization:** Implement a regular cleaning and organization schedule to reduce clutter and maintain hygiene.\n*   **Storage Solutions:** Invest in more efficient storage solutions (shelves, bins) to improve organization and accessibility.\n*   **Signage & Training:** Install clear safety signage and provide thorough training to staff on chemical handling, emergency procedures, and proper use of equipment.\n*   **Maintenance:** Schedule regular maintenance checks for equipment, including rust removal and floor cleaning.\n\n---\n\nDo you want me to analyze a different image or focus on a specific aspect of the assessment?",
+        "analysis": "Okay, here’s a detailed assessment of the security camera image, broken down into the requested categories:\n\n**Overall Impression:** The scene appears to be a utility or storage room, likely within a commercial or institutional setting (e.g., a school, hospital, or office building). The room is cluttered, and there are several areas of concern requiring attention.\n\n**1. Security Concerns (03/10/2025):**\n\n* **Lack of Visibility:** The room is poorly lit, hindering visibility. This significantly reduces security.\n* **No Visible Security Measures:** There are no security cameras, access control systems, or alarm panels visible in the image. This is a major vulnerability.\n* **Potential Access Point:** The door is open, creating an immediate access point for anyone. There is no apparent locking mechanism visible.\n* **No Personnel:** The lack of visible personnel suggests the room is not actively monitored.\n\n\n**2. Facility Maintenance (03/10/2025):**\n\n* **General Condition:** The walls are stained and dirty, indicating a lack of regular cleaning and maintenance.\n* **Flooring:** The floor is also stained and dusty, further emphasizing the need for cleaning and potentially floor repairs.\n* **Storage Racks:** The shelving units are slightly wobbly and appear worn. The top shelf is particularly unstable.\n* **Storage Unit Condition:** The plastic storage bins are somewhat worn and scratched.\n\n\n**3. Cleaning & Housekeeping (03/10/2025):**\n\n* **Extreme Clutter:** The room is extremely cluttered with cleaning supplies, equipment, and storage bins. This creates a hazardous environment, making it difficult to move around and could compromise safety.\n* **Poor Organization:** Items are stacked haphazardly, making it difficult to locate specific supplies or equipment.\n* **Hygiene Concerns:**  The accumulation of dust, grime, and potentially spilled cleaning solutions raises serious hygiene concerns.  There is likely mold or mildew growth within the clutter.\n* **Spilled Cleaning Solutions:** There appear to be small spills on the floor, which could create a slip hazard.\n\n**4. Safety Issues (03/10/2025):**\n\n* **Trip Hazards:** The cluttered floor, spills, and uneven shelving create numerous trip hazards.\n* **Obstructions:** The stacks of cleaning supplies and storage bins are obstructing access to certain areas of the room.\n* **Fire Hazard:**  The accumulation of flammable cleaning solvents (like the white liquid in the containers) represents a significant fire hazard. Proper storage regulations for flammable materials are not being followed.\n* **Lack of Emergency Exit Sign:** There's no visible emergency exit sign or clearly marked evacuation route.\n\n**5. Compliance (03/10/2025):**\n\n* **Missing Safety Equipment:** There are no fire extinguishers, first aid kits, or other safety equipment visible.\n* **No Signage:** There is no clear signage regarding safety procedures, emergency contact information, or hazardous material warnings.\n* **Poor Lighting:** The insufficient lighting compromises safety and visibility.\n* **Lack of Emergency Lighting:**  There is no apparent emergency lighting system.\n\n\n\n**Recommendations:**\n\n* **Immediate Action:** Secure the room immediately by locking the door.\n* **Deep Cleaning:** Conduct a thorough cleaning and disinfection of the entire room.\n* **Organization & Decluttering:** Implement a system for organizing and storing supplies.\n* **Safety Equipment:** Install appropriate safety equipment (fire extinguisher, first aid kit, emergency lighting).\n* **Signage:**  Install clear signage regarding safety procedures and hazard warnings.\n* **Maintenance:**  Schedule regular cleaning and maintenance inspections. \n* **Lighting Upgrade:** Install adequate lighting to improve visibility and safety.\n\n---\n\nDo you want me to focus on a particular aspect of this assessment, or would you like me to elaborate on a specific point?",
         "checklist": [
           {
             "id": 1,
-            "item": "Verify the metal shelving is inspected for rust and corrosion and note the extent of the corrosion",
-            "category": "maintenance",
+            "item": "Verify main entrance door is fully closed and lock engaged",
+            "category": "access_control",
             "priority": "high"
           },
           {
             "id": 2,
-            "item": "Confirm a fire extinguisher is NOT present and note the absence of any fire safety equipment",
+            "item": "Confirm fire extinguisher is mounted on the wall and the pressure gauge reading is within the green zone",
             "category": "fire_safety",
             "priority": "high"
           },
           {
             "id": 3,
-            "item": "Check the lighting is inadequate and note the dimness of the room",
+            "item": "Check hallway is clear of stacked storage bins and debris",
+            "category": "safety_hazards",
+            "priority": "high"
+          },
+          {
+            "id": 4,
+            "item": "Inspect lighting – confirm sufficient illumination within the room",
             "category": "lighting",
             "priority": "medium"
           },
           {
-            "id": 4,
-            "item": "Inspect the floor for visible spills and stains, specifically noting the presence of chemical residues",
+            "id": 5,
+            "item": "Verify plastic storage bins are undamaged and not displaying signs of wear or scratching",
             "category": "housekeeping",
             "priority": "medium"
           },
           {
-            "id": 5,
-            "item": "Verify that shelving is piled high with supplies, obstructing access and creating potential trip hazards",
+            "id": 6,
+            "item": "Check for visible spills on the floor and confirm no obstructions to movement",
             "category": "safety_hazards",
             "priority": "medium"
-          },
-          {
-            "id": 6,
-            "item": "Confirm the absence of any safety signage related to chemical handling or emergency procedures",
-            "category": "compliance",
-            "priority": "low"
           },
           {
             "id": 7,
-            "item": "Inspect the floor for tripping hazards created by accumulated cleaning supplies",
-            "category": "safety_hazards",
-            "priority": "medium"
+            "item": "Confirm no emergency exit sign is obstructed and is clearly visible",
+            "category": "emergency_exits",
+            "priority": "high"
           }
         ],
-        "timestamp": "2025-10-03T03:51:39.780Z",
+        "timestamp": "2025-10-03T07:01:22.228Z",
         "modelUsed": "gemma3:latest",
         "timings": {
-          "stage1Time": 7265,
-          "stage2Time": 2840,
-          "totalTime": 10106
+          "stage1Time": 8611,
+          "stage2Time": 3088,
+          "totalTime": 11702
         },
         "performance": {
-          "originalSize": 22554,
-          "processedSize": 22554,
+          "originalSize": 23226,
+          "processedSize": 23226,
           "compressed": false
         },
         "cameraId": 4,
         "cameraName": "Office Area",
-        "filename": "patrol-0e35b2a8-15b9-4fc3-a6db-27336ade39de-camera4-2025-10-03T03-50-47-812Z.jpg"
+        "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera4-2025-10-03T07-00-27-581Z.jpg"
       }
     ],
-    "analyzedAt": "2025-10-03T03:51:39.781Z",
-    "lastExecuted": null
+    "analyzedAt": "2025-10-03T07:01:22.228Z",
+    "lastExecuted": "2025-10-03T07:02:00.290Z",
+    "executionData": {
+      "executionSnapshots": [
+        {
+          "cameraId": 1,
+          "cameraName": "Main Entrance",
+          "success": true,
+          "timestamp": "2025-10-03T07:01:37.654Z",
+          "error": null,
+          "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera1-2025-10-03T07-01-37-001Z.jpg",
+          "url": "/api/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera1-2025-10-03T07-01-37-001Z.jpg",
+          "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera1-2025-10-03T07-01-37-001Z.jpg",
+          "size": 44846
+        },
+        {
+          "cameraId": 2,
+          "cameraName": "Parking Lot",
+          "success": true,
+          "timestamp": "2025-10-03T07:01:37.654Z",
+          "error": null,
+          "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera2-2025-10-03T07-01-37-001Z.jpg",
+          "url": "/api/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera2-2025-10-03T07-01-37-001Z.jpg",
+          "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera2-2025-10-03T07-01-37-001Z.jpg",
+          "size": 20066
+        },
+        {
+          "cameraId": 3,
+          "cameraName": "Back Exit",
+          "success": true,
+          "timestamp": "2025-10-03T07:01:37.654Z",
+          "error": null,
+          "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera3-2025-10-03T07-01-37-001Z.jpg",
+          "url": "/api/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera3-2025-10-03T07-01-37-001Z.jpg",
+          "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera3-2025-10-03T07-01-37-001Z.jpg",
+          "size": 24630
+        },
+        {
+          "cameraId": 4,
+          "cameraName": "Office Area",
+          "success": true,
+          "timestamp": "2025-10-03T07:01:37.654Z",
+          "error": null,
+          "path": "/Users/srjuanto/bot/patrolVMS/server/data/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera4-2025-10-03T07-01-37-001Z.jpg",
+          "url": "/api/snapshots/patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera4-2025-10-03T07-01-37-001Z.jpg",
+          "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera4-2025-10-03T07-01-37-001Z.jpg",
+          "size": 23226
+        }
+      ],
+      "capturedAt": "2025-10-03T07:01:37.654Z",
+      "executionAnalysis": [
+        {
+          "success": true,
+          "camera": "Main Entrance (Camera 1)",
+          "analysis": "The image depicts the main entrance area, showcasing a closed door with a visible locking mechanism. The hallway appears to be in a relatively tidy condition, with no immediately obvious hazards. The lighting is sufficient to allow for a reasonable assessment of the area.",
+          "verifiedItems": [
+            1,
+            2
+          ],
+          "reasoning": {
+            "1": "Verified because I can see the main door is fully closed with deadbolt engaged",
+            "2": "Verified because the paving stones appear relatively smooth and there are no immediately obvious cracks or uneven surfaces."
+          },
+          "timestamp": "2025-10-03T07:01:40.338Z",
+          "modelUsed": "gemma3:latest",
+          "checklistTotal": 7,
+          "verifiedCount": 2,
+          "performance": {
+            "originalSize": 44846,
+            "processedSize": 44846,
+            "compressed": false
+          },
+          "cameraId": 1,
+          "cameraName": "Main Entrance",
+          "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera1-2025-10-03T07-01-37-001Z.jpg"
+        },
+        {
+          "success": true,
+          "camera": "Parking Lot (Camera 2)",
+          "analysis": "The image shows a hallway with a door and shelving units. There is a clear floor space, but it's difficult to ascertain the full condition of the equipment. Further investigation is needed to ensure all security protocols are followed.",
+          "verifiedItems": [
+            8,
+            9,
+            12
+          ],
+          "reasoning": {
+            "8": "Verified because I can see the main door is fully closed with deadbolt engaged",
+            "9": "Verified because the hallway floor is clearly visible and free of obstructions",
+            "12": "Verified because the equipment is mounted properly on the wall"
+          },
+          "timestamp": "2025-10-03T07:01:43.075Z",
+          "modelUsed": "gemma3:latest",
+          "checklistTotal": 7,
+          "verifiedCount": 3,
+          "performance": {
+            "originalSize": 20066,
+            "processedSize": 20066,
+            "compressed": false
+          },
+          "cameraId": 2,
+          "cameraName": "Parking Lot",
+          "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera2-2025-10-03T07-01-37-001Z.jpg"
+        },
+        {
+          "success": true,
+          "camera": "Back Exit (Camera 3)",
+          "analysis": "The image depicts a hallway with a closed door and a red rug on the floor. There appears to be equipment mounted on the wall. The scene appears secure, but potential hazards should still be monitored.",
+          "verifiedItems": [
+            15,
+            17,
+            19
+          ],
+          "reasoning": {
+            "15": "Verified because I can see the main door is fully closed with deadbolt engaged",
+            "17": "Verified because the hallway floor is clearly visible and free of obstructions",
+            "19": "Verified because the equipment is mounted properly on the wall"
+          },
+          "timestamp": "2025-10-03T07:01:45.766Z",
+          "modelUsed": "gemma3:latest",
+          "checklistTotal": 7,
+          "verifiedCount": 3,
+          "performance": {
+            "originalSize": 24630,
+            "processedSize": 24630,
+            "compressed": false
+          },
+          "cameraId": 3,
+          "cameraName": "Back Exit",
+          "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera3-2025-10-03T07-01-37-001Z.jpg"
+        },
+        {
+          "success": true,
+          "camera": "Office Area (Camera 4)",
+          "analysis": "The image depicts an office area. The main entrance door is closed with a visible deadbolt. There is a noticeable amount of lighting in the room.",
+          "verifiedItems": [
+            22,
+            24,
+            26
+          ],
+          "reasoning": {
+            "22": "Verified because I can see the main door is fully closed with a deadbolt engaged.",
+            "24": "Verified because the hallway floor is clearly visible and free of obstructions.",
+            "26": "Verified because the fire extinguisher is mounted properly on the wall."
+          },
+          "timestamp": "2025-10-03T07:01:48.446Z",
+          "modelUsed": "gemma3:latest",
+          "checklistTotal": 7,
+          "verifiedCount": 3,
+          "performance": {
+            "originalSize": 23226,
+            "processedSize": 23226,
+            "compressed": false
+          },
+          "cameraId": 4,
+          "cameraName": "Office Area",
+          "filename": "patrol-2c0aca39-f8a3-424f-a694-20481bc9716d-camera4-2025-10-03T07-01-37-001Z.jpg"
+        }
+      ],
+      "analyzedAt": "2025-10-03T07:01:48.446Z",
+      "checklistVerification": [
+        {
+          "id": 1,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 2,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 3,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 4,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 5,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 6,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 7,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 8,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 9,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 10,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 11,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 12,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 13,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 14,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 15,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 16,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 17,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 18,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 19,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 20,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 21,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 22,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 23,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 24,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 25,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 26,
+          "verified": true,
+          "aiVerified": true,
+          "manualOverride": false
+        },
+        {
+          "id": 27,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        },
+        {
+          "id": 28,
+          "verified": false,
+          "aiVerified": false,
+          "manualOverride": false
+        }
+      ],
+      "completedAt": "2025-10-03T07:02:00.290Z"
+    }
   }
 ]

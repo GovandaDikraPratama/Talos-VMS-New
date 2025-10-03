@@ -57,7 +57,8 @@ function writePatrols(patrols) {
             checklist: patrol.checklist || [],
             analysisResults: patrol.analysisResults || [],
             analyzedAt: patrol.analyzedAt || null,
-            lastExecuted: patrol.lastExecuted || null
+            lastExecuted: patrol.lastExecuted || null,
+            executionData: patrol.executionData || null  // Phase 2.5: Include execution data
         }));
 
         fs.writeFileSync(PATROLS_FILE, JSON.stringify(sanitizedPatrols, null, 2));
@@ -649,8 +650,8 @@ router.post('/:id/save-template', (req, res) => {
     }
 });
 
-// POST /api/patrols/:id/execute - Mark patrol for execution (Phase 2.2+)
-router.post('/:id/execute', (req, res) => {
+// POST /api/patrols/:id/capture-execution-snapshots - Phase 2.5: Capture fresh snapshots for patrol execution
+router.post('/:id/capture-execution-snapshots', async (req, res) => {
     try {
         const patrolId = req.params.id;
         const patrols = readPatrols();
@@ -663,27 +664,265 @@ router.post('/:id/execute', (req, res) => {
             });
         }
 
-        // For now, just mark as executed (will be enhanced in future phases)
-        patrols[patrolIndex].status = 'executed';
-        patrols[patrolIndex].lastExecuted = new Date().toISOString();
+        const patrol = patrols[patrolIndex];
+
+        console.log(`📸 Capturing execution snapshots for patrol: ${patrol.name} (${patrolId})`);
+
+        // Update patrol status to executing
+        patrols[patrolIndex].status = 'executing';
+        writePatrols(patrols);
+
+        // Capture fresh snapshots using existing snapshot service
+        const captureResults = await snapshotService.captureAllCameras(patrolId, SNAPSHOTS_DIR);
+
+        // Process results and create execution snapshot data structure
+        const executionSnapshots = captureResults.map(result => {
+            const snapshot = {
+                cameraId: result.cameraId,
+                cameraName: result.cameraName,
+                success: result.success,
+                timestamp: new Date().toISOString(),
+                error: result.error || null
+            };
+
+            if (result.success && result.path) {
+                // Generate relative path for serving - use execution prefix
+                const filename = path.basename(result.path).replace('patrol-', 'execution-');
+                snapshot.path = result.path;
+                snapshot.url = `/api/snapshots/${path.basename(result.path)}`;
+                snapshot.filename = path.basename(result.path);
+                snapshot.size = result.size;
+            }
+
+            return snapshot;
+        });
+
+        // Store execution snapshots separately from template snapshots
+        if (!patrols[patrolIndex].executionData) {
+            patrols[patrolIndex].executionData = {};
+        }
+        patrols[patrolIndex].executionData.executionSnapshots = executionSnapshots;
+        patrols[patrolIndex].executionData.capturedAt = new Date().toISOString();
+
+        // Save updated patrol
+        const successfulCaptures = executionSnapshots.filter(s => s.success).length;
 
         if (writePatrols(patrols)) {
+            console.log(`📸 Execution snapshot capture completed: ${successfulCaptures}/4 successful`);
+
             res.json({
                 success: true,
-                message: 'Patrol execution initiated (Phase 2.1 - Mock execution)',
-                patrol: patrols[patrolIndex]
+                message: `Captured ${successfulCaptures}/4 execution snapshots`,
+                snapshots: executionSnapshots,
+                summary: {
+                    total: 4,
+                    successful: successfulCaptures,
+                    failed: 4 - successfulCaptures
+                }
             });
         } else {
             res.status(500).json({
                 success: false,
-                error: 'Failed to update patrol execution status'
+                error: 'Failed to save execution snapshots'
             });
         }
+
     } catch (error) {
-        console.error('Error executing patrol:', error);
+        console.error('Error capturing execution snapshots:', error);
         res.status(500).json({
             success: false,
-            error: 'Failed to execute patrol'
+            error: 'Failed to capture execution snapshots: ' + error.message
+        });
+    }
+});
+
+// POST /api/patrols/:id/execution-analysis - Phase 2.5: AI analysis with checklist verification
+router.post('/:id/execution-analysis', async (req, res) => {
+    try {
+        const patrolId = req.params.id;
+        const patrols = readPatrols();
+        const patrolIndex = patrols.findIndex(p => p.id === patrolId);
+
+        if (patrolIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                error: 'Patrol not found'
+            });
+        }
+
+        const patrol = patrols[patrolIndex];
+
+        // Use execution snapshots if available, otherwise fall back to template snapshots
+        const snapshots = patrol.executionData?.executionSnapshots || patrol.snapshots;
+        const usingExecutionSnapshots = !!(patrol.executionData?.executionSnapshots);
+
+        if (!snapshots || snapshots.length === 0) {
+            return res.status(400).json({
+                success: false,
+                error: 'No snapshots available for analysis'
+            });
+        }
+
+        // Filter successful snapshots only
+        const successfulSnapshots = snapshots.filter(s => s.success && s.path);
+        if (successfulSnapshots.length === 0) {
+            return res.status(400).json({
+                success: false,
+                error: 'No successful snapshots available for analysis'
+            });
+        }
+
+        console.log(`🤖 Starting execution analysis with checklist verification for patrol: ${patrol.name} (${patrolId})`);
+        console.log(`📸 Using ${usingExecutionSnapshots ? 'execution' : 'template'} snapshots for analysis (${successfulSnapshots.length} cameras)`);
+
+        // Setup SSE headers
+        res.setHeader('Content-Type', 'text/event-stream');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.setHeader('Connection', 'keep-alive');
+        res.setHeader('X-Accel-Buffering', 'no');
+        res.flushHeaders();
+
+        // Send connected message
+        res.write(': connected\n\n');
+
+        const executionAnalysisResults = [];
+
+        // Process each camera sequentially with checklist context
+        for (let i = 0; i < successfulSnapshots.length; i++) {
+            const snapshot = successfulSnapshots[i];
+            const cameraChecklist = patrol.checklist.filter(item => item.cameraId === snapshot.cameraId);
+
+            console.log(`📸 Analyzing camera ${snapshot.cameraId} with ${cameraChecklist.length} checklist items...`);
+
+            try {
+                // Call AI service to analyze snapshot with checklist
+                const result = await aiService.analyzeExecutionSnapshot(
+                    snapshot.path,
+                    `${snapshot.cameraName} (Camera ${snapshot.cameraId})`,
+                    cameraChecklist
+                );
+
+                // Add camera metadata to result
+                const cameraResult = {
+                    ...result,
+                    cameraId: snapshot.cameraId,
+                    cameraName: snapshot.cameraName,
+                    filename: snapshot.filename
+                };
+
+                executionAnalysisResults.push(cameraResult);
+
+                // Stream this result immediately
+                res.write(`data: ${JSON.stringify(cameraResult)}\n\n`);
+                console.log(`✅ Camera ${snapshot.cameraId} execution analysis streamed (${result.verifiedItems?.length || 0} items verified)`);
+
+            } catch (error) {
+                console.error(`❌ Camera ${snapshot.cameraId} execution analysis error:`, error);
+
+                const errorResult = {
+                    success: false,
+                    error: `Analysis failed: ${error.message}`,
+                    cameraId: snapshot.cameraId,
+                    cameraName: snapshot.cameraName,
+                    filename: snapshot.filename,
+                    verifiedItems: [],
+                    timestamp: new Date().toISOString()
+                };
+
+                executionAnalysisResults.push(errorResult);
+                res.write(`data: ${JSON.stringify(errorResult)}\n\n`);
+            }
+        }
+
+        // Calculate summary
+        const summary = {
+            total: executionAnalysisResults.length,
+            successful: executionAnalysisResults.filter(r => r.success).length,
+            failed: executionAnalysisResults.filter(r => !r.success).length,
+            totalVerified: executionAnalysisResults.reduce((sum, r) => sum + (r.verifiedItems?.length || 0), 0)
+        };
+
+        // Save execution analysis results
+        if (!patrols[patrolIndex].executionData) {
+            patrols[patrolIndex].executionData = {};
+        }
+        patrols[patrolIndex].executionData.executionAnalysis = executionAnalysisResults;
+        patrols[patrolIndex].executionData.analyzedAt = new Date().toISOString();
+        writePatrols(patrols);
+
+        console.log(`🎉 Execution analysis completed: ${summary.successful}/${summary.total} successful, ${summary.totalVerified} items verified`);
+
+        // Send completion message
+        res.write(`data: ${JSON.stringify({ completed: true, summary })}\n\n`);
+        res.end();
+
+    } catch (error) {
+        console.error('Error during execution analysis:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to analyze execution snapshots: ' + error.message
+        });
+    }
+});
+
+// PUT /api/patrols/:id/complete-execution - Phase 2.5: Complete patrol execution with verification data
+router.put('/:id/complete-execution', (req, res) => {
+    try {
+        const patrolId = req.params.id;
+        const { checklistVerification } = req.body;
+        const patrols = readPatrols();
+        const patrolIndex = patrols.findIndex(p => p.id === patrolId);
+
+        if (patrolIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                error: 'Patrol not found'
+            });
+        }
+
+        const patrol = patrols[patrolIndex];
+
+        console.log(`💾 Completing patrol execution for: ${patrol.name} (${patrolId})`);
+
+        // Build complete execution data structure
+        if (!patrols[patrolIndex].executionData) {
+            patrols[patrolIndex].executionData = {};
+        }
+
+        // Store checklist verification data
+        patrols[patrolIndex].executionData.checklistVerification = checklistVerification;
+        patrols[patrolIndex].executionData.completedAt = new Date().toISOString();
+
+        // Update patrol status to executed
+        patrols[patrolIndex].status = 'executed';
+        patrols[patrolIndex].lastExecuted = new Date().toISOString();
+
+        if (writePatrols(patrols)) {
+            const verifiedCount = checklistVerification.filter(item => item.verified).length;
+            const aiVerifiedCount = checklistVerification.filter(item => item.aiVerified).length;
+            const manualOverrideCount = checklistVerification.filter(item => item.manualOverride).length;
+
+            console.log(`✅ Patrol execution completed: ${verifiedCount}/${checklistVerification.length} items verified (${aiVerifiedCount} AI, ${manualOverrideCount} manual overrides)`);
+
+            res.json({
+                success: true,
+                message: 'Patrol execution completed successfully',
+                patrol: patrols[patrolIndex],
+                stats: {
+                    totalItems: checklistVerification.length,
+                    verified: verifiedCount,
+                    aiVerified: aiVerifiedCount,
+                    manualOverrides: manualOverrideCount
+                }
+            });
+        } else {
+            throw new Error('Failed to write patrol data');
+        }
+    } catch (error) {
+        console.error('Error completing patrol execution:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to complete patrol execution: ' + error.message
         });
     }
 });

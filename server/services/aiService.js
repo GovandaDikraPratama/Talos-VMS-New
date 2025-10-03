@@ -554,6 +554,221 @@ Available priorities: high, medium, low`;
     }
 
     /**
+     * Phase 2.5: Analyze execution snapshot with checklist verification
+     * This method analyzes a snapshot and determines which checklist items are satisfied
+     *
+     * @param {string} imagePath - Path to the image file
+     * @param {string} cameraName - Name of the camera for context
+     * @param {Array} checklist - Array of checklist items to verify {id, item, category, priority}
+     * @returns {Promise<Object>} Analysis result with verified checklist item IDs
+     */
+    async analyzeExecutionSnapshot(imagePath, cameraName, checklist) {
+        let compressedImageInfo = null;
+
+        try {
+            console.log(`🔍 Starting execution analysis with checklist verification for ${cameraName}`);
+            console.log(`📋 Checklist items to verify: ${checklist.length}`);
+
+            // Check if image file exists
+            if (!fs.existsSync(imagePath)) {
+                throw new Error(`Image file not found: ${imagePath}`);
+            }
+
+            // Compress image for faster processing
+            compressedImageInfo = await this.compressImage(imagePath);
+
+            // Read and convert compressed image to base64
+            const imageBuffer = fs.readFileSync(compressedImageInfo.path);
+            const base64Image = imageBuffer.toString('base64');
+
+            console.log(`📸 Image prepared for execution analysis (${Math.round(base64Image.length / 1024)}KB base64)`);
+
+            // Build checklist context for AI prompt with sequential IDs
+            let checklistContext = '';
+            const idMapping = {};  // Maps sequential ID (1,2,3...) → actual checklist item ID
+
+            if (checklist && checklist.length > 0) {
+                checklistContext = '\n\nCHECKLIST ITEMS TO VERIFY:\n';
+                checklist.forEach((item, index) => {
+                    const sequentialId = index + 1;  // 1, 2, 3, 4...
+                    idMapping[sequentialId] = item.id;  // Store mapping for later
+                    checklistContext += `[ID: ${sequentialId}] ${item.item} (Priority: ${item.priority})\n`;
+                });
+            } else {
+                checklistContext = '\n\nNo specific checklist items to verify.';
+            }
+
+            console.log(`🗺️ Created ID mapping for ${Object.keys(idMapping).length} items:`, idMapping);
+
+            // Execution analysis prompt with checklist verification
+            const executionPrompt = `You are analyzing a security camera image for patrol execution verification.
+
+CAMERA: ${cameraName}
+${checklistContext}
+
+TASK:
+1. Provide a brief security analysis of what you see in the image (2-3 sentences)
+2. For EACH checklist item above, determine if there is CLEAR VISUAL EVIDENCE in the image that the item is satisfied/verified
+
+IMPORTANT VERIFICATION RULES:
+- Only mark an item as verified if you can SEE clear evidence in the image
+- If you cannot see the specific element mentioned (door, lock, equipment, etc.), do NOT verify it
+- Be conservative - when in doubt, do NOT verify
+- You must be able to explain what you see that satisfies the item
+
+RESPONSE FORMAT (JSON):
+{
+  "analysis": "Brief 2-3 sentence security analysis of the image",
+  "verifiedItems": [1, 3, 5],
+  "reasoning": {
+    "1": "Verified because I can see the main door is fully closed with deadbolt engaged",
+    "3": "Verified because the hallway floor is clearly visible and free of obstructions",
+    "5": "Verified because the equipment is mounted properly on the wall"
+  }
+}
+
+NOTE: Use the sequential IDs (1, 2, 3, etc.) shown in the checklist above, NOT any other numbering system.
+
+CRITICAL REQUIREMENT: The "verifiedItems" array MUST contain the EXACT SAME item IDs as the keys in the "reasoning" object.
+- If you provide reasoning for item 1, item 1 MUST be in the verifiedItems array.
+- If item 3 is in verifiedItems, there MUST be a "3" key in the reasoning object.
+- These two fields MUST always be perfectly synchronized.
+
+Respond ONLY with valid JSON.`;
+
+            // Call AI API
+            const aiResponse = await this.callAI(base64Image, executionPrompt, 'Execution Analysis with Checklist Verification');
+
+            // Parse AI response
+            let analysisData;
+            try {
+                // Log raw AI response for debugging
+                console.log(`📋 Raw AI response for ${cameraName}:`, aiResponse.substring(0, 500));
+
+                // Strip markdown code blocks if present
+                let jsonContent = aiResponse;
+                const codeBlockMatch = jsonContent.match(/```(?:json)?\s*\n?([\s\S]*?)\n?```/);
+                if (codeBlockMatch) {
+                    jsonContent = codeBlockMatch[1];
+                }
+
+                analysisData = JSON.parse(jsonContent.trim());
+
+                // Log parsed structure for debugging
+                console.log(`📊 Parsed analysis data:`, {
+                    hasVerifiedItems: !!analysisData.verifiedItems,
+                    verifiedItemsLength: analysisData.verifiedItems?.length || 0,
+                    hasReasoning: !!analysisData.reasoning,
+                    reasoningKeys: analysisData.reasoning ? Object.keys(analysisData.reasoning) : []
+                });
+
+                // CRITICAL FIX: If verifiedItems is empty but reasoning exists, extract from reasoning keys
+                if ((!analysisData.verifiedItems || analysisData.verifiedItems.length === 0) && analysisData.reasoning) {
+                    console.log(`⚠️ verifiedItems array is empty, extracting from reasoning keys`);
+                    analysisData.verifiedItems = Object.keys(analysisData.reasoning).map(key => parseInt(key, 10));
+                    console.log(`✅ Extracted ${analysisData.verifiedItems.length} items from reasoning:`, analysisData.verifiedItems);
+                }
+
+                console.log(`✅ Execution analysis parsed: ${analysisData.verifiedItems?.length || 0} items verified`);
+
+                // Map sequential IDs from AI response back to actual checklist IDs
+                if (analysisData.verifiedItems && analysisData.verifiedItems.length > 0) {
+                    const originalIds = [...analysisData.verifiedItems];
+                    analysisData.verifiedItems = analysisData.verifiedItems.map(seqId => {
+                        const actualId = idMapping[seqId];
+                        if (!actualId) {
+                            console.warn(`⚠️ Sequential ID ${seqId} not found in mapping`);
+                            return seqId;
+                        }
+                        return actualId;
+                    });
+                    console.log(`📍 Mapped AI sequential IDs ${JSON.stringify(originalIds)} → actual IDs ${JSON.stringify(analysisData.verifiedItems)}`);
+                }
+
+                // Also map reasoning keys to actual IDs
+                if (analysisData.reasoning) {
+                    const mappedReasoning = {};
+                    Object.entries(analysisData.reasoning).forEach(([seqId, reason]) => {
+                        const actualId = idMapping[parseInt(seqId, 10)];
+                        if (actualId) {
+                            mappedReasoning[actualId] = reason;
+                        } else {
+                            console.warn(`⚠️ Reasoning key ${seqId} not found in mapping`);
+                        }
+                    });
+                    analysisData.reasoning = mappedReasoning;
+                    console.log(`📍 Mapped ${Object.keys(mappedReasoning).length} reasoning keys to actual checklist IDs`);
+                }
+            } catch (e) {
+                console.warn(`⚠️ Could not parse execution analysis JSON for ${cameraName}:`, e.message);
+                console.warn(`Raw response: ${aiResponse.substring(0, 300)}...`);
+
+                // Fallback: extract any analysis text and assume no items verified
+                analysisData = {
+                    analysis: aiResponse.substring(0, 500),
+                    verifiedItems: [],
+                    reasoning: {}
+                };
+            }
+
+            // Final validation: Ensure all mapped IDs exist in the actual checklist
+            const validChecklist = checklist.map(item => item.id);
+            const validVerifiedItems = (analysisData.verifiedItems || []).filter(id => validChecklist.includes(id));
+
+            if (validVerifiedItems.length !== (analysisData.verifiedItems || []).length) {
+                const invalidIds = (analysisData.verifiedItems || []).filter(id => !validChecklist.includes(id));
+                console.warn(`⚠️ Some mapped IDs not found in checklist (invalid: ${JSON.stringify(invalidIds)}), filtered to valid IDs`);
+            }
+
+            console.log(`✅ Final verification: ${validVerifiedItems.length}/${checklist.length} checklist items verified`);
+
+            return {
+                success: true,
+                camera: cameraName,
+                analysis: analysisData.analysis || 'No analysis provided',
+                verifiedItems: validVerifiedItems,
+                reasoning: analysisData.reasoning || {},
+                timestamp: new Date().toISOString(),
+                modelUsed: this.AI_MODEL,
+                checklistTotal: checklist.length,
+                verifiedCount: validVerifiedItems.length,
+                performance: {
+                    originalSize: compressedImageInfo.originalSize,
+                    processedSize: compressedImageInfo.size,
+                    compressed: compressedImageInfo.compressed,
+                    compressionRatio: compressedImageInfo.compressionRatio
+                }
+            };
+
+        } catch (error) {
+            console.error(`❌ Execution analysis failed for ${cameraName}:`, error.message);
+
+            return {
+                success: false,
+                camera: cameraName,
+                error: error.message,
+                verifiedItems: [],
+                timestamp: new Date().toISOString(),
+                performance: compressedImageInfo ? {
+                    originalSize: compressedImageInfo.originalSize,
+                    processedSize: compressedImageInfo.size,
+                    compressed: compressedImageInfo.compressed
+                } : null
+            };
+        } finally {
+            // Clean up compressed file if created
+            if (compressedImageInfo && compressedImageInfo.compressed && compressedImageInfo.path !== imagePath) {
+                try {
+                    fs.unlinkSync(compressedImageInfo.path);
+                    console.log('🗑️ Cleaned up compressed image file');
+                } catch (cleanupError) {
+                    console.warn('⚠️ Failed to cleanup compressed image:', cleanupError.message);
+                }
+            }
+        }
+    }
+
+    /**
      * Get camera location name
      * @param {number} cameraId - Camera ID (1-4)
      * @returns {string} Camera location name

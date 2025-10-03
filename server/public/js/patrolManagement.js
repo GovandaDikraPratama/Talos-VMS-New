@@ -193,6 +193,9 @@ const PatrolManagement = {
     },
 
     showCreateModal() {
+        // First, ensure snapshot modal is hidden
+        this.closeSnapshotModal();
+
         const modal = document.getElementById('patrol-modal');
         const modalTitle = document.getElementById('modal-title');
         const submitBtnText = document.getElementById('submit-btn-text');
@@ -349,6 +352,12 @@ const PatrolManagement = {
 
             cameraChecklist.forEach((item, index) => {
                 const itemId = `${i}-${item.id || index + 1}`;
+
+                // Check if this item was verified during execution
+                const verificationData = patrol.executionData?.checklistVerification?.find(v => v.id === item.id);
+                const isChecked = verificationData?.verified ? 'checked' : '';
+                const aiVerifiedBadge = verificationData?.aiVerified ? '<span style="font-size: 10px; color: #10b981; margin-left: 4px;">✓ AI</span>' : '';
+
                 cameraGridHTML += `
                     <div class="checklist-item" draggable="true" data-item-id="${itemId}" data-checklist-id="${item.id}" data-category="${this.escapeHtml(item.category || 'general')}" style="
                         display: flex;
@@ -370,7 +379,7 @@ const PatrolManagement = {
                             color: #d1d5db;
                             flex-shrink: 0;
                         " title="Drag to reorder">⋮⋮</button>
-                        <input type="checkbox" class="checklist-checkbox" id="check-${itemId}" style="
+                        <input type="checkbox" class="checklist-checkbox" id="check-${itemId}" ${isChecked} style="
                             width: 16px;
                             height: 16px;
                             margin-top: 2px;
@@ -385,7 +394,7 @@ const PatrolManagement = {
                             line-height: 1.4;
                             min-width: 0;
                             word-wrap: break-word;
-                        ">${this.escapeHtml(item.item)}</label>
+                        ">${this.escapeHtml(item.item)}${aiVerifiedBadge}</label>
                         <input type="text" class="edit-input" value="${this.escapeHtml(item.item)}" style="
                             flex: 1;
                             padding: 4px 6px;
@@ -908,28 +917,547 @@ const PatrolManagement = {
         const patrol = this.patrols.find(p => p.id === patrolId);
         if (!patrol) return;
 
-        if (!confirm(`Execute patrol "${patrol.name}"?\n\nThis will mark the patrol as executed (Phase 2.1 - Mock execution only).`)) {
+        // Validate patrol status
+        if (patrol.status !== 'ready') {
+            this.showError('Patrol must have status "ready" to execute. Current status: ' + patrol.status);
             return;
         }
 
+        // Validate checklist exists
+        if (!patrol.checklist || patrol.checklist.length === 0) {
+            this.showError('Patrol must have checklist items before execution');
+            return;
+        }
+
+        console.log('▶️ Starting patrol execution:', patrolId);
+
+        // Show execution modal
+        this.showExecutionModal(patrol);
+    },
+
+    showExecutionModal(patrol) {
+        const modal = document.getElementById('snapshot-modal');
+        if (!modal) {
+            console.error('❌ Execution modal not found');
+            return;
+        }
+
+        // Store current patrol for execution
+        this.currentPatrolId = patrol.id;
+
+        const modalContentDiv = modal.querySelector('.modal-content.snapshot-content');
+        if (!modalContentDiv) {
+            console.error('❌ Modal content div not found');
+            return;
+        }
+
+        // Build patrol info section (read-only)
+        const patrolInfoHTML = `
+            <div class="snapshot-info" style="background: white; padding: 20px 30px; border-bottom: 1px solid #e9ecef;">
+                <div style="margin-bottom: 10px;">
+                    <label style="display: block; font-weight: 600; color: #2c3e50; margin-bottom: 5px; font-size: 14px;">
+                        Patrol Name
+                    </label>
+                    <div style="font-size: 16px; color: #2c3e50; font-weight: 500;">
+                        ${this.escapeHtml(patrol.name)}
+                    </div>
+                </div>
+                <p style="margin: 0; color: #6c757d; font-size: 13px; line-height: 1.6;">
+                    <strong style="color: #2c3e50;">Description:</strong> ${this.escapeHtml(patrol.description || 'No description')}<br>
+                    <strong style="color: #2c3e50;">Status:</strong> <span class="status-badge executing">🔄 Executing...</span>
+                </p>
+            </div>
+        `;
+
+        // Build progress bar
+        const progressHTML = `
+            <div style="padding: 20px 30px; background: #f8f9fa; border-bottom: 1px solid #e9ecef;">
+                <div style="margin-bottom: 8px;">
+                    <div id="execution-progress-text" style="font-size: 14px; color: #495057; font-weight: 500;">
+                        Phase: Initializing...
+                    </div>
+                </div>
+                <div style="width: 100%; background: #e9ecef; border-radius: 8px; height: 24px; overflow: hidden;">
+                    <div id="execution-progress-bar" style="width: 0%; background: linear-gradient(90deg, #3498db, #2980b9); height: 100%; transition: width 0.3s ease; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: 600;">
+                        0%
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // Build 2x2 camera grid for execution
+        let cameraGridHTML = '<div class="snapshot-cameras">';
+
+        for (let i = 1; i <= 4; i++) {
+            const cameraChecklist = patrol.checklist?.filter(c => c.cameraId === i) || [];
+
+            cameraGridHTML += `
+                <div class="snapshot-camera-slot" id="execution-camera-slot-${i}">
+                    <div class="camera-header">
+                        <h5>📷 Camera ${i} - ${this.CAMERA_NAMES[i-1]}</h5>
+                    </div>
+                    <div class="camera-capture-view">
+                        <div id="execution-camera-image-container-${i}" style="min-height: 150px; background: #f8f9fa; border: 2px dashed #dee2e6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                            <div id="execution-camera-placeholder-${i}" style="text-align: center; color: #6c757d; padding: 20px;">
+                                ⏳ Waiting...
+                            </div>
+                            <img id="execution-camera-image-${i}" class="captured-image hidden" alt="Camera ${i}" style="display: none;">
+                        </div>
+                        <div id="execution-analysis-${i}" class="execution-analysis-box hidden" style="margin-bottom: 12px; padding: 10px; background: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 6px; max-height: 120px; overflow-y: auto; font-size: 11px; line-height: 1.5; color: #374151;">
+                        </div>
+                        <div class="checklist-section" style="margin-top: 12px; padding: 0 4px; border-top: 1px solid #e5e7eb; padding-top: 12px;">
+                            <h6 style="margin: 0 0 10px 0; color: #495057; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                                Checklist (${cameraChecklist.length})
+                            </h6>
+                            <div class="execution-checklist-items" id="execution-checklist-${i}">
+                                ${cameraChecklist.map((item, index) => `
+                                    <div class="execution-checklist-item" data-item-id="${item.id}" data-camera-id="${i}" style="
+                                        display: flex;
+                                        align-items: flex-start;
+                                        gap: 8px;
+                                        padding: 8px;
+                                        border-radius: 4px;
+                                        margin-bottom: 6px;
+                                        background: #f9fafb;
+                                    ">
+                                        <input type="checkbox" class="execution-checkbox" id="exec-check-${i}-${item.id}" data-item-id="${item.id}" style="
+                                            width: 18px;
+                                            height: 18px;
+                                            margin-top: 2px;
+                                            cursor: pointer;
+                                            flex-shrink: 0;
+                                        ">
+                                        <label for="exec-check-${i}-${item.id}" style="
+                                            flex: 1;
+                                            font-size: 12px;
+                                            color: #111827;
+                                            cursor: pointer;
+                                            line-height: 1.4;
+                                        ">${this.escapeHtml(item.item)}</label>
+                                        <span class="item-priority priority-${item.priority}" style="
+                                            font-size: 10px;
+                                            font-weight: 600;
+                                            text-transform: uppercase;
+                                            padding: 2px 6px;
+                                            border-radius: 4px;
+                                            flex-shrink: 0;
+                                        ">${item.priority}</span>
+                                        <span class="ai-verified-badge hidden" style="
+                                            font-size: 10px;
+                                            font-weight: 600;
+                                            color: #10b981;
+                                            flex-shrink: 0;
+                                        ">✓ AI-VERIFIED</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        cameraGridHTML += '</div>';
+
+        // Build footer with summary and action buttons
+        const footerHTML = `
+            <div class="snapshot-actions" id="execution-buttons" style="background: white; padding: 20px 30px; border-top: 1px solid #e9ecef;">
+                <div id="execution-summary" style="margin-bottom: 15px; padding: 12px; background: #f8f9fa; border-radius: 6px; font-size: 13px; color: #495057;">
+                    Summary: Initializing execution...
+                </div>
+                <div class="form-actions" id="execution-action-buttons" style="display: none;">
+                    <button type="button" onclick="PatrolManagement.completePatrolExecution()" class="patrol-btn" style="background: #10b981; color: white;">
+                        💾 Complete Patrol
+                    </button>
+                    <button type="button" onclick="PatrolManagement.reCaptureExecution()" class="patrol-btn" style="background: #f59e0b; color: white;">
+                        ↻ Re-Capture
+                    </button>
+                    <button type="button" onclick="PatrolManagement.closeSnapshotModal()" class="patrol-btn secondary">
+                        ✕ Cancel
+                    </button>
+                </div>
+            </div>
+        `;
+
+        // Assemble complete modal
+        modalContentDiv.innerHTML = `
+            <div class="modal-header">
+                <h4 id="snapshot-modal-title">📋 Execute Patrol: "${this.escapeHtml(patrol.name)}"</h4>
+                <button id="snapshot-modal-close" class="modal-close">&times;</button>
+            </div>
+            ${patrolInfoHTML}
+            ${progressHTML}
+            ${cameraGridHTML}
+            ${footerHTML}
+        `;
+
+        // Re-attach close button event listener
+        const closeBtn = modalContentDiv.querySelector('#snapshot-modal-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => this.closeSnapshotModal());
+        }
+
+        // Show modal
+        modal.classList.remove('hidden');
+
+        // Start execution workflow
+        this.startPatrolExecution(patrol);
+    },
+
+    async startPatrolExecution(patrol) {
         try {
-            console.log('▶️ Executing patrol:', patrolId);
-            const response = await fetch(`/api/patrols/${patrolId}/execute`, {
+            console.log('🚀 Starting patrol execution workflow for:', patrol.name);
+
+            // Phase 1: Capture snapshots (0-33%)
+            this.updateExecutionProgress('Phase 1/3: Capturing CCTV Feeds...', 0);
+            const captureResult = await this.captureExecutionSnapshots(patrol.id);
+
+            if (!captureResult.success) {
+                throw new Error('Snapshot capture failed');
+            }
+
+            // Phase 2: Analyze with checklist context (33-66%)
+            this.updateExecutionProgress('Phase 2/3: Analyzing Feeds with AI...', 33);
+            const analysisResult = await this.analyzeExecutionSnapshots(patrol.id, captureResult.snapshots);
+
+            if (!analysisResult.success) {
+                throw new Error('AI analysis failed');
+            }
+
+            // Phase 3: Ready for verification (66-100%)
+            this.updateExecutionProgress('Phase 3/3: Ready for Verification', 100);
+
+            // Update summary
+            const totalItems = patrol.checklist.length;
+            const verifiedItems = analysisResult.totalVerified || 0;
+            const pendingItems = totalItems - verifiedItems;
+
+            const summaryEl = document.getElementById('execution-summary');
+            if (summaryEl) {
+                summaryEl.innerHTML = `
+                    <strong>Summary:</strong> ${verifiedItems} of ${totalItems} items AI-verified, ${pendingItems} pending manual check
+                `;
+            }
+
+            // Show action buttons
+            const actionButtons = document.getElementById('execution-action-buttons');
+            if (actionButtons) {
+                actionButtons.style.display = 'flex';
+            }
+
+            console.log('✅ Patrol execution workflow completed successfully');
+
+        } catch (error) {
+            console.error('❌ Patrol execution workflow failed:', error);
+            this.showError('Execution failed: ' + error.message);
+
+            // Update summary to show error
+            const summaryEl = document.getElementById('execution-summary');
+            if (summaryEl) {
+                summaryEl.innerHTML = `<strong style="color: #dc2626;">Error:</strong> ${error.message}`;
+            }
+        }
+    },
+
+    async captureExecutionSnapshots(patrolId) {
+        try {
+            console.log('📸 Capturing execution snapshots for patrol:', patrolId);
+
+            // Update all cameras to "Capturing..." state
+            for (let i = 1; i <= 4; i++) {
+                const placeholder = document.getElementById(`execution-camera-placeholder-${i}`);
+                if (placeholder) {
+                    placeholder.textContent = '📸 Capturing...';
+                }
+            }
+
+            // Call backend to capture snapshots
+            const response = await fetch(`/api/patrols/${patrolId}/capture-execution-snapshots`, {
                 method: 'POST'
             });
 
             const data = await response.json();
 
             if (data.success) {
-                console.log('✅ Patrol executed successfully');
-                this.showSuccess(data.message);
-                await this.loadPatrols(); // Refresh table
+                console.log(`✅ Execution snapshots captured: ${data.summary.successful}/${data.summary.total}`);
+
+                // Display captured snapshots
+                data.snapshots.forEach(snapshot => {
+                    const imageEl = document.getElementById(`execution-camera-image-${snapshot.cameraId}`);
+                    const placeholderEl = document.getElementById(`execution-camera-placeholder-${snapshot.cameraId}`);
+                    const containerEl = document.getElementById(`execution-camera-image-container-${snapshot.cameraId}`);
+
+                    if (snapshot.success && snapshot.url) {
+                        if (imageEl) {
+                            imageEl.src = snapshot.url;
+                            imageEl.style.display = 'block';
+                            imageEl.classList.remove('hidden');
+                        }
+                        if (placeholderEl) {
+                            placeholderEl.style.display = 'none';
+                        }
+                        if (containerEl) {
+                            containerEl.style.border = '1px solid #10b981';
+                            containerEl.style.background = 'white';
+                        }
+                    } else {
+                        if (placeholderEl) {
+                            placeholderEl.textContent = '❌ Capture Failed';
+                            placeholderEl.style.color = '#dc2626';
+                        }
+                    }
+                });
+
+                return { success: true, snapshots: data.snapshots };
             } else {
-                throw new Error(data.error || 'Failed to execute patrol');
+                throw new Error(data.error || 'Failed to capture snapshots');
             }
+
         } catch (error) {
-            console.error('❌ Error executing patrol:', error);
-            this.showError('Failed to execute patrol: ' + error.message);
+            console.error('❌ Error capturing execution snapshots:', error);
+            return { success: false, error: error.message };
+        }
+    },
+
+    async analyzeExecutionSnapshots(patrolId, snapshots) {
+        try {
+            console.log('🤖 Analyzing execution snapshots with checklist context for patrol:', patrolId);
+
+            let totalVerified = 0;
+
+            // Call backend to analyze snapshots with checklist
+            const response = await fetch(`/api/patrols/${patrolId}/execution-analysis`, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'text/event-stream'
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+
+            // Read SSE stream
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = '';
+
+            while (true) {
+                const { done, value } = await reader.read();
+
+                if (done) {
+                    console.log('✅ SSE stream ended');
+                    break;
+                }
+
+                // Decode chunk
+                buffer += decoder.decode(value, { stream: true });
+
+                // Split by \n\n to get complete messages
+                const lines = buffer.split('\n\n');
+                buffer = lines.pop();
+
+                for (const line of lines) {
+                    if (line.startsWith('data: ')) {
+                        const jsonData = line.substring(6);
+
+                        try {
+                            const data = JSON.parse(jsonData);
+
+                            if (data.completed) {
+                                // Analysis complete
+                                console.log('🎉 Execution analysis completed:', data.summary);
+                                return { success: true, totalVerified };
+                            } else if (data.cameraId) {
+                                // Camera result received
+                                console.log(`📸 Camera ${data.cameraId} analysis result received`);
+                                this.displayExecutionCameraResult(data);
+
+                                // Count verified items
+                                if (data.verifiedItems && Array.isArray(data.verifiedItems)) {
+                                    totalVerified += data.verifiedItems.length;
+                                }
+                            }
+                        } catch (parseError) {
+                            console.warn('Failed to parse SSE data:', jsonData, parseError);
+                        }
+                    }
+                }
+            }
+
+            return { success: true, totalVerified };
+
+        } catch (error) {
+            console.error('❌ Error analyzing execution snapshots:', error);
+            return { success: false, error: error.message };
+        }
+    },
+
+    displayExecutionCameraResult(result) {
+        const cameraId = result.cameraId;
+
+        // Display analysis text
+        const analysisEl = document.getElementById(`execution-analysis-${cameraId}`);
+        if (analysisEl && result.analysis) {
+            analysisEl.textContent = result.analysis;
+            analysisEl.classList.remove('hidden');
+        }
+
+        // Mark verified checklist items
+        if (result.verifiedItems && Array.isArray(result.verifiedItems)) {
+            result.verifiedItems.forEach(itemId => {
+                const checkboxEl = document.querySelector(`#execution-checklist-${cameraId} .execution-checkbox[data-item-id="${itemId}"]`);
+                const itemEl = checkboxEl?.closest('.execution-checklist-item');
+                const badgeEl = itemEl?.querySelector('.ai-verified-badge');
+
+                if (checkboxEl) {
+                    checkboxEl.checked = true;
+                }
+
+                if (badgeEl) {
+                    badgeEl.classList.remove('hidden');
+                }
+
+                if (itemEl) {
+                    itemEl.style.background = '#d1fae5';
+                    itemEl.style.border = '1px solid #10b981';
+                }
+            });
+
+            console.log(`✅ Camera ${cameraId}: ${result.verifiedItems.length} items AI-verified`);
+        }
+    },
+
+    updateExecutionProgress(message, percentage) {
+        const progressText = document.getElementById('execution-progress-text');
+        const progressBar = document.getElementById('execution-progress-bar');
+
+        if (progressText) {
+            progressText.textContent = message;
+        }
+
+        if (progressBar) {
+            progressBar.style.width = `${percentage}%`;
+            progressBar.textContent = `${percentage}%`;
+        }
+    },
+
+    async completePatrolExecution() {
+        try {
+            console.log('💾 Completing patrol execution...');
+
+            // Collect all checklist verification states
+            const checklistVerification = [];
+            const checkboxes = document.querySelectorAll('.execution-checkbox');
+
+            checkboxes.forEach(checkbox => {
+                const itemId = parseInt(checkbox.dataset.itemId);
+                const itemEl = checkbox.closest('.execution-checklist-item');
+                const isAiVerified = itemEl?.querySelector('.ai-verified-badge')?.classList.contains('hidden') === false;
+
+                checklistVerification.push({
+                    id: itemId,
+                    verified: checkbox.checked,
+                    aiVerified: isAiVerified,
+                    manualOverride: isAiVerified && !checkbox.checked // User unchecked AI-verified item
+                });
+            });
+
+            console.log('📋 Checklist verification data:', checklistVerification);
+
+            // Send to backend
+            const response = await fetch(`/api/patrols/${this.currentPatrolId}/complete-execution`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    checklistVerification
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                console.log('✅ Patrol execution completed successfully');
+                this.showSuccess('Patrol execution completed successfully!');
+
+                // Close modal
+                this.closeSnapshotModal();
+
+                // Refresh table
+                await this.loadPatrols();
+            } else {
+                throw new Error(data.error || 'Failed to complete patrol execution');
+            }
+
+        } catch (error) {
+            console.error('❌ Error completing patrol execution:', error);
+            this.showError('Failed to complete patrol execution: ' + error.message);
+        }
+    },
+
+    async reCaptureExecution() {
+        try {
+            console.log('↻ Re-capturing execution snapshots...');
+
+            // Reset UI
+            for (let i = 1; i <= 4; i++) {
+                const imageEl = document.getElementById(`execution-camera-image-${i}`);
+                const placeholderEl = document.getElementById(`execution-camera-placeholder-${i}`);
+                const analysisEl = document.getElementById(`execution-analysis-${i}`);
+                const containerEl = document.getElementById(`execution-camera-image-container-${i}`);
+
+                if (imageEl) {
+                    imageEl.style.display = 'none';
+                    imageEl.classList.add('hidden');
+                }
+                if (placeholderEl) {
+                    placeholderEl.style.display = 'block';
+                    placeholderEl.textContent = '⏳ Waiting...';
+                    placeholderEl.style.color = '#6c757d';
+                }
+                if (analysisEl) {
+                    analysisEl.classList.add('hidden');
+                    analysisEl.textContent = '';
+                }
+                if (containerEl) {
+                    containerEl.style.border = '2px dashed #dee2e6';
+                    containerEl.style.background = '#f8f9fa';
+                }
+
+                // Uncheck all checkboxes and hide badges
+                const checkboxes = document.querySelectorAll(`#execution-checklist-${i} .execution-checkbox`);
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                    const itemEl = checkbox.closest('.execution-checklist-item');
+                    const badgeEl = itemEl?.querySelector('.ai-verified-badge');
+                    if (badgeEl) badgeEl.classList.add('hidden');
+                    if (itemEl) {
+                        itemEl.style.background = '#f9fafb';
+                        itemEl.style.border = 'none';
+                    }
+                });
+            }
+
+            // Hide action buttons
+            const actionButtons = document.getElementById('execution-action-buttons');
+            if (actionButtons) {
+                actionButtons.style.display = 'none';
+            }
+
+            // Reset progress
+            this.updateExecutionProgress('Phase 1/3: Capturing CCTV Feeds...', 0);
+
+            // Restart workflow
+            const patrol = this.patrols.find(p => p.id === this.currentPatrolId);
+            if (patrol) {
+                await this.startPatrolExecution(patrol);
+            }
+
+        } catch (error) {
+            console.error('❌ Error re-capturing execution:', error);
+            this.showError('Failed to re-capture: ' + error.message);
         }
     },
 
