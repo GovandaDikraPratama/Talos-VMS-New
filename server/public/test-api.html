@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test Page</title>
+    <style>
+        body {
+            font-family: monospace;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #00ff00;
+        }
+        .test-section {
+            background: #2a2a2a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+        button {
+            background: #00aa00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #00ff00;
+            color: #000;
+        }
+        .result {
+            background: #000;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .success { color: #00ff00; }
+        .error { color: #ff0000; }
+        h1 { color: #00ff00; text-align: center; }
+        h2 { color: #ffaa00; }
+    </style>
+</head>
+<body>
+    <h1>🧪 TALOS VMS - API Test Page</h1>
+
+    <div class="test-section">
+        <h2>1. Test Schedules API</h2>
+        <button onclick="testSchedulesAPI()">Test GET /api/schedules</button>
+        <button onclick="testSingleSchedule()">Test GET /api/schedules/:id</button>
+        <div id="schedules-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Test Routes API</h2>
+        <button onclick="testRoutesAPI()">Test GET /api/routes</button>
+        <div id="routes-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Test Locations API</h2>
+        <button onclick="testLocationsAPI()">Test GET /api/locations</button>
+        <div id="locations-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Test Checklists API</h2>
+        <button onclick="testChecklistsAPI()">Test GET /api/checklists</button>
+        <div id="checklists-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>5. Server Info</h2>
+        <button onclick="testServerInfo()">Get Server Info</button>
+        <div id="server-result" class="result"></div>
+    </div>
+
+    <script>
+        async function testSchedulesAPI() {
+            const resultDiv = document.getElementById('schedules-result');
+            resultDiv.innerHTML = '⏳ Testing...';
+
+            try {
+                console.log('🧪 Testing GET /api/schedules');
+
+                const response = await fetch('/api/schedules');
+                console.log('Response status:', response.status, response.statusText);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                console.log('Response data:', data);
+
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `✅ SUCCESS\n\nStatus: ${response.status} ${response.statusText}\nTotal Schedules: ${data.total}\n\n` +
+                    JSON.stringify(data, null, 2);
+            } catch (error) {
+                console.error('❌ Test failed:', error);
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `❌ FAILED\n\nError: ${error.message}\nType: ${error.constructor.name}\n\n` +
+                    JSON.stringify(error, null, 2);
+            }
+        }
+
+        async function testSingleSchedule() {
+            const resultDiv = document.getElementById('schedules-result');
+            resultDiv.innerHTML = '⏳ Testing single schedule...';
+
+            try {
+                // First get all schedules to find an ID
+                const allResponse = await fetch('/api/schedules');
+                const allData = await allResponse.json();
+
+                if (allData.data && allData.data.length > 0) {
+                    const firstId = allData.data[0].id;
+                    console.log('🧪 Testing GET /api/schedules/' + firstId);
+
+                    const response = await fetch('/api/schedules/' + encodeURIComponent(firstId));
+                    const data = await response.json();
+
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `✅ SUCCESS (Single Schedule)\n\nID: ${firstId}\n\n` +
+                        JSON.stringify(data, null, 2);
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = '❌ No schedules found to test';
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `❌ FAILED\n\nError: ${error.message}`;
+            }
+        }
+
+        async function testRoutesAPI() {
+            const resultDiv = document.getElementById('routes-result');
+            resultDiv.innerHTML = '⏳ Testing...';
+
+            try {
+                const response = await fetch('/api/routes');
+                const data = await response.json();
+
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `✅ SUCCESS\n\nTotal Routes: ${data.total}\n\n` +
+                    JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `❌ FAILED\n\nError: ${error.message}`;
+            }
+        }
+
+        async function testLocationsAPI() {
+            const resultDiv = document.getElementById('locations-result');
+            resultDiv.innerHTML = '⏳ Testing...';
+
+            try {
+                const response = await fetch('/api/locations');
+                const data = await response.json();
+
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `✅ SUCCESS\n\nTotal Locations: ${data.total}\n\n` +
+                    JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `❌ FAILED\n\nError: ${error.message}`;
+            }
+        }
+
+        async function testChecklistsAPI() {
+            const resultDiv = document.getElementById('checklists-result');
+            resultDiv.innerHTML = '⏳ Testing...';
+
+            try {
+                const response = await fetch('/api/checklists');
+                const data = await response.json();
+
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `✅ SUCCESS\n\nTotal Checklists: ${data.total}\n\n` +
+                    JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `❌ FAILED\n\nError: ${error.message}`;
+            }
+        }
+
+        async function testServerInfo() {
+            const resultDiv = document.getElementById('server-result');
+
+            const info = {
+                currentURL: window.location.href,
+                baseURL: window.location.origin,
+                protocol: window.location.protocol,
+                host: window.location.host,
+                userAgent: navigator.userAgent,
+                timestamp: new Date().toISOString()
+            };
+
+            resultDiv.className = 'result success';
+            resultDiv.innerHTML = '📊 Server Information:\n\n' + JSON.stringify(info, null, 2);
+        }
+
+        // Auto-run basic test on load
+        window.addEventListener('load', () => {
+            console.log('🚀 API Test Page Loaded');
+            console.log('Current URL:', window.location.href);
+            testServerInfo();
+        });
+    </script>
+</body>
+</html>

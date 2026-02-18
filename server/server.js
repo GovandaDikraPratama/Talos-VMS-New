@@ -1,14 +1,24 @@
-const express = require('express');
 const path = require('path');
+
+// Load environment variables from .env file
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+
+const express = require('express');
 const fs = require('fs');
 
 // Import routes
 const streamRoutes = require('./routes/stream');
 const patrolManagementRoutes = require('./routes/patrolManagement');
 const snapshotRoutes = require('./routes/snapshots');
+const locationRoutes = require('./routes/locations');
+const checklistRoutes = require('./routes/checklists');
+const routeRoutes = require('./routes/routes');
+const scheduleRoutes = require('./routes/schedules');
+const executionRoutes = require('./routes/executions');
+const incidentRoutes = require('./routes/incidents');
 
 const app = express();
-const PORT = 3009;
+const PORT = process.env.SERVER_PORT || 3009;
 
 // Middleware
 app.use(express.json());
@@ -18,6 +28,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/stream', streamRoutes);
 app.use('/api/patrols', patrolManagementRoutes);
 app.use('/api/snapshots', snapshotRoutes);
+app.use('/api/locations', locationRoutes);
+app.use('/api/checklists', checklistRoutes);
+app.use('/api/routes', routeRoutes);
+app.use('/api/schedules', scheduleRoutes);
+app.use('/api/executions', executionRoutes);
+app.use('/api/incidents', incidentRoutes);
 
 // Main route - serve TALOS interface
 app.get('/', (req, res) => {
@@ -32,6 +48,51 @@ app.get('/api/health', (req, res) => {
         version: '1.0.0',
         timestamp: new Date().toISOString()
     });
+});
+
+// Camera configuration reload endpoint
+app.post('/api/cameras/reload', (req, res) => {
+    try {
+        const { reloadCameras } = require('./utils/cameraConfig');
+        const cameras = reloadCameras();
+
+        res.json({
+            success: true,
+            message: 'Camera configuration reloaded successfully',
+            data: {
+                cameraCount: Object.keys(cameras).length,
+                cameras: cameras
+            }
+        });
+    } catch (error) {
+        console.error('Error reloading cameras:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to reload camera configuration',
+            message: error.message
+        });
+    }
+});
+
+// Get current camera configuration
+app.get('/api/cameras', (req, res) => {
+    try {
+        const { getCameras } = require('./utils/cameraConfig');
+        const cameras = getCameras();
+
+        res.json({
+            success: true,
+            data: cameras,
+            total: Object.keys(cameras).length
+        });
+    } catch (error) {
+        console.error('Error getting cameras:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to get camera configuration',
+            message: error.message
+        });
+    }
 });
 
 // Error handling middleware

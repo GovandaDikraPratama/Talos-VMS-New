@@ -1,0 +1,806 @@
+[
+  {
+    "id": "sched-0540870646",
+    "scheduleNumber": "PS#00001",
+    "title": "Test Schedule",
+    "description": "Testing Phase 2",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-02-08",
+    "dueTime": "23:00",
+    "assignedTo": "Test User",
+    "priority": "High",
+    "status": "Open",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-08T08:54:30.646Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-14T14:25:16.928Z"
+      }
+    ],
+    "createdAt": "2026-02-08T08:54:30.646Z",
+    "updatedAt": "2026-02-14T14:25:16.928Z"
+  },
+  {
+    "id": "sched-0541283235",
+    "scheduleNumber": "PS#00002",
+    "title": "End-to-End Test Patrol",
+    "description": "Testing complete Phase 2 & 3 workflow",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-02-08",
+    "dueTime": "23:00",
+    "assignedTo": "Test User",
+    "priority": "High",
+    "status": "Not Started",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-08T09:01:23.236Z"
+      }
+    ],
+    "createdAt": "2026-02-08T09:01:23.235Z",
+    "updatedAt": "2026-02-08T09:01:23.236Z"
+  },
+  {
+    "id": "sched-0541316767",
+    "scheduleNumber": "PS#00003",
+    "title": "End-to-End Test Patrol",
+    "description": "Testing complete Phase 2 & 3 workflow",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-02-08",
+    "dueTime": "23:00",
+    "assignedTo": "Test User",
+    "priority": "High",
+    "status": "Open",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-08T09:01:56.768Z"
+      },
+      {
+        "type": "error",
+        "author": "SYSTEM",
+        "message": "Execution failed: SnapshotService is not a constructor",
+        "timestamp": "2026-02-08T09:02:05.776Z"
+      },
+      {
+        "type": "error",
+        "author": "SYSTEM",
+        "message": "Execution failed: SnapshotService is not a constructor",
+        "timestamp": "2026-02-08T09:02:15.565Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-08T09:03:16.856Z"
+      }
+    ],
+    "createdAt": "2026-02-08T09:01:56.767Z",
+    "updatedAt": "2026-02-08T09:03:16.857Z"
+  },
+  {
+    "id": "sched-0541494784",
+    "scheduleNumber": "PS#00004",
+    "title": "End-to-End Test Patrol",
+    "description": "Testing complete Phase 2 & 3 workflow",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-02-08",
+    "dueTime": "23:00",
+    "assignedTo": "Test User",
+    "priority": "High",
+    "status": "Not Started",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-08T09:04:54.785Z"
+      }
+    ],
+    "createdAt": "2026-02-08T09:04:54.784Z",
+    "updatedAt": "2026-02-08T09:04:54.785Z"
+  },
+  {
+    "id": "sched-0541504492",
+    "scheduleNumber": "PS#00005",
+    "title": "End-to-End Test Patrol",
+    "description": "Testing complete Phase 2 & 3 workflow",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-02-08",
+    "dueTime": "23:00",
+    "assignedTo": "Test User",
+    "priority": "High",
+    "status": "Open",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-08T09:05:04.493Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-08T09:05:14.334Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-08T09:05:33.184Z"
+      }
+    ],
+    "createdAt": "2026-02-08T09:05:04.492Z",
+    "updatedAt": "2026-02-08T09:05:33.185Z"
+  },
+  {
+    "id": "sched-0541634690",
+    "scheduleNumber": "PS#00006",
+    "title": "Final E2E Test",
+    "description": "",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-02-08",
+    "dueTime": "23:30",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-80e326f3-e878-4555-8b27-fa5432041a45",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-08T09:07:14.691Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-08T09:07:31.109Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-80e326f3-e878-4555-8b27-fa5432041a45",
+        "timestamp": "2026-02-08T09:07:56.206Z"
+      }
+    ],
+    "createdAt": "2026-02-08T09:07:14.690Z",
+    "updatedAt": "2026-02-08T09:07:56.206Z"
+  },
+  {
+    "id": "sched-0544256757",
+    "scheduleNumber": "PS#00007",
+    "title": "Night Patrol - Live Test",
+    "description": "Testing patrol dengan CCTV capture untuk semua 4 cameras",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-02-08",
+    "dueTime": "23:30",
+    "assignedTo": "Security Team",
+    "priority": "High",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-3b7b492e-015e-41ab-a95c-69346e3e1b21",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-08T09:50:56.758Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-08T09:51:23.584Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-3b7b492e-015e-41ab-a95c-69346e3e1b21",
+        "timestamp": "2026-02-08T09:52:18.297Z"
+      }
+    ],
+    "createdAt": "2026-02-08T09:50:56.757Z",
+    "updatedAt": "2026-02-08T09:52:18.297Z"
+  },
+  {
+    "id": "sched-0732066037",
+    "scheduleNumber": "PS#00008",
+    "title": "Testing",
+    "description": "",
+    "routeId": "d78c7ec4-ef80-424f-9870-e16388ad8b8d",
+    "dueDate": "2026-02-10",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-182ef770-7311-464e-b557-58ee9e86397f",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-10T14:01:06.038Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-10T14:01:35.043Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-182ef770-7311-464e-b557-58ee9e86397f",
+        "timestamp": "2026-02-10T14:01:52.621Z"
+      }
+    ],
+    "createdAt": "2026-02-10T14:01:06.037Z",
+    "updatedAt": "2026-02-10T14:01:52.621Z"
+  },
+  {
+    "id": "sched-0732630975",
+    "scheduleNumber": "PS#00009",
+    "title": "Testing 1",
+    "description": "",
+    "routeId": "d78c7ec4-ef80-424f-9870-e16388ad8b8d",
+    "dueDate": "2026-02-10",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-5ea908ba-ced8-46b8-96f5-39d6d126bc3e",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-10T14:10:30.976Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-10T14:10:35.407Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-5ea908ba-ced8-46b8-96f5-39d6d126bc3e",
+        "timestamp": "2026-02-10T14:10:47.085Z"
+      }
+    ],
+    "createdAt": "2026-02-10T14:10:30.975Z",
+    "updatedAt": "2026-02-10T14:10:47.086Z"
+  },
+  {
+    "id": "sched-0742802249",
+    "scheduleNumber": "PS#00010",
+    "title": "Testing 2",
+    "description": "",
+    "routeId": "d78c7ec4-ef80-424f-9870-e16388ad8b8d",
+    "dueDate": "2026-02-10",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-337e3809-0f5a-440a-a9d5-994b252de362",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-10T17:00:02.250Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-10T17:00:06.722Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-337e3809-0f5a-440a-a9d5-994b252de362",
+        "timestamp": "2026-02-10T17:00:22.558Z"
+      }
+    ],
+    "createdAt": "2026-02-10T17:00:02.249Z",
+    "updatedAt": "2026-02-10T17:00:22.558Z"
+  },
+  {
+    "id": "sched-0745483340",
+    "scheduleNumber": "PS#00011",
+    "title": "Testing 3",
+    "description": "",
+    "routeId": "8caf6864-ebb8-4cb4-b1a5-61243ce0f42b",
+    "dueDate": "2026-02-10",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-83575683-f49d-408a-928d-61288fb2af61",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-10T17:44:43.341Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-10T17:44:57.627Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-83575683-f49d-408a-928d-61288fb2af61",
+        "timestamp": "2026-02-10T17:45:07.936Z"
+      }
+    ],
+    "createdAt": "2026-02-10T17:44:43.340Z",
+    "updatedAt": "2026-02-10T17:45:07.936Z"
+  },
+  {
+    "id": "sched-0745597685",
+    "scheduleNumber": "PS#00012",
+    "title": "Patroli Testing",
+    "description": "",
+    "routeId": "754f61f2-bdf9-4f4b-9c70-705eec8e9ea5",
+    "dueDate": "2026-02-10",
+    "dueTime": "00:00",
+    "assignedTo": "Govan",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-da9f8659-8009-4fb8-89ba-3bc28d6aa691",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-10T17:46:37.686Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-10T17:46:54.739Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-da9f8659-8009-4fb8-89ba-3bc28d6aa691",
+        "timestamp": "2026-02-10T17:46:56.939Z"
+      }
+    ],
+    "createdAt": "2026-02-10T17:46:37.685Z",
+    "updatedAt": "2026-02-10T17:46:56.939Z"
+  },
+  {
+    "id": "sched-1079033934",
+    "scheduleNumber": "PS#00013",
+    "title": "Patroli Malam 1",
+    "description": "",
+    "routeId": "25c1a798-2395-409e-8adf-b4feddd7eecd",
+    "dueDate": "2026-02-14",
+    "dueTime": "21:23",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Open",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-14T14:23:53.935Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-14T14:23:59.108Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-14T14:24:04.057Z"
+      }
+    ],
+    "createdAt": "2026-02-14T14:23:53.934Z",
+    "updatedAt": "2026-02-14T14:24:04.058Z"
+  },
+  {
+    "id": "sched-1079132259",
+    "scheduleNumber": "PS#00014",
+    "title": "Patrol",
+    "description": "",
+    "routeId": "25c1a798-2395-409e-8adf-b4feddd7eecd",
+    "dueDate": "2026-02-14",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Open",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-14T14:25:32.259Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-14T14:25:35.693Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-14T14:25:45.534Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-14T14:25:51.941Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-14T14:26:33.279Z"
+      }
+    ],
+    "createdAt": "2026-02-14T14:25:32.259Z",
+    "updatedAt": "2026-02-14T14:26:33.280Z"
+  },
+  {
+    "id": "sched-1079944412",
+    "scheduleNumber": "PS#00015",
+    "title": "Patroli Testing 2",
+    "description": "",
+    "routeId": "25c1a798-2395-409e-8adf-b4feddd7eecd",
+    "dueDate": "2026-02-14",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Open",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-14T14:39:04.413Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-14T14:39:07.603Z"
+      }
+    ],
+    "createdAt": "2026-02-14T14:39:04.412Z",
+    "updatedAt": "2026-02-14T14:39:07.608Z"
+  },
+  {
+    "id": "sched-1079962045",
+    "scheduleNumber": "PS#00016",
+    "title": "Patroli Testing 3",
+    "description": "",
+    "routeId": "8caf6864-ebb8-4cb4-b1a5-61243ce0f42b",
+    "dueDate": "2026-02-14",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Open",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-14T14:39:22.046Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-14T14:39:27.985Z"
+      }
+    ],
+    "createdAt": "2026-02-14T14:39:22.045Z",
+    "updatedAt": "2026-02-14T14:39:27.987Z"
+  },
+  {
+    "id": "sched-1080258947",
+    "scheduleNumber": "PS#00017",
+    "title": "Patroli Testing Malam",
+    "description": "",
+    "routeId": "754f61f2-bdf9-4f4b-9c70-705eec8e9ea5",
+    "dueDate": "2026-02-14",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-600c9289-bc2c-4a2b-a06c-d2984c38796c",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-14T14:44:18.948Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-14T14:44:31.099Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-600c9289-bc2c-4a2b-a06c-d2984c38796c",
+        "timestamp": "2026-02-14T14:44:34.225Z"
+      }
+    ],
+    "createdAt": "2026-02-14T14:44:18.947Z",
+    "updatedAt": "2026-02-14T14:44:34.226Z"
+  },
+  {
+    "id": "sched-1080292327",
+    "scheduleNumber": "PS#00018",
+    "title": "Patroli Malam 2",
+    "description": "",
+    "routeId": "25c1a798-2395-409e-8adf-b4feddd7eecd",
+    "dueDate": "2026-02-14",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-6fca6b67-bf05-4f4c-ac34-f205a71f13e0",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-14T14:44:52.328Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-14T14:44:55.512Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-6fca6b67-bf05-4f4c-ac34-f205a71f13e0",
+        "timestamp": "2026-02-14T14:45:01.794Z"
+      }
+    ],
+    "createdAt": "2026-02-14T14:44:52.327Z",
+    "updatedAt": "2026-02-14T14:45:01.795Z"
+  },
+  {
+    "id": "sched-1219318604",
+    "scheduleNumber": "PS#00019",
+    "title": "Patroli Pagi",
+    "description": "",
+    "routeId": "25c1a798-2395-409e-8adf-b4feddd7eecd",
+    "dueDate": "2026-02-16",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-ba43e4bb-095d-41f1-9355-a36b293be2af",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-16T05:21:58.605Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-16T05:22:02.140Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-ba43e4bb-095d-41f1-9355-a36b293be2af",
+        "timestamp": "2026-02-16T05:22:41.475Z"
+      }
+    ],
+    "createdAt": "2026-02-16T05:21:58.604Z",
+    "updatedAt": "2026-02-16T05:22:41.476Z"
+  },
+  {
+    "id": "sched-1220077809",
+    "scheduleNumber": "PS#00020",
+    "title": "Patroli Pagi 1",
+    "description": "",
+    "routeId": "25c1a798-2395-409e-8adf-b4feddd7eecd",
+    "dueDate": "2026-02-16",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-59dc6b96-dcc3-49c4-a932-f1692e42b06a",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-16T05:34:37.810Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-16T05:34:42.409Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-59dc6b96-dcc3-49c4-a932-f1692e42b06a",
+        "timestamp": "2026-02-16T05:35:22.163Z"
+      }
+    ],
+    "createdAt": "2026-02-16T05:34:37.809Z",
+    "updatedAt": "2026-02-16T05:35:22.163Z"
+  },
+  {
+    "id": "sched-1334401134",
+    "scheduleNumber": "PS#00021",
+    "title": "Patroli Testing 1",
+    "description": "",
+    "routeId": "ccf873a2-b462-48b0-8918-92d37274b9ec",
+    "dueDate": "2026-02-17",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-63813cca-f2a6-4474-9c67-a946afe28181",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-17T13:20:01.134Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-17T13:20:04.528Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-63813cca-f2a6-4474-9c67-a946afe28181",
+        "timestamp": "2026-02-17T13:20:08.714Z"
+      }
+    ],
+    "createdAt": "2026-02-17T13:20:01.134Z",
+    "updatedAt": "2026-02-17T13:20:08.714Z"
+  },
+  {
+    "id": "sched-1431557532",
+    "scheduleNumber": "PS#00022",
+    "title": "Patroli Testing Malam 1",
+    "description": "",
+    "routeId": "ccf873a2-b462-48b0-8918-92d37274b9ec",
+    "dueDate": "2026-02-18",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-729a1b69-e48d-4755-9bb2-0ec64924007b",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-18T16:19:17.533Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-18T16:19:21.123Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-729a1b69-e48d-4755-9bb2-0ec64924007b",
+        "timestamp": "2026-02-18T16:19:30.887Z"
+      }
+    ],
+    "createdAt": "2026-02-18T16:19:17.532Z",
+    "updatedAt": "2026-02-18T16:19:30.887Z"
+  },
+  {
+    "id": "sched-1431610064",
+    "scheduleNumber": "PS#00023",
+    "title": "Testing 4",
+    "description": "",
+    "routeId": "ccf873a2-b462-48b0-8918-92d37274b9ec",
+    "dueDate": "2026-02-18",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-1665a249-d704-43ad-99a0-69252d245364",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-18T16:20:10.065Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-18T16:20:13.498Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-1665a249-d704-43ad-99a0-69252d245364",
+        "timestamp": "2026-02-18T16:20:31.634Z"
+      }
+    ],
+    "createdAt": "2026-02-18T16:20:10.064Z",
+    "updatedAt": "2026-02-18T16:20:31.635Z"
+  }
+]

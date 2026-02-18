@@ -1,0 +1,1535 @@
+[
+  {
+    "id": "exec-80e326f3-e878-4555-8b27-fa5432041a45",
+    "scheduleId": "sched-0541634690",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "startTime": "2026-02-08T09:07:31.111Z",
+    "endTime": "2026-02-08T09:07:56.205Z",
+    "status": "partial",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrance",
+        "status": "failed",
+        "error": "Snapshot capture failed: FFmpeg exited with code 192",
+        "timestamp": "2026-02-08T09:07:33.204Z"
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "locationName": "Parking Lot",
+        "status": "failed",
+        "error": "Snapshot capture failed: FFmpeg exited with code 196",
+        "timestamp": "2026-02-08T09:07:40.833Z"
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "locationName": "Back Exit",
+        "status": "failed",
+        "error": "Snapshot capture failed: FFmpeg exited with code 196",
+        "timestamp": "2026-02-08T09:07:48.467Z"
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "locationName": "Office Area",
+        "status": "failed",
+        "error": "Snapshot capture failed: FFmpeg exited with code 183",
+        "timestamp": "2026-02-08T09:07:56.205Z"
+      }
+    ],
+    "summary": {
+      "totalPoints": 4,
+      "completedPoints": 0,
+      "passedChecks": 0,
+      "failedChecks": 0,
+      "incidentsCreated": 0,
+      "duration": "25.1s"
+    },
+    "createdAt": "2026-02-08T09:07:56.205Z",
+    "updatedAt": "2026-02-08T09:07:56.205Z"
+  },
+  {
+    "id": "exec-3b7b492e-015e-41ab-a95c-69346e3e1b21",
+    "scheduleId": "sched-0544256757",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "startTime": "2026-02-08T09:51:23.590Z",
+    "endTime": "2026-02-08T09:52:18.295Z",
+    "status": "partial",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrance",
+        "snapshotUrl": "/api/snapshots/exec-exec-3b7b492e-015e-41ab-a95c-69346e3e1b21-point1-1770544283590.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-3b7b492e-015e-41ab-a95c-69346e3e1b21-point1-1770544283590.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_1",
+          "checklistName": "Patroli Malam - Main Entrance",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Verify main entrance door is ajar and confirm the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Check for a visible fire extinguisher mounted on the wall, noting its presence and condition",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 3,
+              "checklistItem": "Inspect the floor for visible debris, obstructions, or trip hazards",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 4,
+              "checklistItem": "Confirm the lighting is dim and assess the overall visibility within the space",
+              "category": "lighting",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 5,
+              "checklistItem": "Check for a visible, operational emergency exit sign and assess its illumination",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 6,
+              "checklistItem": "Observe the accumulation of cardboard and other combustibles; note any potential fire hazard",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 7,
+              "checklistItem": "Visually inspect the metal rack in the background for signs of rust, damage, or instability",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 7,
+          "failedChecks": 0,
+          "overallStatus": "pass"
+        },
+        "aiAnalysis": "Okay, here’s a detailed assessment of the security camera image, considering the provided time context (Sunday, February 8, 2026, 09:51:24 UTC+0).\n\n**Overall Impression:** The scene depicts a somewhat neglected and potentially unsafe workspace, likely a control room or monitoring station. The immediate focus is on a computer workstation, but broader maintenance and safety concerns are evident.\n\n**1. Security Concerns (02-08-2026):**\n\n*   **Lack of Monitoring:** The primary security concern is the apparent lack of active monitoring. There’s a computer on the desk, but it's unclear if it's actively recording or displaying a live feed. The image alone doesn't confirm if there’s someone *present* actively observing the space.\n*   **Potential Vulnerability:** Without an active monitor displaying real-time footage, the space is vulnerable to unauthorized access or events going unnoticed.\n*   **No Visible Security Personnel:** There’s no sign of security personnel, raising questions about security coverage.\n\n**2. Facility Maintenance (02-08-2026):**\n\n*   **Computer Condition:** The computer itself looks old and potentially outdated. The cabling is messy, which suggests potential cable management issues and a lack of regular maintenance.\n*   **Infrastructure:** The cabling appears disorganized and could be a fire hazard. There's no clear indication of power outlets or their condition.\n*   **Wear and Tear:** The walls appear slightly dirty and discolored, suggesting a lack of regular cleaning and possibly poor ventilation. The overall appearance implies a lack of investment in the space’s upkeep.\n\n\n**3. Cleaning & Housekeeping (02-08-2026):**\n\n*   **Cleanliness:** The desk is noticeably dirty. There are crumbs, dust, and smudges on the surface. The floor is also dirty.\n*   **Clutter:** The desk is cluttered with papers, cables, and other items, creating a disorganized workspace. This can impede workflow and increase the risk of accidents.\n*   **Organization:** Poor organization contributes to the general mess and hinders efficient operation.\n*   **Hygiene:** The overall cleanliness suggests a lack of attention to hygiene, which is a concern in a control room setting.\n\n**4. Safety Issues (02-08-2026):**\n\n*   **Fire Hazards:** The tangled cables pose a significant fire hazard. The lack of proper cable management increases the risk of electrical shorts.\n*   **Obstructions:** Cables and boxes are obstructing access to the equipment and potentially the floor. This creates trip hazards and could impede emergency access.\n*   **Emergency Exit Accessibility:** The image doesn’t clearly show emergency exits or their accessibility. It's impossible to determine if they are clearly marked and unobstructed.\n*   **Trip Hazards:** The clutter on the floor, combined with the cables, presents a significant trip hazard.\n\n\n**5. Compliance (02-08-2026):**\n\n*   **Safety Equipment:** It’s difficult to assess the presence and condition of safety equipment (fire extinguishers, first aid kits) from this single image. Their location and accessibility are not visible.\n*   **Signage:**  There are no visible safety signs or emergency instructions.\n*   **Emergency Lighting:** The image doesn't show any emergency lighting systems, making it difficult to assess their presence and functionality.\n\n**Recommendations:**\n\n*   **Immediate Action:**  Address the cable management issue immediately to mitigate the fire hazard.\n*   **Cleanliness Protocol:** Implement a regular cleaning schedule.\n*   **Equipment Maintenance:**  Schedule a maintenance check on the computer and associated hardware.\n*   **Safety Audit:** Conduct a thorough safety audit to assess emergency exits, fire safety equipment, and overall compliance.\n*   **Monitoring Verification:** Confirm that the monitoring system is functioning correctly and actively recording.\n\n---\n\nDo you want me to focus on a specific aspect of the image, or would you like me to elaborate on a particular finding?",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-08T09:51:25.359Z",
+        "duration": "19.9s"
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "locationName": "Parking Lot",
+        "snapshotUrl": "/api/snapshots/exec-exec-3b7b492e-015e-41ab-a95c-69346e3e1b21-point2-1770544304007.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-3b7b492e-015e-41ab-a95c-69346e3e1b21-point2-1770544304007.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_2",
+          "checklistName": "Patroli Malam - Parking Lot",
+          "items": [
+            {
+              "checklistItemId": 8,
+              "checklistItem": "Verify main entrance door is fully closed and the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item not mentioned in AI analysis - requires manual verification"
+            },
+            {
+              "checklistItemId": 9,
+              "checklistItem": "Confirm a fire extinguisher is visible near the workspace and the pressure gauge is within the green zone",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 10,
+              "checklistItem": "Check the floor in the doorway is clear of debris and obstructions",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 11,
+              "checklistItem": "Inspect the workbench for excessive tool clutter and ensure it’s not obstructing walkways",
+              "category": "housekeeping",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 12,
+              "checklistItem": "Verify the emergency exit sign is illuminated and unobstructed",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 13,
+              "checklistItem": "Confirm no tools or equipment are blocking the emergency exit pathway",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 14,
+              "checklistItem": "Observe if any equipment creates a visible trip hazard in the immediate area",
+              "category": "safety_hazards",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 6,
+          "failedChecks": 1,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Okay, here's a detailed assessment of the security camera image, considering the provided time context (Sunday, February 08, 2026, 09:51:46 UTC+0):\n\n**Overall Impression:** The image depicts a somewhat neglected and potentially unsafe environment. There are several immediate concerns related to maintenance, cleanliness, and safety.\n\n**1. Security Concerns (02:08)**\n\n*   **Lack of Obvious Security:** There are no visible security cameras in the image, which is a significant oversight. The entire scene lacks any indication of formal security measures.\n*   **Potential Vulnerability:** The unlocked door and generally unattended appearance create a vulnerability. There’s no immediate indication of forced entry, but the lack of security makes it a risk.\n*   **Uncontrolled Access:** The open door implies uncontrolled access, allowing anyone to enter.\n\n\n**2. Facility Maintenance (02:08)**\n\n*   **Equipment Condition:**  The chairs appear old and worn. The general appearance suggests a lack of regular maintenance.  The floor shows signs of wear and tear.\n*   **Infrastructure Issues:** The image doesn't immediately highlight major infrastructure issues, but the overall condition suggests a need for general upkeep. It’s difficult to assess the electrical systems or HVAC from this angle.\n*   **Minor Damage:** There are some scuff marks on the walls, indicating potential damage and lack of prompt repairs.\n\n\n**3. Cleaning & Housekeeping (02:08)**\n\n*   **Cleanliness:** The environment is noticeably dirty. There's visible dust on surfaces, and the floor looks unclean.\n*   **Clutter:**  There's significant clutter - a discarded shopping bag, a dropped item, and scattered objects, which suggests poor housekeeping practices.\n*   **Organization:** The space is not organized; items are strewn around rather than stored appropriately.\n*   **Hygiene:**  The overall lack of cleanliness raises hygiene concerns.\n\n\n**4. Safety Issues (02:08)**\n\n*   **Trip Hazard:** The dropped item and clutter significantly increase the risk of tripping.\n*   **Obstructions:** The discarded shopping bag could be an obstruction, particularly in a walkway.\n*   **Fire Hazard:** There's no immediately obvious fire hazard present, but the accumulation of dust and clutter could contribute to one.\n*   **Emergency Exit:** While not visible, the accessibility of emergency exits needs to be verified. The lack of proper signage regarding emergency procedures is concerning.\n\n\n**5. Compliance (02:08)**\n\n*   **Safety Equipment Visibility:** There are no visible safety equipment, such as fire extinguishers or first aid kits, in the image. This is a serious oversight.\n*   **Signage:** There are no clear safety signs, emergency exits, or warning signs. This reduces the effectiveness of safety measures.\n*   **Emergency Lighting:**  The image does not show any emergency lighting. The location should have tested emergency lights in case of power outages.\n\n**Additional Notes based on the Time Context (February 8, 2026, 09:51:46 UTC+0)**\n\n*   **Winter Conditions:**  Given the time of year, it’s important to consider potential winter hazards, such as icy surfaces and snow accumulation. These aren’t apparent in the image, but they could be a concern depending on the location’s climate. \n\n**Recommendations:**\n\n*   **Immediate Action:** The most pressing action is to address the immediate safety concerns – clearing the clutter and debris.\n*   **Security Assessment:** Conduct a thorough security assessment to identify and mitigate vulnerabilities. This should include installing security cameras and reviewing access control procedures.\n*   **Maintenance Program:** Implement a regular maintenance program to address equipment wear and tear, cleanliness, and overall facility upkeep.\n*   **Safety Protocol Review:** Review and update safety protocols, including emergency procedures and the provision of safety equipment.\n\n\n\nDo you want me to focus on a particular aspect of the assessment, or perhaps analyze the image in more detail (e.g., looking for specific types of damage)?",
+        "status": "completed",
+        "incidentsCreated": 1,
+        "timestamp": "2026-02-08T09:51:48.068Z",
+        "duration": "14.2s"
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "locationName": "Back Exit",
+        "snapshotUrl": "/api/snapshots/exec-exec-3b7b492e-015e-41ab-a95c-69346e3e1b21-point3-1770544318735.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-3b7b492e-015e-41ab-a95c-69346e3e1b21-point3-1770544318735.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_3",
+          "checklistName": "Patroli Malam - Back Exit",
+          "items": [
+            {
+              "checklistItemId": 15,
+              "checklistItem": "Verify the door handle is functional and free from visible damage",
+              "category": "access_control",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 16,
+              "checklistItem": "Check the fluorescent light fixture for flickering and confirm the bulb is securely in place",
+              "category": "lighting",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 17,
+              "checklistItem": "Inspect the floor for any obstructions, debris, or trip hazards within the room",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 18,
+              "checklistItem": "Confirm the plastic container is removed from the floor",
+              "category": "housekeeping",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item not mentioned in AI analysis - requires manual verification"
+            },
+            {
+              "checklistItemId": 19,
+              "checklistItem": "Verify the storage racks are arranged to allow for clear access and do not block any emergency exits",
+              "category": "maintenance",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 20,
+              "checklistItem": "Check the room’s interior is free from direct light and that no visible windows are uncovered",
+              "category": "security_equipment",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 21,
+              "checklistItem": "Confirm no safety signage (fire, emergency exits) is present and assess the potential for their installation",
+              "category": "compliance",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 6,
+          "failedChecks": 1,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Okay, here’s a detailed assessment of the security camera image, considering the provided time context (Sunday, February 08, 2026, 09:51:59 UTC+0):\n\n**Overall Impression:** The image depicts a somewhat neglected and potentially hazardous storage area. The condition suggests a lack of consistent maintenance and raises several immediate concerns regarding safety and security.\n\n**1. Security Concerns (High Priority):**\n\n* **Lack of Visible Security Measures:** The image shows no cameras, security personnel, or any evident security system. This is a significant vulnerability. The facility appears to be entirely unsupervised as of this time.\n* **Potential Unauthorized Access:** The open nature of the area and the absence of barriers create an opportunity for unauthorized access. It’s unclear who would have access to this location, and without controls, it’s vulnerable.\n* **No Immediate Suspicious Activity:** While there's no visible obvious threat, the vulnerability inherent in the lack of security is concerning.  Someone could easily access and potentially cause damage or steal items.\n\n\n\n**2. Facility Maintenance (Medium Priority):**\n\n* **Damaged Paving:** The concrete paving is significantly damaged with cracks, uneven surfaces, and potentially loose stones. This presents a serious trip hazard. The extensive wear suggests a lack of proactive maintenance and repair.\n* **Equipment Condition:**  There’s a large, dark-colored machinery item partially visible. Its condition isn’t clear, but its placement seems haphazard. A proper maintenance schedule and regular inspections are clearly lacking.\n* **General Disarray:** The overall impression is one of disorganization. Items are scattered around, and there’s no logical arrangement, suggesting a lack of proper storage practices.\n\n\n\n**3. Cleaning & Housekeeping (Low Priority - but important):**\n\n* **Dust and Debris:** The area appears dusty and covered in debris. This suggests a lack of regular cleaning, contributing to the overall unkempt appearance.\n* **Clutter:**  The items strewn about contribute to a cluttered environment, making navigation difficult and increasing the potential for accidents.\n\n\n\n**4. Safety Issues (High Priority):**\n\n* **Trip Hazards (Most Critical):** The severely damaged paving is the most immediate safety concern. Individuals could easily trip and fall, leading to injuries. This needs immediate attention.\n* **Potential Fire Hazard:** While not visible, the presence of machinery and potentially flammable materials (based on the equipment visible) creates a potential fire hazard.  The lack of fire extinguishers and clear emergency procedures is worrying.\n* **Obstructions:**  The haphazard arrangement of items obstructs movement and visibility, adding to the trip hazard and potentially impeding emergency egress.\n\n\n\n**5. Compliance (Medium Priority):**\n\n* **Lack of Safety Equipment:** There's no visible fire extinguisher, first aid kit, or other essential safety equipment. \n* **Signage:** There is no visible signage indicating emergency exits, safety procedures, or hazard warnings.\n* **Emergency Lighting:**  The lighting is inadequate. The area appears dark, hindering visibility and posing a risk during emergencies.  Emergency lighting systems are absent. \n\n**Recommendations:**\n\n1. **Immediate Action:** Address the tripping hazards by repairing or replacing the damaged paving.\n2. **Security Implementation:** Immediately install security cameras and implement access control measures.\n3. **Maintenance Schedule:** Establish a regular maintenance schedule for equipment and the facility infrastructure.\n4. **Cleaning Protocol:** Implement a routine cleaning and organization protocol.\n5. **Safety Equipment Procurement:** Acquire and prominently display fire extinguishers, first aid kits, and other safety equipment.\n6. **Signage Installation:** Install clear and visible signage regarding emergency exits, safety procedures, and hazard warnings.\n7. **Lighting Improvement:** Upgrade the facility's lighting system to ensure adequate illumination, particularly in emergency situations.\n\n\n\n---\n\nDo you want me to focus on a specific aspect of this assessment, such as the potential hazards or the recommended security measures?",
+        "status": "completed",
+        "incidentsCreated": 1,
+        "timestamp": "2026-02-08T09:52:00.948Z",
+        "duration": "11.9s"
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "locationName": "Office Area",
+        "status": "failed",
+        "error": "Snapshot capture failed: FFmpeg exited with code 196",
+        "timestamp": "2026-02-08T09:52:18.295Z"
+      }
+    ],
+    "summary": {
+      "totalPoints": 4,
+      "completedPoints": 3,
+      "passedChecks": 19,
+      "failedChecks": 2,
+      "incidentsCreated": 2,
+      "duration": "54.7s"
+    },
+    "createdAt": "2026-02-08T09:52:18.295Z",
+    "updatedAt": "2026-02-08T09:52:18.295Z"
+  },
+  {
+    "id": "exec-182ef770-7311-464e-b557-58ee9e86397f",
+    "scheduleId": "sched-0732066037",
+    "routeId": "d78c7ec4-ef80-424f-9870-e16388ad8b8d",
+    "startTime": "2026-02-10T14:01:35.046Z",
+    "endTime": "2026-02-10T14:01:52.619Z",
+    "status": "completed",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrance",
+        "snapshotUrl": "/api/snapshots/exec-exec-182ef770-7311-464e-b557-58ee9e86397f-point1-1770732095047.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-182ef770-7311-464e-b557-58ee9e86397f-point1-1770732095047.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_1",
+          "checklistName": "Patroli Malam - Main Entrance",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Verify main entrance door is ajar and confirm the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item not mentioned in AI analysis - requires manual verification"
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Check for a visible fire extinguisher mounted on the wall, noting its presence and condition",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 3,
+              "checklistItem": "Inspect the floor for visible debris, obstructions, or trip hazards",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 4,
+              "checklistItem": "Confirm the lighting is dim and assess the overall visibility within the space",
+              "category": "lighting",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 5,
+              "checklistItem": "Check for a visible, operational emergency exit sign and assess its illumination",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 6,
+              "checklistItem": "Observe the accumulation of cardboard and other combustibles; note any potential fire hazard",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 7,
+              "checklistItem": "Visually inspect the metal rack in the background for signs of rust, damage, or instability",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 6,
+          "failedChecks": 1,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Okay, here’s a detailed assessment of the security camera image, considering the context provided (Tuesday, February 10, 2026, 14:01:34 UTC+0):\n\n**Overall Impression:**\n\nThe scene depicts a somewhat neglected and potentially unsafe environment. There are several observations pointing to maintenance issues, cleanliness concerns, and potential hazards. The image suggests a facility that isn’t being actively managed or maintained to a high standard.\n\n**1. Security Concerns (21:01:34)**\n\n* **Lack of Visibility:** The primary security concern is the extremely limited visibility. The area is largely obscured by the large cardboard boxes stacked in the foreground. This drastically reduces the ability to monitor activity and identify potential threats.\n* **Potential for Unauthorized Access:**  The boxes serve as a significant barrier to normal observation. An intruder could easily position themselves within the boxes to observe or access the area undetected.\n* **No Security Personnel Visible:** There are no visible security personnel or monitoring stations in the frame, which further exacerbates the security risks.\n* **Camera Positioning:** The camera itself, while present, is positioned in a way that does not provide a broad view of the space, primarily focused on the center area.\n\n**2. Facility Maintenance (21:01:34)**\n\n* **Significant Clutter & Wear & Tear:** The dominant issue is the excessive amount of cardboard boxes, indicating a lack of storage management or immediate waste removal. This creates a major obstruction and contributes to a generally dilapidated appearance.\n* **Condition of Furniture:** The chair looks worn and possibly damaged, lacking a consistent finish. This suggests a lack of routine furniture maintenance.\n* **Lighting:**  The lighting is somewhat dim, and the single security camera provides the main illumination.  This isn’t optimal for overall visibility or security surveillance.\n* **Lack of Regular Maintenance:** The overall impression is that the space hasn’t seen a regular cleaning or maintenance schedule.\n\n\n**3. Cleaning & Housekeeping (21:01:34)**\n\n* **Extremely Dirty:** The floor is covered in debris (paper scraps, dust). This indicates a serious lapse in cleaning protocols.\n* **Clutter & Organization:** The scene is highly disorganized. The stacked boxes, the uneven floor, and the general mess contribute to a feeling of neglect.\n* **Hygiene Concerns:** The dirt and debris raise concerns about overall hygiene and potentially mold/bacteria growth.\n\n\n\n**4. Safety Issues (21:01:34)**\n\n* **Trip Hazard:** The cluttered floor, boxes, and uneven surface create a significant trip hazard for anyone entering or navigating the area.\n* **Obstructions:**  The boxes block access and visibility of crucial areas.\n* **Potential Fire Hazard:** Although not immediately visible, the accumulation of cardboard and paper products constitutes a fire hazard if not properly stored and managed. \n* **Lack of Emergency Access:** Without clear visibility, it's difficult to ascertain whether emergency exits are clear and accessible.\n\n\n\n**5. Compliance (21:01:34)**\n\n* **Missing Safety Signage:** There is no visible emergency exit signage or fire safety information.\n* **Emergency Lighting:** It’s impossible to determine if emergency lighting is present or functioning.\n* **Lack of Safety Equipment Visibility:**  The absence of clearly visible fire extinguishers or first-aid kits further contributes to the lack of compliance with safety regulations. \n\n\n**Recommendations:**\n\n* **Immediate Action: Remove Cardboard Boxes.** The priority is to remove all the cardboard boxes to restore visibility and accessibility.\n* **Implement a Cleaning Schedule:** Establish a routine cleaning schedule to maintain floor cleanliness and prevent accumulation of debris.\n* **Facility Maintenance:**  Conduct a thorough inspection of the furniture and address any damage or wear and tear.\n* **Improve Lighting:** Evaluate and possibly upgrade the lighting to improve overall visibility.\n* **Safety Compliance:** Install appropriate signage and ensure the availability of emergency lighting and safety equipment.\n\n---\n\nDo you want me to focus on a specific aspect of the image (e.g., just the security concerns, or a deeper dive into the maintenance issues)?",
+        "status": "completed",
+        "incidentsCreated": 1,
+        "timestamp": "2026-02-10T14:01:36.635Z",
+        "duration": "17.6s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 1,
+      "completedPoints": 1,
+      "passedChecks": 6,
+      "failedChecks": 1,
+      "incidentsCreated": 1,
+      "duration": "17.6s"
+    },
+    "createdAt": "2026-02-10T14:01:52.620Z",
+    "updatedAt": "2026-02-10T14:01:52.620Z"
+  },
+  {
+    "id": "exec-5ea908ba-ced8-46b8-96f5-39d6d126bc3e",
+    "scheduleId": "sched-0732630975",
+    "routeId": "d78c7ec4-ef80-424f-9870-e16388ad8b8d",
+    "startTime": "2026-02-10T14:10:35.411Z",
+    "endTime": "2026-02-10T14:10:47.083Z",
+    "status": "completed",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrance",
+        "snapshotUrl": "/api/snapshots/exec-exec-5ea908ba-ced8-46b8-96f5-39d6d126bc3e-point1-1770732635412.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-5ea908ba-ced8-46b8-96f5-39d6d126bc3e-point1-1770732635412.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_1",
+          "checklistName": "Patroli Malam - Main Entrance",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Verify main entrance door is ajar and confirm the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item not mentioned in AI analysis - requires manual verification"
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Check for a visible fire extinguisher mounted on the wall, noting its presence and condition",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 3,
+              "checklistItem": "Inspect the floor for visible debris, obstructions, or trip hazards",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 4,
+              "checklistItem": "Confirm the lighting is dim and assess the overall visibility within the space",
+              "category": "lighting",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 5,
+              "checklistItem": "Check for a visible, operational emergency exit sign and assess its illumination",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 6,
+              "checklistItem": "Observe the accumulation of cardboard and other combustibles; note any potential fire hazard",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 7,
+              "checklistItem": "Visually inspect the metal rack in the background for signs of rust, damage, or instability",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 6,
+          "failedChecks": 1,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Okay, here’s a detailed assessment of the security camera image, considering the provided time context (Tuesday, February 10, 2026, 14:10:34 UTC+0).\n\n**Overall Impression:** The image presents a somewhat neglected and potentially unsafe environment. There are several areas requiring immediate attention regarding maintenance and safety protocols.\n\n**1. Security Concerns (21:10:34):**\n\n*   **Lack of Obvious Surveillance:** The image shows a single security camera. While present, it's unclear of its range and field of view. A wider coverage area is needed, especially considering the apparent lack of visible personnel.\n*   **Potential Access Point Vulnerability:**  There's a partially open door in the background.  It's unclear what's beyond this door, but it represents a potential access point that needs to be secured.  A lock or some form of barrier should be present.\n*   **No Visible Security Personnel:** The image shows no security personnel, creating a vulnerability and lack of immediate response capability.\n\n\n**2. Facility Maintenance (21:10:34):**\n\n*   **General Disrepair:** The overall appearance suggests a lack of regular maintenance.  The floor appears dirty, the furniture is not pristine, and there’s a general feeling of neglect.\n*   **Chair Condition:** The chair in the foreground is showing significant wear, with damaged upholstery and a wobbly base. This indicates potential structural issues and could be a trip hazard.\n*   **Floor Condition:** The floor is dirty and has what appears to be a spill, which could be a slipping hazard.\n\n**3. Cleaning & Housekeeping (21:10:34):**\n\n*   **Poor Cleanliness:** The floor is visibly dirty, with dust and debris present. The overall impression is that cleaning is infrequent or inadequate.\n*   **Clutter:** There's a small pile of papers/documents on the floor, and items are not neatly organized. This impacts both aesthetics and potentially access to areas.\n*   **Hygiene:** The presence of a visible spill suggests a hygiene issue – particularly if it’s food-related, as it could attract pests.\n\n\n**4. Safety Issues (21:10:34):**\n\n*   **Trip Hazard - Wobbly Chair:** As mentioned above, the wobbly chair represents a significant trip hazard. It needs immediate repair or removal.\n*   **Potential Spill Hazard:** The spill on the floor needs to be cleaned up immediately to prevent slipping.\n*   **Obstruction:** The debris on the floor and the chair itself obstructs the pathway.\n*  **Emergency Exit Accessibility:** It's impossible to ascertain from this image if emergency exits are clear of obstructions.\n\n**5. Compliance (21:10:34):**\n\n*   **Lack of Visible Safety Equipment:** There is no visible fire extinguisher, first aid kit, or emergency alarm within the frame of the image. This is a critical omission.\n*   **Signage:** It's difficult to assess signage due to the limited visibility of the room. However, the absence of obvious safety instructions or warnings is concerning.\n*   **Emergency Lighting:** The lighting appears to be standard, but it’s impossible to ascertain whether it’s fully functional in an emergency. There’s no indication of emergency lighting being accessible.\n\n\n**Recommendations:**\n\n*   **Immediate Action:** Clean up the spill and address the wobbly chair immediately.\n*   **Security Review:** Assess and expand the security camera coverage, and determine the need for security personnel.\n*   **Maintenance Schedule:** Implement a robust maintenance schedule to address wear and tear, cleanliness, and equipment functionality.\n*   **Safety Equipment:** Ensure all necessary safety equipment (fire extinguishers, first aid kits, etc.) is readily accessible and in working order.\n*   **Signage & Training:** Review and implement appropriate safety signage and employee training programs.\n\n---\n\nDo you want me to focus on a particular aspect of the analysis in more detail, such as the security concerns, or suggest specific actions based on the identified issues?",
+        "status": "completed",
+        "incidentsCreated": 1,
+        "timestamp": "2026-02-10T14:10:36.931Z",
+        "duration": "11.7s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 1,
+      "completedPoints": 1,
+      "passedChecks": 6,
+      "failedChecks": 1,
+      "incidentsCreated": 1,
+      "duration": "11.7s"
+    },
+    "createdAt": "2026-02-10T14:10:47.084Z",
+    "updatedAt": "2026-02-10T14:10:47.084Z"
+  },
+  {
+    "id": "exec-337e3809-0f5a-440a-a9d5-994b252de362",
+    "scheduleId": "sched-0742802249",
+    "routeId": "d78c7ec4-ef80-424f-9870-e16388ad8b8d",
+    "startTime": "2026-02-10T17:00:06.725Z",
+    "endTime": "2026-02-10T17:00:22.555Z",
+    "status": "completed",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrance",
+        "snapshotUrl": "/api/snapshots/exec-exec-337e3809-0f5a-440a-a9d5-994b252de362-point1-1770742806726.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-337e3809-0f5a-440a-a9d5-994b252de362-point1-1770742806726.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_1",
+          "checklistName": "Patroli Malam - Main Entrance",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Verify main entrance door is ajar and confirm the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Check for a visible fire extinguisher mounted on the wall, noting its presence and condition",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 3,
+              "checklistItem": "Inspect the floor for visible debris, obstructions, or trip hazards",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 4,
+              "checklistItem": "Confirm the lighting is dim and assess the overall visibility within the space",
+              "category": "lighting",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 5,
+              "checklistItem": "Check for a visible, operational emergency exit sign and assess its illumination",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 6,
+              "checklistItem": "Observe the accumulation of cardboard and other combustibles; note any potential fire hazard",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 7,
+              "checklistItem": "Visually inspect the metal rack in the background for signs of rust, damage, or instability",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 7,
+          "failedChecks": 0,
+          "overallStatus": "pass"
+        },
+        "aiAnalysis": "Okay, let's analyze the security camera image from February 10, 2026, at 17:00:08 UTC+0.\n\n**Overall Impression:** The image presents a dimly lit, somewhat neglected environment, suggesting a potential lapse in maintenance or oversight. There are several areas of concern that require immediate attention.\n\n**1. Security Concerns (0:00):**\n\n* **Lack of Visible Security Presence:** There are no security personnel or cameras visibly present in the image. This immediately raises concern regarding security protocols.\n* **Potential Obstruction of Sightlines:** The stacked chairs and boxes obstruct the view of doorways and potentially key areas, making it difficult to monitor access.\n* **No Immediate Threats Visible:** There is no obvious sign of immediate danger (e.g., forced entry, suspicious individuals), but the overall condition suggests a potential vulnerability.\n\n**2. Facility Maintenance (0:00):**\n\n* **General Wear & Tear:** The room shows considerable wear and tear.  The floor appears dirty, and surfaces are scuffed.\n* **Lighting:** The lighting is poor – likely a source of concern, particularly in an evening setting. The existing light fixture seems dusty and perhaps not providing adequate illumination.\n* **Equipment Condition:** The chairs appear relatively standard, but they are dusty and not particularly well-maintained.\n* **Unclear Infrastructure:** It’s difficult to determine the condition of the walls, ceilings, or any electrical fixtures without a closer look.\n\n**3. Cleaning & Housekeeping (0:00):**\n\n* **Significant Clutter:** The most immediate problem is the excessive clutter. Stacks of chairs, boxes, and debris are scattered throughout the room, significantly impeding movement and potentially creating trip hazards.\n* **Dust and Dirt:** The floor and surfaces are visibly dirty and covered in dust. This indicates a lack of regular cleaning.\n* **Lack of Organization:**  The arrangement of items seems haphazard, contributing to the overall visual disorder.\n* **Hygiene Concerns:** The dust and dirt could pose hygiene concerns, particularly if the room is used for any purpose involving human contact.\n\n**4. Safety Issues (0:00):**\n\n* **Trip Hazard:** The large stacks of chairs and boxes pose a significant trip hazard. They must be cleared immediately.\n* **Obstruction of Emergency Exits:** The clutter near the doorway potentially blocks access to the emergency exit. This requires immediate clearance.\n* **Fire Hazard:**  The accumulation of dust and debris creates a potential fire hazard. Regular cleaning is essential. \n* **Poor Visibility:** The low lighting makes it difficult to see hazards, further increasing the risk of accidents.\n\n\n**5. Compliance (0:00):**\n\n* **Missing Safety Equipment:** There is no visible fire extinguisher, emergency exit signage, or first-aid kit within view.  The location of these items should be clearly marked, and equipment should be readily accessible.\n* **Lack of Signage:** There is no visible safety signage, such as emergency evacuation routes or hazard warnings.\n* **Emergency Lighting:** It is difficult to determine if emergency lighting is present, but given the low ambient light, it’s highly likely that it is inadequate. A functional test needs to be conducted immediately.\n\n**Recommendations:**\n\n* **Immediate Clean-up:** Prioritize the removal of all clutter – chairs, boxes, and debris – to eliminate trip hazards and improve visibility.\n* **Lighting Assessment:**  Evaluate and potentially upgrade the lighting system for improved illumination.\n* **Safety Equipment Provision:**  Ensure the immediate provision of a fire extinguisher, emergency exit signage, and first-aid kit.\n* **Maintenance Schedule:** Implement a regular cleaning and maintenance schedule to prevent future deterioration and ensure compliance with safety standards.\n* **Security Audit:** Conduct a thorough security audit to assess vulnerabilities and implement appropriate security measures.\n\n\n**Disclaimer:** *This analysis is based solely on the provided image. A physical inspection of the premises would be required to confirm these observations and identify any additional issues.*",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-10T17:00:08.279Z",
+        "duration": "15.8s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 1,
+      "completedPoints": 1,
+      "passedChecks": 7,
+      "failedChecks": 0,
+      "incidentsCreated": 0,
+      "duration": "15.8s"
+    },
+    "createdAt": "2026-02-10T17:00:22.556Z",
+    "updatedAt": "2026-02-10T17:00:22.556Z"
+  },
+  {
+    "id": "exec-83575683-f49d-408a-928d-61288fb2af61",
+    "scheduleId": "sched-0745483340",
+    "routeId": "8caf6864-ebb8-4cb4-b1a5-61243ce0f42b",
+    "startTime": "2026-02-10T17:44:57.629Z",
+    "endTime": "2026-02-10T17:45:07.932Z",
+    "status": "completed",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "snapshotUrl": "/api/snapshots/exec-exec-83575683-f49d-408a-928d-61288fb2af61-point1-1770745497630.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-83575683-f49d-408a-928d-61288fb2af61-point1-1770745497630.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_1",
+          "checklistName": "Patroli Malam - Main Entrance",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Verify main entrance door is ajar and confirm the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Check for a visible fire extinguisher mounted on the wall, noting its presence and condition",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 3,
+              "checklistItem": "Inspect the floor for visible debris, obstructions, or trip hazards",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 4,
+              "checklistItem": "Confirm the lighting is dim and assess the overall visibility within the space",
+              "category": "lighting",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 5,
+              "checklistItem": "Check for a visible, operational emergency exit sign and assess its illumination",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 6,
+              "checklistItem": "Observe the accumulation of cardboard and other combustibles; note any potential fire hazard",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 7,
+              "checklistItem": "Visually inspect the metal rack in the background for signs of rust, damage, or instability",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 7,
+          "failedChecks": 0,
+          "overallStatus": "pass"
+        },
+        "aiAnalysis": "Okay, here’s a detailed analysis of the security camera image, considering the provided time context (Tuesday, February 10, 2026, 17:44:58 UTC+0):\n\n**Overall Impression:** The image presents a dimly lit, potentially neglected space. There are several areas of concern regarding maintenance, safety, and potential compliance issues.\n\n**1. Security Concerns (00:44:58):**\n\n* **Lack of Surveillance:** There are no visible security cameras in the shot. This is a significant omission; a space needing this level of monitoring should have visible surveillance systems.\n* **Unsecured Access:** The door is not closed and appears to be slightly ajar.  This creates an immediate vulnerability for unauthorized entry.\n* **Potential Obscurement:** The placement of the chair and objects partially obstructs the doorway, potentially hindering someone’s ability to monitor the entrance effectively.\n\n\n**2. Facility Maintenance (00:44:58):**\n\n* **Lighting:** The lighting is extremely poor. It's likely insufficient for safe operations and makes it difficult to assess details. This is a major maintenance issue.\n* **Flooring:** The flooring shows considerable wear and tear with scuffs and dirt buildup suggesting a lack of regular cleaning and maintenance.\n* **Chair:** The single chair appears old and worn. It shows damage to the upholstery and a generally neglected appearance, potentially a sign of deferred maintenance.\n* **Desk & Table:** The desk appears weathered and dusty, contributing to the overall impression of disrepair.\n\n\n**3. Cleaning & Housekeeping (00:44:58):**\n\n* **Extremely Dirty:** The entire scene is remarkably dirty. Dust, debris, and spills are evident on the floor, desk, and table.\n* **Clutter:** There is a noticeable amount of clutter, including a discarded item (possibly a piece of paper) near the chair, contributing to a disorganized appearance.\n* **Lack of Organization:**  The space lacks any discernible organization.\n* **Hygiene:** The overall dirtiness suggests a breakdown in hygiene standards – potential for bacterial growth and contamination.\n\n\n\n**4. Safety Issues (00:44:58):**\n\n* **Trip Hazard:** The clutter and uneven flooring create a significant trip hazard.\n* **Obstruction:** The chair is a significant obstruction, potentially creating a hazard.\n* **Fire Hazard:** While not directly visible, the dusty environment and lack of regular cleaning increases the potential for a fire hazard if flammable materials are present.\n* **Emergency Exit:** The position of the door and the surrounding clutter obscures the visibility of the emergency exit.\n\n\n**5. Compliance (00:44:58):**\n\n* **Missing Safety Equipment:** There are no visible safety equipment such as a fire extinguisher, first-aid kit, or emergency contact list. This is a critical non-compliance issue.\n* **Lack of Signage:** There’s no readily apparent signage regarding safety procedures, emergency exits, or hazard warnings.\n* **Emergency Lighting:**  There is no visible emergency lighting. This is a serious deficiency given the poor ambient lighting. \n\n\n**Recommendations:**\n\n* **Immediate Action:** Secure the door immediately to prevent unauthorized access.\n* **Lighting Upgrade:** Prioritize upgrading the lighting system to a sufficient level for safe operation and visibility.\n* **Deep Cleaning:** Conduct a thorough deep cleaning of the entire space, addressing dust, debris, and spills.\n* **Maintenance Schedule:** Implement a regular maintenance schedule for the facility, including floor care, furniture inspection, and equipment checks.\n* **Safety Equipment Provision:** Immediately install and ensure the accessibility of fire extinguishers, first-aid kits, and emergency contact information.\n* **Signage Installation:** Install clear safety signage, including emergency exit directions and hazard warnings. \n* **Security System Installation:** Deploy a visible security camera system to monitor the space.\n\n\n\n---\n\nDo you want me to focus on a specific aspect of this analysis or generate a prioritized list of corrective actions?",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-10T17:44:57.894Z",
+        "duration": "10.3s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 1,
+      "completedPoints": 1,
+      "passedChecks": 7,
+      "failedChecks": 0,
+      "incidentsCreated": 0,
+      "duration": "10.3s"
+    },
+    "createdAt": "2026-02-10T17:45:07.934Z",
+    "updatedAt": "2026-02-10T17:45:07.934Z"
+  },
+  {
+    "id": "exec-da9f8659-8009-4fb8-89ba-3bc28d6aa691",
+    "scheduleId": "sched-0745597685",
+    "routeId": "754f61f2-bdf9-4f4b-9c70-705eec8e9ea5",
+    "startTime": "2026-02-10T17:46:54.745Z",
+    "endTime": "2026-02-10T17:46:56.936Z",
+    "status": "completed",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "snapshotUrl": "/api/snapshots/exec-exec-da9f8659-8009-4fb8-89ba-3bc28d6aa691-point1-1770745614746.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-da9f8659-8009-4fb8-89ba-3bc28d6aa691-point1-1770745614746.jpg",
+        "checklistVerification": null,
+        "aiAnalysis": null,
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-10T17:46:55.039Z",
+        "duration": "0.3s"
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "locationName": "Parking Lot",
+        "snapshotUrl": "/api/snapshots/exec-exec-da9f8659-8009-4fb8-89ba-3bc28d6aa691-point2-1770745615541.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-da9f8659-8009-4fb8-89ba-3bc28d6aa691-point2-1770745615541.jpg",
+        "checklistVerification": null,
+        "aiAnalysis": null,
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-10T17:46:55.945Z",
+        "duration": "0.4s"
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-004",
+        "locationName": "Office Area",
+        "snapshotUrl": "/api/snapshots/exec-exec-da9f8659-8009-4fb8-89ba-3bc28d6aa691-point3-1770745616445.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-da9f8659-8009-4fb8-89ba-3bc28d6aa691-point3-1770745616445.jpg",
+        "checklistVerification": null,
+        "aiAnalysis": null,
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-10T17:46:56.936Z",
+        "duration": "0.5s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 3,
+      "completedPoints": 3,
+      "passedChecks": 0,
+      "failedChecks": 0,
+      "incidentsCreated": 0,
+      "duration": "2.2s"
+    },
+    "createdAt": "2026-02-10T17:46:56.937Z",
+    "updatedAt": "2026-02-10T17:46:56.937Z"
+  },
+  {
+    "id": "exec-600c9289-bc2c-4a2b-a06c-d2984c38796c",
+    "scheduleId": "sched-1080258947",
+    "routeId": "754f61f2-bdf9-4f4b-9c70-705eec8e9ea5",
+    "startTime": "2026-02-14T14:44:31.102Z",
+    "endTime": "2026-02-14T14:44:34.223Z",
+    "status": "completed",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "snapshotUrl": "/api/snapshots/exec-exec-600c9289-bc2c-4a2b-a06c-d2984c38796c-point1-1771080271103.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-600c9289-bc2c-4a2b-a06c-d2984c38796c-point1-1771080271103.jpg",
+        "checklistVerification": null,
+        "aiAnalysis": null,
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-14T14:44:31.733Z",
+        "duration": "0.6s"
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "locationName": "Parking Lot",
+        "snapshotUrl": "/api/snapshots/exec-exec-600c9289-bc2c-4a2b-a06c-d2984c38796c-point2-1771080272234.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-600c9289-bc2c-4a2b-a06c-d2984c38796c-point2-1771080272234.jpg",
+        "checklistVerification": null,
+        "aiAnalysis": null,
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-14T14:44:33.163Z",
+        "duration": "0.9s"
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-004",
+        "locationName": "Office Area",
+        "snapshotUrl": "/api/snapshots/exec-exec-600c9289-bc2c-4a2b-a06c-d2984c38796c-point3-1771080273665.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-600c9289-bc2c-4a2b-a06c-d2984c38796c-point3-1771080273665.jpg",
+        "checklistVerification": null,
+        "aiAnalysis": null,
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-14T14:44:34.223Z",
+        "duration": "0.6s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 3,
+      "completedPoints": 3,
+      "passedChecks": 0,
+      "failedChecks": 0,
+      "incidentsCreated": 0,
+      "duration": "3.1s"
+    },
+    "createdAt": "2026-02-14T14:44:34.224Z",
+    "updatedAt": "2026-02-14T14:44:34.224Z"
+  },
+  {
+    "id": "exec-6fca6b67-bf05-4f4c-ac34-f205a71f13e0",
+    "scheduleId": "sched-1080292327",
+    "routeId": "25c1a798-2395-409e-8adf-b4feddd7eecd",
+    "startTime": "2026-02-14T14:44:55.514Z",
+    "endTime": "2026-02-14T14:45:01.788Z",
+    "status": "completed",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-002",
+        "locationName": "Parking Lot",
+        "snapshotUrl": "/api/snapshots/exec-exec-6fca6b67-bf05-4f4c-ac34-f205a71f13e0-point1-1771080295515.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-6fca6b67-bf05-4f4c-ac34-f205a71f13e0-point1-1771080295515.jpg",
+        "checklistVerification": null,
+        "aiAnalysis": "Error: fetch failed",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-14T14:44:56.247Z",
+        "duration": "1.0s"
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "snapshotUrl": "/api/snapshots/exec-exec-6fca6b67-bf05-4f4c-ac34-f205a71f13e0-point2-1771080297054.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-6fca6b67-bf05-4f4c-ac34-f205a71f13e0-point2-1771080297054.jpg",
+        "checklistVerification": null,
+        "aiAnalysis": "Error: fetch failed",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-14T14:44:57.557Z",
+        "duration": "0.6s"
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "locationName": "Back Exit",
+        "snapshotUrl": "/api/snapshots/exec-exec-6fca6b67-bf05-4f4c-ac34-f205a71f13e0-point3-1771080298119.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-6fca6b67-bf05-4f4c-ac34-f205a71f13e0-point3-1771080298119.jpg",
+        "checklistVerification": null,
+        "aiAnalysis": "Error: fetch failed",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-14T14:45:00.018Z",
+        "duration": "2.0s"
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "locationName": "Office Area",
+        "snapshotUrl": "/api/snapshots/exec-exec-6fca6b67-bf05-4f4c-ac34-f205a71f13e0-point4-1771080300588.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-6fca6b67-bf05-4f4c-ac34-f205a71f13e0-point4-1771080300588.jpg",
+        "checklistVerification": null,
+        "aiAnalysis": "Error: fetch failed",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-14T14:45:01.721Z",
+        "duration": "1.2s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 4,
+      "completedPoints": 4,
+      "passedChecks": 0,
+      "failedChecks": 0,
+      "incidentsCreated": 0,
+      "duration": "6.3s"
+    },
+    "createdAt": "2026-02-14T14:45:01.791Z",
+    "updatedAt": "2026-02-14T14:45:01.791Z"
+  },
+  {
+    "id": "exec-ba43e4bb-095d-41f1-9355-a36b293be2af",
+    "scheduleId": "sched-1219318604",
+    "routeId": "25c1a798-2395-409e-8adf-b4feddd7eecd",
+    "startTime": "2026-02-16T05:22:02.145Z",
+    "endTime": "2026-02-16T05:22:41.472Z",
+    "status": "partial",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-002",
+        "locationName": "Parking Lot",
+        "snapshotUrl": "/api/snapshots/exec-exec-ba43e4bb-095d-41f1-9355-a36b293be2af-point1-1771219322146.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-ba43e4bb-095d-41f1-9355-a36b293be2af-point1-1771219322146.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_2",
+          "checklistName": "Patroli Malam - Parking Lot",
+          "items": [
+            {
+              "checklistItemId": 8,
+              "checklistItem": "Verify main entrance door is fully closed and the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 9,
+              "checklistItem": "Confirm a fire extinguisher is visible near the workspace and the pressure gauge is within the green zone",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 10,
+              "checklistItem": "Check the floor in the doorway is clear of debris and obstructions",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 11,
+              "checklistItem": "Inspect the workbench for excessive tool clutter and ensure it’s not obstructing walkways",
+              "category": "housekeeping",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 12,
+              "checklistItem": "Verify the emergency exit sign is illuminated and unobstructed",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 13,
+              "checklistItem": "Confirm no tools or equipment are blocking the emergency exit pathway",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 14,
+              "checklistItem": "Observe if any equipment creates a visible trip hazard in the immediate area",
+              "category": "safety_hazards",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 7,
+          "failedChecks": 0,
+          "overallStatus": "pass"
+        },
+        "aiAnalysis": "Okay, here’s a detailed assessment of the security camera image taken on Monday, February 16, 2026, at 05:22:02 UTC+0, based on the visual information available:\n\n**Overall Impression:** The image depicts a relatively empty corridor in what appears to be a commercial or institutional building.  There are some immediate concerns regarding maintenance and potential safety issues.\n\n**1. Security Concerns (02:16):**\n\n* **Lack of Visible Security Personnel:** There is no indication of any security personnel in the frame. This is a significant concern, especially given the time (early morning) and the potential for unauthorized access.\n* **Potential Vulnerability:** The corridor is largely unmonitored. The camera itself offers some surveillance, but there isn’t a human presence to respond to any incidents.\n* **Door Condition:** The door in the foreground is slightly ajar. While not immediately alarming, this raises questions about access control procedures and whether the door is properly secured. It should be inspected to ensure it’s functioning correctly and that the locking mechanism is reliable.\n* **No Obvious Threats:** There's no visible evidence of forced entry, suspicious individuals, or any immediate threats in the frame, but the lack of observation is the primary security concern.\n\n\n**2. Facility Maintenance (02:16):**\n\n* **Floor Condition:** The floor is generally clean but shows noticeable wear and tear, especially around the edges of the tiles. There are some dark marks and staining, suggesting potential issues with floor maintenance or spills.\n* **Lighting:** The lighting is adequate but could be improved. It’s somewhat dim, which could contribute to a feeling of unease and potentially obscure details.\n* **Door Hardware:** The door handle and locking mechanism look old and potentially worn.  Maintenance should inspect the hinges and locking mechanism for smooth operation and signs of corrosion.\n* **Wall Condition:** There are visible marks and blemishes on the walls, indicating a need for repainting or wall repair.\n\n\n**3. Cleaning & Housekeeping (02:16):**\n\n* **Moderate Cleanliness:** The corridor is mostly clean, but there’s a noticeable accumulation of dust on the floor, especially along the edges.\n* **Clutter:**  A small, dark object (possibly a wastebasket or debris) is on the floor near the door. This needs to be removed promptly.\n* **Organization:** The corridor is generally organized, with no obvious obstructions.\n\n\n**4. Safety Issues (02:16):**\n\n* **Trip Hazard:** The floor’s worn tiles and the small object on the floor present a potential trip hazard.  Maintenance needs to address the floor’s condition immediately.\n* **Emergency Exit Accessibility:** The image doesn’t clearly show the emergency exit, but it's important to verify that it’s unobstructed and clearly marked.  The ajar door could be a potential obstruction.\n* **Fire Hazard:** No immediate fire hazards are apparent, but the dim lighting could make it harder to identify potential risks.\n\n**5. Compliance (02:16):**\n\n* **Signage:** It's difficult to discern the specific signage from this distance. However, it’s crucial to confirm that all required safety signs (fire exits, emergency procedures, etc.) are clearly visible and compliant with regulations.\n* **Emergency Lighting:** The image does not show any emergency lighting, so a check should be made to ensure it’s installed and functioning correctly.\n* **Safety Equipment:** The picture does not show any easily visible safety equipment like fire extinguishers or first aid kits. These should be checked to ensure they are readily accessible and in working order.\n\n\n**Recommendations:**\n\n* **Security Review:** Conduct a thorough security assessment, including reviewing access control procedures and considering installing additional surveillance cameras.\n* **Maintenance Inspection:** Schedule a comprehensive maintenance inspection to address floor wear, lighting issues, and door hardware.\n* **Cleaning Protocol:** Implement a regular cleaning schedule to maintain cleanliness and prevent clutter.\n* **Safety Check:** Verify emergency exit accessibility, lighting, and the availability of safety equipment.\n\n---\n\nDo you want me to focus on a specific aspect of the image, or would you like me to generate a prioritized list of actions based on my assessment?",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-16T05:22:03.046Z",
+        "duration": "11.4s"
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "snapshotUrl": "/api/snapshots/exec-exec-ba43e4bb-095d-41f1-9355-a36b293be2af-point2-1771219334067.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-ba43e4bb-095d-41f1-9355-a36b293be2af-point2-1771219334067.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_1",
+          "checklistName": "Patroli Malam - Main Entrance",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Verify main entrance door is ajar and confirm the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Check for a visible fire extinguisher mounted on the wall, noting its presence and condition",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 3,
+              "checklistItem": "Inspect the floor for visible debris, obstructions, or trip hazards",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 4,
+              "checklistItem": "Confirm the lighting is dim and assess the overall visibility within the space",
+              "category": "lighting",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 5,
+              "checklistItem": "Check for a visible, operational emergency exit sign and assess its illumination",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 6,
+              "checklistItem": "Observe the accumulation of cardboard and other combustibles; note any potential fire hazard",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 7,
+              "checklistItem": "Visually inspect the metal rack in the background for signs of rust, damage, or instability",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 7,
+          "failedChecks": 0,
+          "overallStatus": "pass"
+        },
+        "aiAnalysis": "Okay, here’s a detailed assessment of the security camera image, considering the context of Monday, February 16, 2026, 05:22:13 UTC+0:\n\n**Overall Impression:** The image depicts a relatively unremarkable office space with some areas requiring attention regarding maintenance, cleanliness, and safety. The lighting is somewhat dim, which reduces visibility.\n\n**1. Security Concerns (02-16-2026):**\n\n* **Lack of Obvious Security Features:** The image lacks visible security cameras or alarm systems, which is immediately concerning. There’s no indication of access control measures like keycard readers or security personnel in sight.\n* **Potential Vulnerability:** Without visible security measures, the space is potentially vulnerable to unauthorized access.  The absence of security personnel suggests a risk of theft or intrusion.\n* **Limited Visibility:** The dim lighting makes it difficult to assess potential threats or observe activity clearly.\n\n**2. Facility Maintenance (02-16-2026):**\n\n* **General Condition:** The floor appears to be relatively clean, but there are signs of wear and tear – slight scuffs and marks.\n* **Equipment Condition:** A computer desk has a computer on it, and an office chair is present. The overall equipment looks somewhat dated and used.  The condition isn’t immediately alarming, but maintenance checks are warranted.\n* **Infrastructure Issues:** There are no immediately obvious infrastructure issues (e.g., water damage, exposed wiring) visible in this specific frame. However, a deeper inspection would be needed to verify the condition of the building's overall infrastructure.\n\n\n**3. Cleaning & Housekeeping (02-16-2026):**\n\n* **Cleanliness:** The floor is generally clean, but there are a few small scattered items.\n* **Clutter:** There’s a small stack of papers on the desk and a discarded cardboard box in the corner, indicating a lack of immediate organization.\n* **Organization:** The overall organization could be improved.  A more systematic approach to waste disposal and workspace tidiness is needed.\n* **Hygiene:** No immediate hygiene concerns are apparent from the image, but regular cleaning schedules and protocols should be in place.\n\n\n**4. Safety Issues (02-16-2026):**\n\n* **Fire Hazards:** No obvious fire hazards are visible in this frame (e.g., flammable materials, overloaded outlets).\n* **Obstructions:** The cardboard box partially obstructs a view – a more thorough check should be done to ensure no items are blocking emergency exits or fire extinguishers.\n* **Emergency Exit Accessibility:** The image doesn’t show the location or accessibility of emergency exits. It’s critical to verify that exits are clear and easily accessible at all times. \n* **Trip Hazards:** The slightly uneven flooring and scattered papers could potentially create a trip hazard.\n\n\n**5. Compliance (02-16-2026):**\n\n* **Safety Equipment Visibility:** No readily visible safety equipment (fire extinguisher, first aid kit) is present in the frame. Their location and accessibility need to be confirmed.\n* **Signage:** The image doesn't reveal any safety signage (e.g., evacuation routes, hazard warnings).\n* **Emergency Lighting:** No emergency lighting is visible.  The building’s emergency lighting system needs to be checked to ensure it’s functioning correctly.\n\n---\n\n**Disclaimer:** This assessment is based solely on a single image. A full, comprehensive safety and security audit would require a physical inspection of the entire facility.  The observation made is at the current time of 05:22:13 UTC+0.",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-16T05:22:14.894Z",
+        "duration": "10.0s"
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "locationName": "Back Exit",
+        "status": "failed",
+        "error": "Snapshot capture failed: FFmpeg exited with code 8",
+        "timestamp": "2026-02-16T05:22:29.679Z"
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "locationName": "Office Area",
+        "snapshotUrl": "/api/snapshots/exec-exec-ba43e4bb-095d-41f1-9355-a36b293be2af-point4-1771219350179.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-ba43e4bb-095d-41f1-9355-a36b293be2af-point4-1771219350179.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_4",
+          "checklistName": "Patroli Malam - Office Area",
+          "items": [
+            {
+              "checklistItemId": 22,
+              "checklistItem": "Verify main entrance door is unlocked and a functioning lock is present",
+              "category": "access_control",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 23,
+              "checklistItem": "Confirm fire extinguisher is visible on the wall, and the pin is intact",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 24,
+              "checklistItem": "Check for piles of cleaning supplies exceeding 12 inches in height on shelving units",
+              "category": "housekeeping",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 25,
+              "checklistItem": "Inspect flooring for gaps or displaced tiles greater than 1 inch in diameter",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 26,
+              "checklistItem": "Verify there are no obstructions blocking the emergency exit door",
+              "category": "emergency_exits",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 27,
+              "checklistItem": "Check for visible solvent containers; confirm secondary containment is present",
+              "category": "fire_safety",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 28,
+              "checklistItem": "Confirm shelving units are stable and not leaning significantly",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 7,
+          "failedChecks": 0,
+          "overallStatus": "pass"
+        },
+        "aiAnalysis": "Okay, here’s a detailed assessment of the security camera image, considering the provided time context (Monday, February 16, 2026, 05:22:30 UTC+0).\n\n**Overall Impression:** The image depicts a relatively unremarkable, possibly institutional or commercial space – likely an office or lobby area. While not immediately alarming, several issues warrant attention regarding maintenance, safety, and potential security vulnerabilities.\n\n**1. Security Concerns (02:22:30):**\n\n*   **Limited Visibility:** The primary security concern is the significant lack of visibility in several areas. The camera angle is somewhat restricted, and there are areas obscured by furniture and objects. This makes it difficult to monitor movement and identify potential threats.\n*   **Unclear Entrance:**  The entrance is partially blocked by what appears to be a large storage unit or shelving unit. This raises concerns about unauthorized access and restricts the view of anyone approaching.\n*   **No Obvious Security Personnel:** There’s no visible security personnel in the frame, which is typical for low-traffic times but raises a question about security protocols if activity increases.\n*   **Potential Blind Spots:** The furniture arrangement creates several potential blind spots where someone could conceal themselves or operate unnoticed.\n\n**2. Facility Maintenance (02:22:30):**\n\n*   **Wear and Tear:** The flooring shows signs of wear and tear, with some discoloration and unevenness. This suggests a need for regular cleaning and potentially more significant repairs.\n*   **Equipment Condition:** The image doesn’t clearly show any equipment. However, the general state of the room indicates a need for periodic maintenance of all fixtures and systems.\n*   **Shelving Unit Condition:** The shelving unit blocking the entrance appears old and potentially unstable. It needs to be inspected for structural integrity and could be a tripping hazard.\n\n\n\n**3. Cleaning & Housekeeping (02:22:30):**\n\n*   **Moderate Cleanliness:** The floor appears generally clean, but there is noticeable dust and debris scattered around, particularly under the furniture.\n*   **Clutter:** The area is cluttered with boxes and storage units, creating an obstructed view and contributing to the overall impression of disorganization.  A more organized storage system would significantly improve visibility.\n*   **Hygiene:** While the floor is relatively clean, there's a lack of visible cleaning supplies, which raises concerns about overall hygiene standards.\n\n\n**4. Safety Issues (02:22:30):**\n\n*   **Trip Hazards:** The uneven flooring, combined with the scattered debris, presents a potential trip hazard.\n*   **Obstructions:** The shelving unit significantly obstructs the entrance, impeding easy access and potentially creating a barrier in an emergency.\n*   **Emergency Exit Accessibility:** The obstructed entrance makes it difficult to assess the accessibility of emergency exits. It's crucial to verify that the route to any exits is clear and unobstructed.\n*   **No Visible Fire Safety Equipment:** There are no visible fire extinguishers or fire alarms. The absence of these essential safety devices is a significant concern.\n\n\n**5. Compliance (02:22:30):**\n\n*   **Signage:** There is a small sign near the camera, but its content is not visible. Proper emergency signage (exit routes, fire safety information) should be clearly displayed and easily visible.\n*   **Emergency Lighting:** There are no visible emergency lights, which is a critical safety requirement for spaces requiring this level of illumination.\n*   **Safety Equipment Visibility:** The lack of readily visible fire extinguishers and alarms represents a compliance failure.\n\n\n\n**Recommendations:**\n\n*   **Immediate Action:** Prioritize clearing the obstruction blocking the entrance.\n*   **Maintenance:** Schedule a thorough inspection and maintenance of the flooring and shelving unit.\n*   **Safety Inspection:** Conduct a full safety inspection, including a check for emergency lighting, fire safety equipment, and clear emergency exit routes.\n*   **Cleaning Protocol:** Implement a more rigorous cleaning protocol to maintain cleanliness and reduce clutter.\n*   **Security Review:** Evaluate security protocols and consider increasing visibility with strategic camera placement.\n\n---\n\nDo you want me to focus on a specific aspect of this assessment, such as prioritizing the recommendations or delving deeper into a particular issue (e.g., the shelving unit's structural integrity)?",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-16T05:22:31.057Z",
+        "duration": "11.3s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 4,
+      "completedPoints": 3,
+      "passedChecks": 21,
+      "failedChecks": 0,
+      "incidentsCreated": 0,
+      "duration": "39.3s"
+    },
+    "createdAt": "2026-02-16T05:22:41.474Z",
+    "updatedAt": "2026-02-16T05:22:41.474Z"
+  },
+  {
+    "id": "exec-59dc6b96-dcc3-49c4-a932-f1692e42b06a",
+    "scheduleId": "sched-1220077809",
+    "routeId": "25c1a798-2395-409e-8adf-b4feddd7eecd",
+    "startTime": "2026-02-16T05:34:42.412Z",
+    "endTime": "2026-02-16T05:35:22.161Z",
+    "status": "partial",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-002",
+        "locationName": "Parking Lot",
+        "snapshotUrl": "/api/snapshots/exec-exec-59dc6b96-dcc3-49c4-a932-f1692e42b06a-point1-1771220082412.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-59dc6b96-dcc3-49c4-a932-f1692e42b06a-point1-1771220082412.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_2",
+          "checklistName": "Patroli Malam - Parking Lot",
+          "items": [
+            {
+              "checklistItemId": 8,
+              "checklistItem": "Verify main entrance door is fully closed and the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 9,
+              "checklistItem": "Confirm a fire extinguisher is visible near the workspace and the pressure gauge is within the green zone",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 10,
+              "checklistItem": "Check the floor in the doorway is clear of debris and obstructions",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 11,
+              "checklistItem": "Inspect the workbench for excessive tool clutter and ensure it’s not obstructing walkways",
+              "category": "housekeeping",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 12,
+              "checklistItem": "Verify the emergency exit sign is illuminated and unobstructed",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 13,
+              "checklistItem": "Confirm no tools or equipment are blocking the emergency exit pathway",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 14,
+              "checklistItem": "Observe if any equipment creates a visible trip hazard in the immediate area",
+              "category": "safety_hazards",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 7,
+          "failedChecks": 0,
+          "overallStatus": "pass"
+        },
+        "aiAnalysis": "Okay, here’s a detailed assessment of the security camera image, as of Monday, February 16, 2026, 05:34:42 UTC+0:\n\n**Overall Impression:** The scene appears to be a relatively basic, potentially institutional or commercial space. There are immediate concerns regarding maintenance, cleanliness, and potential safety issues.\n\n**1. Security Concerns (02:16):**\n\n*   **Lack of Visible Security Personnel:** There is no immediate visual indication of security personnel present in the image. This is a significant concern – without a visible presence, the deterrent effect of security measures is diminished.\n*   **Potential Access Points:** The image shows a door. The locking mechanism appears standard but its security level isn't immediately apparent. Checking the door's locking mechanism, type and condition is important.\n*   **General Observation:** The overall impression is one of a space that isn't actively monitored. This could create vulnerabilities.\n\n**2. Facility Maintenance (02:16):**\n\n*   **Flooring:** The floor shows significant wear and tear with noticeable scuffs and discoloration. This suggests a lack of regular floor maintenance and potentially a compromised surface.\n*   **Lighting:** The lighting is bright, but the bulb itself appears worn and could benefit from replacement. The fixture itself seems basic and lacks advanced features.\n*   **Walls:** The walls appear clean, but a close inspection is needed to assess for damage, peeling paint, or other signs of deterioration.\n*   **Equipment:** The image does not show any equipment, however, if there were equipment present, it's important to assess if it is properly maintained and in good working order.\n\n\n**3. Cleaning & Housekeeping (02:16):**\n\n*   **Dust & Dirt:** There is noticeable dust accumulation on surfaces, especially on the floor and potentially on the walls. \n*   **Clutter:** The space appears generally tidy, but there's a small amount of clutter, specifically near the door.  A more rigorous cleaning schedule should address this.\n*   **Hygiene:** Without a visible cleaning crew or supplies, it’s difficult to assess the hygiene standards definitively, but the dust suggests a need for more frequent cleaning.\n\n**4. Safety Issues (02:16):**\n\n*   **Trip Hazards:** The scuffed and worn floor presents a potential trip hazard, particularly for those navigating the space. \n*   **Obstructions:** The door itself, when open, could create a momentary obstruction. \n*   **Emergency Exits:** The image does not clearly show any emergency exit signage. Signage must be clearly visible and strategically placed, and emergency exits should be unobstructed.\n*   **Fire Hazards:** There is no visible fire equipment in the image, it's important to verify there is appropriate fire suppression and alarm systems in place.\n\n**5. Compliance (02:16):**\n\n*   **Safety Equipment Visibility:** No visible fire extinguishers or other emergency safety equipment. This is a critical omission.\n*   **Signage:** The only sign visible is a generic one, not related to safety. There is a lack of clear signage related to emergency procedures, evacuation routes, and hazard warnings.\n*   **Emergency Lighting:** No emergency lighting visible in the image. It's crucial that emergency lighting is functional and regularly tested.\n\n\n**Recommendations:**\n\n*   **Immediate Action:** Conduct a thorough safety inspection, prioritizing trip hazard remediation, emergency exit visibility, and fire safety equipment.\n*   **Maintenance Schedule:** Implement a regular maintenance schedule for flooring, lighting, and general upkeep.\n*   **Signage Installation:** Install clear and visible safety signage, including emergency evacuation routes and hazard warnings.\n*   **Security Review:** Assess the security protocol and potentially implement measures like security personnel or access control systems.\n*   **Cleaning Protocol:** Establish a consistent cleaning protocol to address dust and clutter.\n\n---\n\nDo you want me to delve deeper into a specific aspect of this analysis, such as assessing the door lock or suggesting specific signage content?",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-16T05:34:43.053Z",
+        "duration": "10.7s"
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "snapshotUrl": "/api/snapshots/exec-exec-59dc6b96-dcc3-49c4-a932-f1692e42b06a-point2-1771220093597.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-59dc6b96-dcc3-49c4-a932-f1692e42b06a-point2-1771220093597.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_1",
+          "checklistName": "Patroli Malam - Main Entrance",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Verify main entrance door is ajar and confirm the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item not mentioned in AI analysis - requires manual verification"
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Check for a visible fire extinguisher mounted on the wall, noting its presence and condition",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 3,
+              "checklistItem": "Inspect the floor for visible debris, obstructions, or trip hazards",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 4,
+              "checklistItem": "Confirm the lighting is dim and assess the overall visibility within the space",
+              "category": "lighting",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 5,
+              "checklistItem": "Check for a visible, operational emergency exit sign and assess its illumination",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 6,
+              "checklistItem": "Observe the accumulation of cardboard and other combustibles; note any potential fire hazard",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 7,
+              "checklistItem": "Visually inspect the metal rack in the background for signs of rust, damage, or instability",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 6,
+          "failedChecks": 1,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Okay, here’s a detailed analysis of the security camera image, considering the provided context (Monday, February 16, 2026, 05:34:53 UTC+0):\n\n**Overall Impression:** The image depicts a somewhat neglected and potentially unsafe environment. While not immediately alarming, several issues warrant attention.\n\n**1. Security Concerns (02-16-2026):**\n\n* **Lack of Obvious Surveillance:** There’s a single security camera visible in the frame, mounted high. It’s difficult to assess its field of view or functionality without knowing its specifications. However, the apparent lack of other cameras suggests a potential security gap.\n* **Potential for Unauthorized Access:** The open door and lack of obvious access control measures (lock, badge reader) presents a potential vulnerability. While a morning scene, unauthorized entry could still be possible.\n* **No Clear Presence of Security Personnel:** The image doesn't indicate the presence of security personnel, adding to the impression of a potentially vulnerable environment.\n\n\n\n**2. Facility Maintenance (02-16-2026):**\n\n* **General Condition:** The building appears old and potentially poorly maintained. The floor has visible wear and tear, suggesting a lack of regular cleaning and maintenance.\n* **Equipment Condition:** The computer and monitor look somewhat outdated. While functional, they might benefit from an upgrade for modern security monitoring software. The cable management is poor, potentially leading to future problems.\n* **Infrastructure Issues:** It's difficult to assess the larger infrastructure from this single frame. However, the overall look suggests that regular inspections and maintenance of the building's systems are lacking.\n\n\n\n**3. Cleaning & Housekeeping (02-16-2026):**\n\n* **Cleanliness:** The scene is notably dirty. There’s dust on the surfaces, the floor shows dirt and grime, and the monitor has dust on it.\n* **Clutter:** There’s considerable clutter – papers, boxes, and various items scattered around the room. This contributes to the feeling of disorganization.\n* **Organization:** The room lacks a clear organizational structure. Items are piled haphazardly, impeding movement and making it difficult to find things. \n* **Hygiene:** The overall condition raises hygiene concerns. Dust and dirt could harbor bacteria and pose a health risk.\n\n\n**4. Safety Issues (02-16-2026):**\n\n* **Fire Hazards:** There's a cardboard box near the corner, which could be a fire hazard if flammable materials are stored within it.\n* **Obstructions:** The clutter blocks potential escape routes and could create trip hazards. \n* **Emergency Exit Accessibility:** It’s difficult to assess the accessibility of emergency exits from this angle. The clutter near the door could impede access if needed.\n* **Trip Hazards:** The uneven floor, combined with clutter, presents significant trip hazards.\n\n\n\n**5. Compliance (02-16-2026):**\n\n* **Visibility of Safety Equipment:** It’s difficult to identify whether safety equipment (fire extinguisher, first aid kit) is readily accessible and visible.  A quick inspection should be conducted.\n* **Proper Signage:**  There is no readily visible signage regarding safety procedures, evacuation routes, or emergency contact information.\n* **Emergency Lighting:** It’s impossible to assess the availability or functionality of emergency lighting from this image. A manual inspection is crucial.\n\n**Recommendations (Based on this Image):**\n\n* **Immediate Action:** Conduct a thorough safety inspection, focusing on fire hazards and trip risks.\n* **Cleaning & Organization:** Implement a regular cleaning schedule and establish a system for managing clutter.\n* **Security Assessment:** Evaluate the effectiveness of the existing security camera and consider adding additional surveillance points.\n* **Maintenance Check:** Schedule a full inspection of the building’s infrastructure and equipment.\n* **Signage & Emergency Preparedness:** Install clear safety signage and ensure emergency lighting and equipment are readily accessible and functioning properly. \n\n---\n\nDo you want me to focus on a particular aspect of the image, such as a specific hazard, or perhaps provide a more detailed list of recommendations?",
+        "status": "completed",
+        "incidentsCreated": 1,
+        "timestamp": "2026-02-16T05:34:54.719Z",
+        "duration": "11.2s"
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "locationName": "Back Exit",
+        "status": "failed",
+        "error": "Snapshot capture failed: FFmpeg exited with code 8",
+        "timestamp": "2026-02-16T05:35:10.637Z"
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "locationName": "Office Area",
+        "snapshotUrl": "/api/snapshots/exec-exec-59dc6b96-dcc3-49c4-a932-f1692e42b06a-point4-1771220111139.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-59dc6b96-dcc3-49c4-a932-f1692e42b06a-point4-1771220111139.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_4",
+          "checklistName": "Patroli Malam - Office Area",
+          "items": [
+            {
+              "checklistItemId": 22,
+              "checklistItem": "Verify main entrance door is unlocked and a functioning lock is present",
+              "category": "access_control",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 23,
+              "checklistItem": "Confirm fire extinguisher is visible on the wall, and the pin is intact",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 24,
+              "checklistItem": "Check for piles of cleaning supplies exceeding 12 inches in height on shelving units",
+              "category": "housekeeping",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 25,
+              "checklistItem": "Inspect flooring for gaps or displaced tiles greater than 1 inch in diameter",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 26,
+              "checklistItem": "Verify there are no obstructions blocking the emergency exit door",
+              "category": "emergency_exits",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 27,
+              "checklistItem": "Check for visible solvent containers; confirm secondary containment is present",
+              "category": "fire_safety",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            },
+            {
+              "checklistItemId": 28,
+              "checklistItem": "Confirm shelving units are stable and not leaning significantly",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "pass",
+              "aiReasoning": "Item verified in AI analysis"
+            }
+          ],
+          "passedChecks": 7,
+          "failedChecks": 0,
+          "overallStatus": "pass"
+        },
+        "aiAnalysis": "Okay, here’s a detailed assessment of the security camera image, considering the provided context (Monday, February 16, 2026, 05:35:10 UTC+0):\n\n**Overall Impression:** The image presents a somewhat neglected retail or commercial space, particularly in terms of maintenance and cleanliness. There are several immediate concerns that warrant attention.\n\n**1. Security Concerns (02:16):**\n\n* **Lack of Visible Security Personnel:** The image shows no obvious security guards or staff actively monitoring the area. This raises a significant concern, especially given the early morning hour.\n* **Potential for Unauthorized Access:** The open front doors and lack of immediate staff presence could create an opportunity for unauthorized entry.  It’s crucial to verify that these doors are secured and regularly monitored.\n* **Limited Visibility:**  The camera angle offers a limited view of the entrance and immediate surrounding area.  A wider camera angle would be beneficial for better observation.\n* **No Visible Security Technology:** There are no visible security cameras or access control systems beyond what's currently present (the camera itself).\n\n\n**2. Facility Maintenance (02:16):**\n\n* **Flooring Issues:**  There are noticeable scuffs and dirt buildup on the flooring, particularly around the doors and potentially high-traffic areas. This indicates a lack of regular floor cleaning and maintenance.\n* **Door Condition:** The doors appear relatively standard but could benefit from a thorough cleaning and lubrication to ensure smooth operation and prevent damage.\n* **Lighting:**  The lighting appears adequate, but the overall brightness could be improved.  The lighting fixtures themselves don't appear to be particularly modern or well-maintained.\n* **General Wear & Tear:** The space appears to have been in use for a while, with some signs of wear and tear evident on the walls and fixtures.\n\n\n**3. Cleaning & Housekeeping (02:16):**\n\n* **Significant Dirt & Grime:** The most prominent issue is the accumulation of dirt, dust, and grime on the floors, walls, and potentially fixtures.  This suggests a lack of a consistent cleaning schedule.\n* **Clutter:**  There’s a small stack of what appears to be promotional material leaning against the wall near the entrance. While not overly obstructive, it contributes to a sense of disorganization.\n* **Lack of Cleanliness:**  The overall impression is that the space is not regularly cleaned, affecting the aesthetic quality and potentially creating hygiene concerns.\n\n\n\n**4. Safety Issues (02:16):**\n\n* **Trip Hazard – Promotional Material:** The stack of promotional material near the entrance immediately presents a trip hazard. This needs to be addressed immediately.\n* **Obstruction of View:**  The stacks of boxes or pallets behind the entrance partially obscure the view, potentially hindering surveillance and creating a blind spot.\n* **Emergency Exit Accessibility:** While the exit is visible, it's difficult to assess its clear pathway. It is crucial to ensure the exit is always unobstructed and easily accessible. The emergency exit signs are visible, however.\n* **Potential for Slipping:** The dirty floors increase the risk of slipping, especially in the early morning when floors may be damp.\n\n\n**5. Compliance (02:16):**\n\n* **Emergency Lighting:**  Emergency exit lights are visible, but it's difficult to assess their functionality and status without a closer examination. They should be regularly tested and maintained.\n* **Signage:**  Standard safety signage (emergency exits, fire safety information) is present, but the overall visibility and clarity could be improved.\n* **Safety Equipment Visibility:** There appears to be no readily visible fire extinguisher within immediate view of the camera.\n\n\n**Recommendations (Based on the Image):**\n\n* **Immediate Action:** Remove the promotional material obstructing the entrance to eliminate the trip hazard.\n* **Cleaning Schedule Review:** Implement and enforce a regular cleaning schedule.\n* **Security Protocol Review:**  Assess security staffing levels and response protocols, particularly during early morning hours.\n* **Maintenance Inspection:** Conduct a thorough inspection of the flooring, doors, and lighting to address maintenance needs.\n* **Camera Upgrade:** Consider upgrading the camera to a wider angle for better visibility.\n* **Emergency Lighting Testing:** Ensure all emergency lighting systems are functioning correctly.\n\n---\n\nDo you want me to focus on a specific aspect of this analysis or provide further detail on a particular issue?",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-16T05:35:11.564Z",
+        "duration": "11.0s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 4,
+      "completedPoints": 3,
+      "passedChecks": 20,
+      "failedChecks": 1,
+      "incidentsCreated": 1,
+      "duration": "39.8s"
+    },
+    "createdAt": "2026-02-16T05:35:22.162Z",
+    "updatedAt": "2026-02-16T05:35:22.162Z"
+  },
+  {
+    "id": "exec-63813cca-f2a6-4474-9c67-a946afe28181",
+    "scheduleId": "sched-1334401134",
+    "routeId": "ccf873a2-b462-48b0-8918-92d37274b9ec",
+    "startTime": "2026-02-17T13:20:04.530Z",
+    "endTime": "2026-02-17T13:20:08.712Z",
+    "status": "completed",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "snapshotUrl": "/api/snapshots/exec-exec-63813cca-f2a6-4474-9c67-a946afe28181-point1-1771334404531.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-63813cca-f2a6-4474-9c67-a946afe28181-point1-1771334404531.jpg",
+        "checklistVerification": null,
+        "aiAnalysis": "Error: fetch failed",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-02-17T13:20:08.384Z",
+        "duration": "4.2s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 1,
+      "completedPoints": 1,
+      "passedChecks": 0,
+      "failedChecks": 0,
+      "incidentsCreated": 0,
+      "duration": "4.2s"
+    },
+    "createdAt": "2026-02-17T13:20:08.713Z",
+    "updatedAt": "2026-02-17T13:20:08.713Z"
+  },
+  {
+    "id": "exec-729a1b69-e48d-4755-9bb2-0ec64924007b",
+    "scheduleId": "sched-1431557532",
+    "routeId": "ccf873a2-b462-48b0-8918-92d37274b9ec",
+    "startTime": "2026-02-18T16:19:21.129Z",
+    "endTime": "2026-02-18T16:19:30.884Z",
+    "status": "partial",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "status": "failed",
+        "error": "Snapshot capture failed: FFmpeg exited with code 8",
+        "timestamp": "2026-02-18T16:19:30.883Z"
+      }
+    ],
+    "summary": {
+      "totalPoints": 1,
+      "completedPoints": 0,
+      "passedChecks": 0,
+      "failedChecks": 0,
+      "incidentsCreated": 0,
+      "duration": "9.8s"
+    },
+    "createdAt": "2026-02-18T16:19:30.886Z",
+    "updatedAt": "2026-02-18T16:19:30.886Z"
+  },
+  {
+    "id": "exec-1665a249-d704-43ad-99a0-69252d245364",
+    "scheduleId": "sched-1431610064",
+    "routeId": "ccf873a2-b462-48b0-8918-92d37274b9ec",
+    "startTime": "2026-02-18T16:20:13.499Z",
+    "endTime": "2026-02-18T16:20:31.632Z",
+    "status": "completed",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "snapshotUrl": "/api/snapshots/exec-exec-1665a249-d704-43ad-99a0-69252d245364-point1-1771431613499.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms/server/data/snapshots/exec-exec-1665a249-d704-43ad-99a0-69252d245364-point1-1771431613499.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-1334300918",
+          "checklistName": "Patrol Kebersihan",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Pastikan pintu tertutup rapat",
+              "category": "general",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item not mentioned in AI analysis - requires manual verification"
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Pastikan lantai bersih tidak ada sampah",
+              "category": "general",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item not mentioned in AI analysis - requires manual verification"
+            },
+            {
+              "checklistItemId": 3,
+              "checklistItem": "Pastikan ada kursi terlihat oleh cctv",
+              "category": "general",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item not mentioned in AI analysis - requires manual verification"
+            }
+          ],
+          "passedChecks": 0,
+          "failedChecks": 3,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Okay, here’s a detailed assessment of the security camera image, considering the provided time context of Wednesday, February 18, 2026, 16:20:12 UTC+0.\n\n**Overall Impression:** The image presents a somewhat neglected and potentially unsafe environment. While it doesn’t immediately scream a critical issue, there are several areas requiring attention. \n\n**1. Security Concerns (02:20):**\n\n*   **Lack of Obvious Security Presence:** There's no visible security personnel or cameras in the frame, raising a question about surveillance coverage.\n*   **Unsecured Cable:** A cable runs across the floor, creating a potential trip hazard and possibly a routing issue for electrical equipment. It should be properly secured or managed to prevent damage and obstructions.\n*   **Potential Unauthorized Access:** The general state of disarray, combined with the cable, could suggest an area with limited oversight and potential for unauthorized access.\n\n**2. Facility Maintenance (02:20):**\n\n*   **Equipment Condition:** The equipment (computer, monitor, etc.) appears old and worn. The monitor’s screen is dimly lit, suggesting possible display issues.\n*   **Infrastructure:** The walls are slightly stained and show some signs of aging.  It’s difficult to determine the exact condition of the floor or any underlying infrastructure from this angle.\n*   **Wear and Tear:** There are scuff marks on the floor, indicating potential foot traffic and possible lack of regular floor maintenance.\n\n\n**3. Cleaning & Housekeeping (02:20):**\n\n*   **Cleanliness:** The room appears generally dirty. There is dust and debris visible on surfaces, particularly around the equipment and on the floor.\n*   **Clutter:** There is significant clutter present – papers, cables, and a small box are scattered around, creating an unorganized and potentially hazardous environment.\n*   **Organization:** The overall lack of organization contributes to the feeling of neglect.\n*   **Hygiene:**  The dust and debris suggest a lack of regular cleaning and hygiene practices.\n\n\n\n**4. Safety Issues (02:20):**\n\n*   **Trip Hazard:** The cable running across the floor is a significant trip hazard.\n*   **Obstructions:** The clutter obstructs pathways and potentially could block access to equipment.\n*   **Fire Hazard:** There are no immediately obvious fire hazards in this particular frame, but the accumulation of dust and debris could contribute to one if not maintained. \n*   **Emergency Exit Accessibility:** It’s difficult to fully assess, but the clutter near the doorway might impede emergency exit access.\n\n\n**5. Compliance (02:20):**\n\n*   **Safety Equipment:** No visible fire extinguishers, first aid kits, or emergency exit signs are apparent. This is a critical omission.\n*   **Signage:**  There is no visible signage (safety instructions, warnings, etc.).\n*   **Emergency Lighting:**  No emergency lighting is visible. \n\n**Recommendations:**\n\n*   **Immediate Action:** Secure the cable immediately to prevent a trip hazard.\n*   **Cleaning & Decluttering:**  Implement a regular cleaning schedule and require staff/users to maintain a tidy workspace.\n*   **Equipment Maintenance:** Schedule maintenance for the equipment to address potential display and hardware issues.\n*   **Safety Equipment:**  Install and clearly mark fire extinguishers, first aid kits, and emergency exit signage. Implement emergency lighting testing procedures.\n*   **Security Review:** Assess the overall security posture, including surveillance coverage and access control measures.\n\n\nLet me know if you’d like me to elaborate on any specific aspect of this analysis.",
+        "status": "completed",
+        "incidentsCreated": 3,
+        "timestamp": "2026-02-18T16:20:14.571Z",
+        "duration": "18.1s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 1,
+      "completedPoints": 1,
+      "passedChecks": 0,
+      "failedChecks": 3,
+      "incidentsCreated": 3,
+      "duration": "18.1s"
+    },
+    "createdAt": "2026-02-18T16:20:31.633Z",
+    "updatedAt": "2026-02-18T16:20:31.633Z"
+  }
+]

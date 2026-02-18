@@ -1,3 +1,7 @@
 cctvpatrol/
 server/data/snapshots/
 server/node_modules/
+
+# Environment variables
+.env
+config.backup

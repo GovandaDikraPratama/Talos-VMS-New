@@ -1,0 +1,774 @@
+[
+  {
+    "id": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "name": "Patroli Malam",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-b1f2fa78-camera_1",
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": "chk-b1f2fa78-camera_2",
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": "chk-b1f2fa78-camera_3",
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": "chk-b1f2fa78-camera_4",
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-06T13:17:17.717Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "2075dbaa-4106-4f52-9ffc-67a37778081d",
+    "name": "patrol malam 2",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-2075dbaa-camera_1",
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": "chk-2075dbaa-camera_2",
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": "chk-2075dbaa-camera_3",
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": "chk-2075dbaa-camera_4",
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-06T13:19:49.751Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "958f5a98-7f75-40e2-980e-181f30b63f82",
+    "name": "test1234",
+    "description": "fdd",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-958f5a98-camera_1",
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": "chk-958f5a98-camera_2",
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": "chk-958f5a98-camera_3",
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": "chk-958f5a98-camera_4",
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-06T13:38:43.238Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "50bfb3c0-0666-4010-ad9c-caa05b2d8c61",
+    "name": "Test Patrol",
+    "description": "Test snapshot",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-12T03:51:31.623Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "82b7187e-4619-4eea-91a9-230a108ab370",
+    "name": "AABB",
+    "description": "AABB",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": "chk-82b7187e-camera_2",
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-12T04:15:31.705Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "76f0db01-6a80-4ec6-ab37-24e9b494fda2",
+    "name": "Debug Cam1",
+    "description": "Debug camera 1 snapshot",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-12T04:18:55.844Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "395d2bf5-e6dc-475c-a0f5-66f458eac99a",
+    "name": "Test Retry Logic",
+    "description": "Testing Camera 1 with retry",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-12T04:24:04.609Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "84c225da-a6f1-4e44-b893-d8f3197676d7",
+    "name": "AACC",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-84c225da-camera_1",
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": "chk-84c225da-camera_2",
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-12T04:25:30.337Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "9c6ce508-f65c-4250-a5ee-491523f1c916",
+    "name": "AAQQ",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-34454fe2-camera_1",
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": "chk-34454fe2-camera_2",
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": "chk-34454fe2-camera_3",
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-13T13:36:25.303Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "34454fe2-f285-4608-983a-63e1326ce1be",
+    "name": "AAAQQWW",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-34454fe2-camera_1",
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": "chk-34454fe2-camera_2",
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": "chk-34454fe2-camera_3",
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-14T13:50:07.765Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "0421cc25-3e4d-452e-bc76-bd9cbc12716e",
+    "name": "Patroli Malam CCTV",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-18T03:18:22.213Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "a4d4e9ab-e2d7-4b30-aa04-8960e30500c7",
+    "name": "Patrol Malam 1",
+    "description": "Patrol Malam 1",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-20T17:26:42.088Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "74687589-a1e4-4905-bda3-dbfdc45768f8",
+    "name": "Patroli Malam 2",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-20T17:26:56.693Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "2ea33627-5748-4d51-98ce-21ba79b715b0",
+    "name": "Patroli Malam Hari",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-20T17:27:18.889Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "08ae3844-ae46-45f8-8f01-bfabafb36214",
+    "name": "Test Snapshot Patrol",
+    "description": "Testing snapshot capture",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-20T17:32:03.634Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "8762f9d5-f6a8-400e-8852-34cd6c9b8ab2",
+    "name": "Patroli Malam 12",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-20T17:33:40.389Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "0a3e991d-ac81-4b02-8360-5faeffac486b",
+    "name": "Test Snapshot Fix",
+    "description": "Testing improved snapshot",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-20T17:35:14.644Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "7bae18f2-e3e8-461a-b3a3-695d96140514",
+    "name": "Final Snapshot Test",
+    "description": "Testing fixed snapshot with logging",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-20T17:36:37.390Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "7ed074c4-27e1-45ca-882f-d8f8b4abf1cd",
+    "name": "Patroli Malam 123",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2025-10-20T17:37:44.117Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "d78c7ec4-ef80-424f-9870-e16388ad8b8d",
+    "name": "Testing",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-b1f2fa78-camera_1",
+        "notes": "1"
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2026-02-08T09:27:41.098Z",
+    "updatedAt": "2026-02-08T09:27:41.098Z"
+  },
+  {
+    "id": "8caf6864-ebb8-4cb4-b1a5-61243ce0f42b",
+    "name": "Testing 1",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-b1f2fa78-camera_1",
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2026-02-10T17:44:29.868Z",
+    "updatedAt": "2026-02-10T17:44:29.869Z"
+  },
+  {
+    "id": "754f61f2-bdf9-4f4b-9c70-705eec8e9ea5",
+    "name": "Patroli Testing",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": null,
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-004",
+        "checklistId": null,
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2026-02-10T17:46:18.220Z",
+    "updatedAt": "2026-02-10T17:46:18.220Z"
+  },
+  {
+    "id": "25c1a798-2395-409e-8adf-b4feddd7eecd",
+    "name": "Patroli Malam 1",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-002",
+        "checklistId": "chk-b1f2fa78-camera_2",
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-001",
+        "checklistId": "chk-b1f2fa78-camera_1",
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "checklistId": "chk-b1f2fa78-camera_3",
+        "notes": ""
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "checklistId": "chk-b1f2fa78-camera_4",
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2026-02-14T14:23:35.305Z",
+    "updatedAt": "2026-02-14T14:23:35.305Z"
+  },
+  {
+    "id": "99c857b2-046a-45b4-bc2c-cd0d082a82a6",
+    "name": "Patroli Testing Malam",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-0448520053",
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2026-02-17T13:19:10.204Z",
+    "updatedAt": "2026-02-17T13:19:10.204Z"
+  },
+  {
+    "id": "ccf873a2-b462-48b0-8918-92d37274b9ec",
+    "name": "Patroli Testing Malam 1",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-1334300918",
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2026-02-17T13:19:49.097Z",
+    "updatedAt": "2026-02-17T13:19:49.097Z"
+  }
+]

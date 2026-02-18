@@ -1,5 +1,33 @@
 const { spawn } = require('child_process');
 const EventEmitter = require('events');
+const { getCameras } = require('../utils/cameraConfig');
+const os = require('os');
+const path = require('path');
+
+// Determine FFmpeg path - check common locations
+const FFMPEG_PATHS = [
+    path.join(os.homedir(), '.local', 'bin', 'ffmpeg'),
+    '/usr/local/bin/ffmpeg',
+    '/opt/homebrew/bin/ffmpeg',
+    'ffmpeg' // fallback to PATH
+];
+
+function findFFmpeg() {
+    const fs = require('fs');
+    for (const ffmpegPath of FFMPEG_PATHS) {
+        try {
+            if (fs.existsSync(ffmpegPath)) {
+                return ffmpegPath;
+            }
+        } catch (err) {
+            // Continue to next path
+        }
+    }
+    return 'ffmpeg'; // Default fallback
+}
+
+const FFMPEG_CMD = findFFmpeg();
+console.log(`🎬 Using FFmpeg: ${FFMPEG_CMD}`);
 
 /**
  * JPEG Frame Parser for MJPEG streams
@@ -77,28 +105,19 @@ class MJPEGStreamer extends EventEmitter {
         this.streams = new Map();
         this.frameParsers = new Map();
         this.streamClients = new Map();
-        this.cameras = {
-            1: {
-                name: 'Main Entrance',
-                rtspUrl: 'rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/101',
-                status: 'offline'
-            },
-            2: {
-                name: 'Parking Lot',
-                rtspUrl: 'rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/201',
-                status: 'offline'
-            },
-            3: {
-                name: 'Back Exit',
-                rtspUrl: 'rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/301',
-                status: 'offline'
-            },
-            4: {
-                name: 'Office Area',
-                rtspUrl: 'rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/401',
-                status: 'offline'
-            }
-        };
+        this.retryCount = new Map(); // Track retry attempts per camera
+        this.lastError = new Map(); // Track last error code per camera
+
+        // Load camera configuration from /config file
+        // This allows easy modification without changing code
+        try {
+            this.cameras = getCameras();
+            console.log('📹 MJPEGStreamer: Camera configuration loaded from /config');
+        } catch (error) {
+            console.error('❌ MJPEGStreamer: Failed to load camera config:', error.message);
+            // Fallback to empty object to prevent crashes
+            this.cameras = {};
+        }
     }
 
     /**
@@ -109,7 +128,8 @@ class MJPEGStreamer extends EventEmitter {
     async startStream(cameraId) {
         const camera = this.cameras[cameraId];
         if (!camera) {
-            throw new Error(`Camera ${cameraId} not found`);
+            console.warn(`⚠️  Camera ${cameraId} not found in configuration - skipping`);
+            return false;
         }
 
         // If stream already exists, return success
@@ -118,6 +138,11 @@ class MJPEGStreamer extends EventEmitter {
         }
 
         console.log(`🎥 Starting MJPEG stream for Camera ${cameraId}: ${camera.name}`);
+
+        // Debug: Log Camera 3 URL
+        if (cameraId === 3) {
+            console.log(`🔍 Camera 3 RTSP URL: ${camera.rtspUrl}`);
+        }
 
         // Create frame parser for this camera
         const frameParser = new JPEGFrameParser();
@@ -129,20 +154,22 @@ class MJPEGStreamer extends EventEmitter {
         }
 
         // FFmpeg command to convert RTSP to MJPEG (optimized for 12.120 network)
+        // Camera 3 uses lower settings due to connection issues
+        const isCamera3 = cameraId === 3;
         const ffmpegArgs = [
             '-fflags', '+genpts',
             '-rtsp_transport', 'tcp',
             '-i', camera.rtspUrl,
             '-c:v', 'mjpeg',
             '-pix_fmt', 'yuvj420p',
-            '-q:v', '8',                    // Lower quality for multi-camera
-            '-r', '8',                      // Lower frame rate for multi-camera
-            '-an',                          // No audio
+            '-q:v', isCamera3 ? '10' : '8',  // Even lower quality for Camera 3
+            '-r', isCamera3 ? '5' : '8',     // Lower frame rate for Camera 3 (5 fps)
+            '-an',                           // No audio
             '-f', 'mjpeg',
             '-'
         ];
 
-        const ffmpeg = spawn('ffmpeg', ffmpegArgs, {
+        const ffmpeg = spawn(FFMPEG_CMD, ffmpegArgs, {
             stdio: ['ignore', 'pipe', 'pipe']
         });
 
@@ -184,16 +211,48 @@ class MJPEGStreamer extends EventEmitter {
             this.cleanupCamera(cameraId);
             this.emit('camera-status', cameraId, 'offline');
 
+            // Track error code
+            this.lastError.set(cameraId, code);
+
             // Auto-restart if clients are still connected
             const clients = this.streamClients.get(cameraId) || [];
             if (clients.length > 0) {
-                console.log(`🔄 Auto-restarting Camera ${cameraId} - ${clients.length} clients connected`);
-                setTimeout(() => this.startStream(cameraId), 3000);
+                // Get current retry count
+                const retries = this.retryCount.get(cameraId) || 0;
+
+                // Special handling for Camera 3 with exit code 8 (server error)
+                if (cameraId === 3 && code === 8 && retries < 10) {
+                    // Exponential backoff for Camera 3
+                    const delay = Math.min(5000 + (retries * 2000), 20000); // 5s to 20s
+                    this.retryCount.set(cameraId, retries + 1);
+                    console.log(`🔄 Auto-restarting Camera ${cameraId} - attempt ${retries + 1}/10 (delay: ${delay}ms)`);
+                    setTimeout(() => this.startStream(cameraId), delay);
+                } else if (code === 8 && retries < 5) {
+                    // Standard retry for other cameras with error 8
+                    const delay = Math.min(3000 + (retries * 1000), 10000);
+                    this.retryCount.set(cameraId, retries + 1);
+                    console.log(`🔄 Auto-restarting Camera ${cameraId} - attempt ${retries + 1}/5 (delay: ${delay}ms)`);
+                    setTimeout(() => this.startStream(cameraId), delay);
+                } else {
+                    // Reset retry count on success or other errors
+                    if (code !== 8) {
+                        this.retryCount.set(cameraId, 0);
+                    }
+                    console.log(`🔄 Auto-restarting Camera ${cameraId} - ${clients.length} clients connected`);
+                    setTimeout(() => this.startStream(cameraId), 3000);
+                }
+            } else {
+                // Reset retry count when no clients
+                this.retryCount.set(cameraId, 0);
             }
         });
 
         ffmpeg.stderr.on('data', (data) => {
             const stderr = data.toString();
+            // Log all errors for Camera 3 to debug
+            if (cameraId === 3) {
+                console.error(`📹 Camera 3 FFmpeg stderr:`, stderr.trim());
+            }
             if (stderr.includes('Connection to') && stderr.includes('failed')) {
                 console.warn(`🔗 Camera ${cameraId} connection issue: ${stderr.trim()}`);
             }

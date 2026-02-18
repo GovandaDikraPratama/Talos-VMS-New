@@ -23,8 +23,38 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="locations">
+                        <i>📍</i> Locations
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="checklists">
+                        <i>✓</i> Checklists
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="routes">
+                        <i>🗺️</i> Routes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="schedules">
+                        <i>📅</i> Schedules
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="reports">
+                        <i>📊</i> Reports
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="incidents">
+                        <i>⚠️</i> Incidents
+                    </a>
+                </li>
+                <li class="nav-item" style="margin-top: 20px; border-top: 1px solid #333; padding-top: 20px;">
                     <a href="#" class="nav-link" data-page="patrol">
-                        <i>🔍</i> Patrol
+                        <i>🔍</i> Patrol (Legacy)
                     </a>
                 </li>
             </ul>
@@ -272,6 +302,315 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Locations Page -->
+                <div id="locations-page" class="page hidden">
+                    <div class="page-header">
+                        <h3>Location Management</h3>
+                        <p>Manage camera locations and test connectivity</p>
+                        <button id="addLocationBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Location
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Channel</th>
+                                    <th>Status</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="locationsTableBody">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 2rem;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Checklists Page -->
+                <div id="checklists-page" class="page hidden">
+                    <div class="page-header">
+                        <div>
+                            <h3>Checklist Library</h3>
+                            <p>Create and manage reusable security checklist templates</p>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button id="aiGenerateBtn" class="btn btn-secondary">
+                                <i class="fas fa-magic"></i> AI Generate
+                            </button>
+                            <button id="addChecklistBtn" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Checklist
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Location</th>
+                                    <th>Items</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="checklistsTableBody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; padding: 2rem;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Routes Page -->
+                <div id="routes-page" class="page hidden">
+                    <div class="page-header">
+                        <div>
+                            <h3>Route Management</h3>
+                            <p>Define patrol routes with ordered checkpoint sequences</p>
+                        </div>
+                        <button id="addRouteBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Route
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Points</th>
+                                    <th>Status</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="routesTableBody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; padding: 2rem;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Schedules Page -->
+                <div id="schedules-page" class="page hidden">
+                    <div class="page-header">
+                        <div>
+                            <h3>Schedule Management</h3>
+                            <p>Schedule and execute patrol routes</p>
+                        </div>
+                        <button id="addScheduleBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Schedule
+                        </button>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalSchedules">0</div>
+                            <div class="stat-label">Total Schedules</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="notStartedSchedules">0</div>
+                            <div class="stat-label">Not Started</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="openSchedules">0</div>
+                            <div class="stat-label">In Progress</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="closedSchedules">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="filter-bar">
+                        <div class="filter-tabs">
+                            <button class="schedule-filter-btn active" data-status="all">All</button>
+                            <button class="schedule-filter-btn" data-status="Not Started">Not Started</button>
+                            <button class="schedule-filter-btn" data-status="Open">In Progress</button>
+                            <button class="schedule-filter-btn" data-status="Closed">Completed</button>
+                        </div>
+                        <div class="filter-search">
+                            <input type="text" id="scheduleSearch" placeholder="Search schedules...">
+                        </div>
+                    </div>
+
+                    <!-- Schedules Table -->
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Schedule #</th>
+                                    <th>Title</th>
+                                    <th>Route</th>
+                                    <th>Due Date</th>
+                                    <th>Assigned To</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedulesTableBody">
+                                <tr><td colspan="7" style="text-align: center;">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="reports-page" class="page hidden">
+                    <div class="page-header">
+                        <div>
+                            <h3>Execution Reports</h3>
+                            <p>View patrol execution history and analysis results</p>
+                        </div>
+                        <button id="refreshReportsBtn" class="btn btn-secondary">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalExecutions">0</div>
+                            <div class="stat-label">Total Executions</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="completedExecutions">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="partialExecutions">0</div>
+                            <div class="stat-label">Partial</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="avgSuccessRate">0%</div>
+                            <div class="stat-label">Avg Success Rate</div>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="filter-bar">
+                        <select id="reportRouteFilter">
+                            <option value="">All Routes</option>
+                        </select>
+                        <select id="reportStatusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="completed">Completed</option>
+                            <option value="partial">Partial</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                        <input type="date" id="reportDateFrom" placeholder="From Date">
+                        <input type="date" id="reportDateTo" placeholder="To Date">
+                        <input type="text" id="reportSearch" placeholder="Search executions...">
+                    </div>
+
+                    <!-- Executions Table -->
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Execution ID</th>
+                                    <th>Route</th>
+                                    <th>Schedule</th>
+                                    <th>Date/Time</th>
+                                    <th>Status</th>
+                                    <th>Points</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="executionsTableBody">
+                                <tr><td colspan="7" style="text-align: center;">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Incidents Page -->
+                <div id="incidents-page" class="page hidden">
+                    <div class="page-header">
+                        <div>
+                            <h3>Incident Management</h3>
+                            <p>Track and resolve security incidents</p>
+                        </div>
+                        <button id="addIncidentBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Incident
+                        </button>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalIncidents">0</div>
+                            <div class="stat-label">Total Incidents</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="draftIncidents">0</div>
+                            <div class="stat-label">Draft</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="openIncidents">0</div>
+                            <div class="stat-label">Open</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="closedIncidents">0</div>
+                            <div class="stat-label">Closed</div>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="filter-bar">
+                        <div class="filter-tabs">
+                            <button class="incident-filter-tab active" data-status="all">All</button>
+                            <button class="incident-filter-tab" data-status="Draft">Draft</button>
+                            <button class="incident-filter-tab" data-status="Open">Open</button>
+                            <button class="incident-filter-tab" data-status="Closed">Closed</button>
+                        </div>
+                        <select id="incidentPriorityFilter">
+                            <option value="">All Priorities</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                        <select id="incidentLocationFilter">
+                            <option value="">All Locations</option>
+                        </select>
+                        <input type="text" id="incidentSearch" placeholder="Search incidents...">
+                    </div>
+
+                    <!-- Incidents Table -->
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Incident ID</th>
+                                    <th>Title</th>
+                                    <th>Location</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="incidentsTableBody">
+                                <tr><td colspan="7" style="text-align: center;">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
             <!-- Status Bar -->
@@ -297,9 +636,432 @@
         </main>
     </div>
 
+    <!-- Location Modal -->
+    <div id="locationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="locationModalTitle">Add New Location</h3>
+                <button class="modal-close" id="closeLocationModal">&times;</button>
+            </div>
+            <form id="locationForm">
+                <div class="form-group">
+                    <label for="locationName">Name *</label>
+                    <input type="text" id="locationName" required placeholder="e.g., Main Entrance">
+                </div>
+                <div class="form-group">
+                    <label for="locationType">Type *</label>
+                    <select id="locationType" required>
+                        <option value="camera">Camera</option>
+                        <option value="checkpoint">Checkpoint</option>
+                        <option value="zone">Zone</option>
+                    </select>
+                </div>
+                <div class="form-group" id="cameraNumberGroup">
+                    <label for="locationCameraNumber">Camera Number (Live View Position) *</label>
+                    <select id="locationCameraNumber">
+                        <option value="">None (Not shown in Live View)</option>
+                        <option value="1">Camera 1 (Top Left)</option>
+                        <option value="2">Camera 2 (Top Right)</option>
+                        <option value="3">Camera 3 (Bottom Left)</option>
+                        <option value="4">Camera 4 (Bottom Right)</option>
+                    </select>
+                    <small style="color: #666; display: block; margin-top: 0.25rem;">Select which position this camera appears in Live View grid</small>
+                </div>
+                <div class="form-group">
+                    <label for="locationChannel">Channel</label>
+                    <input type="text" id="locationChannel" placeholder="e.g., 101">
+                </div>
+                <div class="form-group">
+                    <label for="locationRtspUrl">RTSP URL</label>
+                    <input type="text" id="locationRtspUrl" placeholder="rtsp://admin:pass@192.168.1.100:554/...">
+                </div>
+                <div class="form-group">
+                    <label for="locationHttpUrl">HTTP URL</label>
+                    <input type="text" id="locationHttpUrl" placeholder="http://admin:pass@192.168.1.100/ISAPI/...">
+                </div>
+                <div class="form-group">
+                    <label for="locationDescription">Description</label>
+                    <textarea id="locationDescription" rows="3" placeholder="Optional description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="locationEnabled" checked>
+                        <span>Enabled</span>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="testConnectionBtn" class="btn btn-secondary">
+                        <i class="fas fa-plug"></i> Test Connection
+                    </button>
+                    <button type="button" id="cancelLocationBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="button" id="saveLocationBtn" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Snapshot Preview Modal -->
+    <div id="snapshotPreviewModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 id="snapshotPreviewTitle">Camera Snapshot</h3>
+                <button class="modal-close" id="closeSnapshotPreviewModal">&times;</button>
+            </div>
+            <div class="modal-body" style="text-align: center; padding: 2rem;">
+                <img id="snapshotPreviewImage" src="" alt="Camera Snapshot" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                <div id="snapshotPreviewInfo" style="margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                    <!-- Snapshot info will be displayed here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="closeSnapshotPreviewBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checklist Modal -->
+    <div id="checklistModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 id="checklistModalTitle">Add New Checklist</h3>
+                <button class="modal-close" id="closeChecklistModal">&times;</button>
+            </div>
+            <form id="checklistForm">
+                <div class="form-group">
+                    <label for="checklistName">Name *</label>
+                    <input type="text" id="checklistName" required placeholder="e.g., Main Entrance Security Checks">
+                </div>
+                <div class="form-group">
+                    <label for="checklistLocation">Location</label>
+                    <select id="checklistLocation">
+                        <option value="">None (General Checklist)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="checklistDescription">Description</label>
+                    <textarea id="checklistDescription" rows="2" placeholder="Optional description of this checklist"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Checklist Items *</label>
+                    <div id="checklistItemsList" style="border: 1px solid #dee2e6; border-radius: 4px; padding: 10px; min-height: 100px; max-height: 300px; overflow-y: auto; background: #f8f9fa;">
+                        <div style="text-align: center; padding: 1rem; color: #666;">
+                            No items added yet. Click "Add Item" to create checklist items.
+                        </div>
+                    </div>
+                    <button type="button" id="addChecklistItemBtn" class="btn btn-secondary" style="margin-top: 10px;">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelChecklistBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="button" id="saveChecklistBtn" class="btn btn-primary">Save Checklist</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Generation Modal -->
+    <div id="aiGenerationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>AI Checklist Generation</h3>
+                <button class="modal-close" id="closeAIModal">&times;</button>
+            </div>
+            <form id="aiGenerationForm">
+                <!-- Source Selection -->
+                <div class="form-group">
+                    <label>Image Source *</label>
+                    <div style="display: flex; gap: 20px; margin-bottom: 15px;">
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="imageSource" value="upload" id="sourceUpload" checked style="margin-right: 8px;">
+                            <span>Upload Image</span>
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="imageSource" value="camera" id="sourceCamera" style="margin-right: 8px;">
+                            <span>Capture from Camera</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Upload Section -->
+                <div id="uploadSection" class="form-group">
+                    <label for="checklistImageFile">Upload Image</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="file" id="checklistImageFile" accept="image/jpeg,image/jpg,image/png" style="display: none;">
+                        <button type="button" class="btn btn-secondary" onclick="document.getElementById('checklistImageFile').click();">
+                            <i class="fas fa-upload"></i> Choose Image
+                        </button>
+                        <span id="imageFileName" style="color: #666;">No file chosen</span>
+                    </div>
+                    <small style="color: #666; display: block; margin-top: 5px;">
+                        Upload a security camera snapshot or location photo.
+                    </small>
+                </div>
+
+                <!-- Camera Capture Section -->
+                <div id="cameraSection" class="form-group" style="display: none;">
+                    <label for="aiGenerationLocation">Select Location *</label>
+                    <select id="aiGenerationLocation">
+                        <option value="">-- Select a Location --</option>
+                    </select>
+                    <small style="color: #666; display: block; margin-top: 5px;">
+                        AI will capture and analyze snapshots from cameras at this location.
+                    </small>
+
+                    <!-- Camera Preview Grid -->
+                    <div id="cameraPreviewGrid" style="display: none; margin-top: 15px;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: 500;">Captured Snapshots:</label>
+                        <div id="capturedImagesContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px;">
+                            <!-- Captured images will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="aiGenerationStatus" style="display: none; padding: 15px; background: #f8f9fa; border-radius: 4px; margin: 15px 20px;"></div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="checklistManagement.closeAIModal()">Cancel</button>
+                    <button type="button" id="generateFromImageBtn" class="btn btn-primary">
+                        <i class="fas fa-magic"></i> Generate Checklist
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Route Modal -->
+    <div id="routeModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3 id="routeModalTitle">Add New Route</h3>
+                <button class="modal-close" id="closeRouteModal">&times;</button>
+            </div>
+            <form id="routeForm">
+                <div class="form-group">
+                    <label for="routeName">Route Name *</label>
+                    <input type="text" id="routeName" required placeholder="e.g., Night Security Patrol">
+                </div>
+                <div class="form-group">
+                    <label for="routeDescription">Description</label>
+                    <textarea id="routeDescription" rows="2" placeholder="Optional description of this route"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="routeEnabled" checked>
+                        <span>Enabled</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Patrol Points * <small style="color: #666;">(ordered sequence of checkpoints)</small></label>
+                    <div id="patrolPointsList" style="border: 1px solid #dee2e6; border-radius: 4px; padding: 10px; min-height: 150px; max-height: 400px; overflow-y: auto; background: #f8f9fa; margin-bottom: 10px;">
+                        <div style="text-align: center; padding: 1rem; color: #666;">
+                            No patrol points added yet. Click "Add Patrol Point" to build the route.
+                        </div>
+                    </div>
+                    <button type="button" id="addPatrolPointBtn" class="btn btn-secondary">
+                        <i class="fas fa-plus"></i> Add Patrol Point
+                    </button>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelRouteBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="button" id="saveRouteBtn" class="btn btn-primary">Save Route</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Schedule Modal -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content">
+            <h3 id="scheduleModalTitle">Create New Schedule</h3>
+            <form id="scheduleForm">
+                <input type="hidden" id="scheduleId">
+                <div class="form-group">
+                    <label for="scheduleTitle">Title *</label>
+                    <input type="text" id="scheduleTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="scheduleDescription">Description</label>
+                    <textarea id="scheduleDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="scheduleRoute">Route *</label>
+                    <select id="scheduleRoute" required>
+                        <option value="">Select Route</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="scheduleDueDate">Due Date *</label>
+                        <input type="date" id="scheduleDueDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="scheduleDueTime">Due Time</label>
+                        <input type="time" id="scheduleDueTime">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="scheduleAssignedTo">Assigned To</label>
+                        <input type="text" id="scheduleAssignedTo">
+                    </div>
+                    <div class="form-group">
+                        <label for="schedulePriority">Priority</label>
+                        <select id="schedulePriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="scheduleManagement.closeModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Schedule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Schedule Detail Modal -->
+    <div id="scheduleDetailModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Schedule Details</h3>
+                <button class="modal-close" onclick="scheduleManagement.closeModal()">&times;</button>
+            </div>
+            <div id="scheduleDetailBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Execution Progress Modal -->
+    <div id="executionProgressModal" class="modal">
+        <div class="modal-content">
+            <h3>Patrol Execution</h3>
+            <div id="executionProgressBody"></div>
+        </div>
+    </div>
+
+    <!-- Execution Detail Modal -->
+    <div id="executionDetailModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Execution Report</h3>
+                <button class="modal-close" onclick="reportManagement.closeModal()">&times;</button>
+            </div>
+            <div id="executionDetailBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Incident Modal -->
+    <div id="incidentModal" class="modal">
+        <div class="modal-content">
+            <h3 id="incidentModalTitle">Create New Incident</h3>
+            <form id="incidentForm">
+                <input type="hidden" id="incidentId">
+                <div class="form-group">
+                    <label for="incidentTitle">Title *</label>
+                    <input type="text" id="incidentTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="incidentDescription">Description</label>
+                    <textarea id="incidentDescription" rows="4"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="incidentPriority">Priority</label>
+                        <select id="incidentPriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="incidentCategory">Category</label>
+                        <select id="incidentCategory">
+                            <option value="security">Security</option>
+                            <option value="safety">Safety</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="general">General</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="incidentLocation">Location</label>
+                        <select id="incidentLocation">
+                            <option value="">Select Location (Optional)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="incidentReporter">Reporter</label>
+                        <input type="text" id="incidentReporter" value="Manual">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="incidentManagement.closeModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Incident</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Incident Detail Modal -->
+    <div id="incidentDetailModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Incident Details</h3>
+                <button class="modal-close" onclick="incidentManagement.closeModal()">&times;</button>
+            </div>
+            <div id="incidentDetailBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Resolve Incident Modal -->
+    <div id="resolveIncidentModal" class="modal">
+        <div class="modal-content">
+            <h3>Resolve Incident</h3>
+            <form onsubmit="event.preventDefault(); incidentManagement.resolveIncident();">
+                <input type="hidden" id="resolveIncidentId">
+                <div class="form-group">
+                    <label for="resolutionText">Resolution *</label>
+                    <textarea id="resolutionText" rows="4" placeholder="Describe how the incident was resolved..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="resolutionAuthor">Resolved By *</label>
+                    <input type="text" id="resolutionAuthor" placeholder="Your name" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="incidentManagement.closeModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-success">Resolve Incident</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Snapshot View Modal (shared) -->
+    <div id="snapshotViewModal" class="modal">
+        <div class="modal-content modal-image">
+            <div class="modal-header">
+                <h3>Snapshot View</h3>
+                <button class="modal-close" onclick="reportManagement.closeModal(); incidentManagement.closeModal();">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img id="snapshotViewImage" src="" alt="Snapshot" style="max-width: 100%; height: auto;">
+            </div>
+        </div>
+    </div>
+
     <!-- JavaScript -->
     <script src="/js/liveView.js"></script>
     <script src="/js/patrolManagement.js"></script>
+    <script src="/js/utils/api.js"></script>
+    <script src="/js/modules/locationManagement.js"></script>
+    <script src="/js/modules/checklistManagement.js"></script>
+    <script src="/js/modules/routeManagement.js"></script>
+    <script src="/js/modules/scheduleManagement.js"></script>
+    <script src="/js/modules/reportManagement.js"></script>
+    <script src="/js/modules/incidentManagement.js"></script>
     <script>
         // Initialize the application
         document.addEventListener('DOMContentLoaded', function() {
@@ -316,6 +1078,21 @@
             // Initialize patrol management
             if (typeof PatrolManagement !== 'undefined') {
                 PatrolManagement.init();
+            }
+
+            // Initialize location management
+            if (typeof locationManagement !== 'undefined') {
+                locationManagement.init();
+            }
+
+            // Initialize checklist management
+            if (typeof checklistManagement !== 'undefined') {
+                checklistManagement.init();
+            }
+
+            // Initialize route management
+            if (typeof routeManagement !== 'undefined') {
+                routeManagement.init();
             }
 
             // Update timestamp
@@ -347,10 +1124,25 @@
                     }
 
                     // Update page title
-                    if (targetPage === 'live-view') {
-                        pageTitle.textContent = 'Live View';
-                    } else if (targetPage === 'patrol') {
-                        pageTitle.textContent = 'Patrol Management';
+                    const pageTitles = {
+                        'live-view': 'Live View',
+                        'locations': 'Location Management',
+                        'checklists': 'Checklist Library',
+                        'routes': 'Route Management',
+                        'schedules': 'Schedule Management',
+                        'reports': 'Execution Reports',
+                        'incidents': 'Incident Management',
+                        'patrol': 'Patrol Management (Legacy)'
+                    };
+                    pageTitle.textContent = pageTitles[targetPage] || 'TALOS VMS';
+
+                    // Initialize page-specific modules
+                    if (targetPage === 'schedules' && typeof scheduleManagement !== 'undefined') {
+                        scheduleManagement.init();
+                    } else if (targetPage === 'reports' && typeof reportManagement !== 'undefined') {
+                        reportManagement.init();
+                    } else if (targetPage === 'incidents' && typeof incidentManagement !== 'undefined') {
+                        incidentManagement.init();
                     }
 
                     console.log(`📄 Switched to ${targetPage} page`);
@@ -386,6 +1178,43 @@
         window.addEventListener('unhandledrejection', function(e) {
             console.error('🔥 Unhandled promise rejection:', e.reason);
         });
+
+        // Global notification system
+        window.showNotification = function(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.padding = '12px 20px';
+            notification.style.borderRadius = '4px';
+            notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            notification.style.zIndex = '10000';
+            notification.style.maxWidth = '400px';
+            notification.style.fontSize = '14px';
+            notification.style.fontWeight = '500';
+
+            if (type === 'success') {
+                notification.style.background = '#27ae60';
+                notification.style.color = 'white';
+            } else if (type === 'error') {
+                notification.style.background = '#e74c3c';
+                notification.style.color = 'white';
+            } else {
+                notification.style.background = '#3498db';
+                notification.style.color = 'white';
+            }
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.3s';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        };
     </script>
 </body>
 </html>

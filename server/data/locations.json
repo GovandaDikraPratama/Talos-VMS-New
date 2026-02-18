@@ -1,0 +1,54 @@
+[
+  {
+    "id": "loc-001",
+    "name": "Main Entrancee",
+    "type": "camera",
+    "channel": "101",
+    "rtspUrl": "rtsp://admin:H4nd4l9165!@192.168.1.185:6554/Streaming/Channels/101",
+    "httpUrl": "http://admin:H4nd4l9165!@192.168.1.185:8080/ISAPI/Streaming/channels/101/picture",
+    "enabled": true,
+    "description": "Camera 1 - Main Entrancee",
+    "cameraNumber": 1,
+    "createdAt": "2026-02-07T06:53:55.481Z",
+    "updatedAt": "2026-02-10T17:23:09.321Z"
+  },
+  {
+    "id": "loc-002",
+    "name": "Parking Lot",
+    "type": "camera",
+    "channel": "201",
+    "rtspUrl": "rtsp://admin:H4nd4l9165!@192.168.1.186:8554/Streaming/Channels/201",
+    "httpUrl": "http://admin:H4nd4l9165!@192.168.1.186:88/ISAPI/Streaming/channels/201/picture",
+    "enabled": true,
+    "description": "Camera 2 - Parking Lot",
+    "cameraNumber": 2,
+    "createdAt": "2026-02-07T06:53:55.482Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "loc-003",
+    "name": "Back Exit",
+    "type": "camera",
+    "channel": "301",
+    "rtspUrl": "rtsp://admin:H4nd4l9165!@192.168.1.195:554/Streaming/Channels/301",
+    "httpUrl": "http://admin:H4nd4l9165!@192.168.1.195/ISAPI/Streaming/channels/301/picture",
+    "enabled": true,
+    "description": "Camera 3 - Back Exit",
+    "cameraNumber": 3,
+    "createdAt": "2026-02-07T06:53:55.482Z",
+    "updatedAt": "2026-02-16T05:46:46.314Z"
+  },
+  {
+    "id": "loc-004",
+    "name": "Office Area",
+    "type": "camera",
+    "channel": "401",
+    "rtspUrl": "rtsp://admin:H4nd4l9165!@192.168.1.186:8554/Streaming/Channels/401",
+    "httpUrl": "http://admin:H4nd4l9165!@192.168.1.186:88/ISAPI/Streaming/channels/401/picture",
+    "enabled": true,
+    "description": "Camera 4 - Office Area",
+    "createdAt": "2026-02-07T06:53:55.482Z",
+    "updatedAt": "2026-02-10T17:15:00.000Z",
+    "cameraNumber": 4
+  }
+]

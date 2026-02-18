@@ -1,0 +1,86 @@
+╔═══════════════════════════════════════════════════════════╗
+║           TALOS VMS - QUICK START GUIDE                   ║
+╚═══════════════════════════════════════════════════════════╝
+
+🚀 CARA PALING CEPAT:
+
+1. Buka browser
+2. Ketik: http://localhost:3009
+3. DONE! ✅
+
+═══════════════════════════════════════════════════════════
+
+📋 ATAU VIA TERMINAL:
+
+cd /Users/mm/Documents/patrolvms
+./talos.sh open
+
+═══════════════════════════════════════════════════════════
+
+🎯 CARA PAKAI:
+
+1. BUAT SCHEDULE:
+   - Click "📅 Schedules" di sidebar
+   - Click "Add Schedule" button
+   - Fill form:
+     • Title: "Night Patrol"
+     • Route: Pilih "Patroli Malam"
+     • Due Date: Hari ini
+     • Due Time: 23:00
+   - Click "Save"
+
+2. EXECUTE PATROL:
+   - Find schedule di table
+   - Click tombol "▶" (Play/Execute)
+   - Tunggu 1-2 menit
+   - Lihat hasil
+
+3. VIEW RESULTS:
+   - Click "📊 Reports" di sidebar
+   - Click execution untuk detail
+   - Lihat snapshots
+   - Baca AI analysis
+
+4. HANDLE INCIDENTS:
+   - Click "🚨 Incidents" di sidebar
+   - Review incidents
+   - Add notes
+   - Resolve
+
+═══════════════════════════════════════════════════════════
+
+🔧 COMMAND REFERENCE:
+
+./talos.sh status    → Check if running
+./talos.sh start     → Start server
+./talos.sh stop      → Stop server
+./talos.sh restart   → Restart server
+./talos.sh open      → Open browser
+./talos.sh logs      → View logs
+./talos.sh           → Show help
+
+═══════════════════════════════════════════════════════════
+
+💡 TIPS:
+
+• Server sudah running? Langsung buka http://localhost:3009
+• Stuck? Restart: ./talos.sh restart
+• Error? Check: ./talos.sh logs
+
+═══════════════════════════════════════════════════════════
+
+📚 DOKUMENTASI LENGKAP:
+
+START_HERE.md        → Quick start guide
+RUN_GUIDE.md         → Complete guide
+test-ui-fix.md       → Troubleshooting
+
+═══════════════════════════════════════════════════════════
+
+✅ CURRENT STATUS:
+
+Server: ONLINE
+URL: http://localhost:3009
+Status: READY TO USE
+
+═══════════════════════════════════════════════════════════

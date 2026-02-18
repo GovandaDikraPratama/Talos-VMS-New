@@ -1,0 +1,982 @@
+[
+  {
+    "id": "chk-b1f2fa78-camera_1",
+    "name": "Patroli Malam - Main Entrance",
+    "description": "Checklist for Main Entrance from patrol \"Patroli Malam\"",
+    "locationId": "loc-001",
+    "items": [
+      {
+        "id": 1,
+        "text": "Verify main entrance door is ajar and confirm the deadbolt is engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 2,
+        "text": "Check for a visible fire extinguisher mounted on the wall, noting its presence and condition",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 3,
+        "text": "Inspect the floor for visible debris, obstructions, or trip hazards",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 4,
+        "text": "Confirm the lighting is dim and assess the overall visibility within the space",
+        "category": "lighting",
+        "priority": "medium"
+      },
+      {
+        "id": 5,
+        "text": "Check for a visible, operational emergency exit sign and assess its illumination",
+        "category": "emergency_exits",
+        "priority": "medium"
+      },
+      {
+        "id": 6,
+        "text": "Observe the accumulation of cardboard and other combustibles; note any potential fire hazard",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 7,
+        "text": "Visually inspect the metal rack in the background for signs of rust, damage, or instability",
+        "category": "maintenance",
+        "priority": "low"
+      }
+    ],
+    "createdAt": "2025-10-06T13:17:17.717Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-b1f2fa78-camera_2",
+    "name": "Patroli Malam - Parking Lot",
+    "description": "Checklist for Parking Lot from patrol \"Patroli Malam\"",
+    "locationId": "loc-002",
+    "items": [
+      {
+        "id": 8,
+        "text": "Verify main entrance door is fully closed and the deadbolt is engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 9,
+        "text": "Confirm a fire extinguisher is visible near the workspace and the pressure gauge is within the green zone",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 10,
+        "text": "Check the floor in the doorway is clear of debris and obstructions",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 11,
+        "text": "Inspect the workbench for excessive tool clutter and ensure it’s not obstructing walkways",
+        "category": "housekeeping",
+        "priority": "medium"
+      },
+      {
+        "id": 12,
+        "text": "Verify the emergency exit sign is illuminated and unobstructed",
+        "category": "emergency_exits",
+        "priority": "medium"
+      },
+      {
+        "id": 13,
+        "text": "Confirm no tools or equipment are blocking the emergency exit pathway",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 14,
+        "text": "Observe if any equipment creates a visible trip hazard in the immediate area",
+        "category": "safety_hazards",
+        "priority": "low"
+      }
+    ],
+    "createdAt": "2025-10-06T13:17:17.717Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-b1f2fa78-camera_3",
+    "name": "Patroli Malam - Back Exit",
+    "description": "Checklist for Back Exit from patrol \"Patroli Malam\"",
+    "locationId": "loc-003",
+    "items": [
+      {
+        "id": 15,
+        "text": "Verify the door handle is functional and free from visible damage",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 16,
+        "text": "Check the fluorescent light fixture for flickering and confirm the bulb is securely in place",
+        "category": "lighting",
+        "priority": "high"
+      },
+      {
+        "id": 17,
+        "text": "Inspect the floor for any obstructions, debris, or trip hazards within the room",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 18,
+        "text": "Confirm the plastic container is removed from the floor",
+        "category": "housekeeping",
+        "priority": "medium"
+      },
+      {
+        "id": 19,
+        "text": "Verify the storage racks are arranged to allow for clear access and do not block any emergency exits",
+        "category": "maintenance",
+        "priority": "medium"
+      },
+      {
+        "id": 20,
+        "text": "Check the room’s interior is free from direct light and that no visible windows are uncovered",
+        "category": "security_equipment",
+        "priority": "medium"
+      },
+      {
+        "id": 21,
+        "text": "Confirm no safety signage (fire, emergency exits) is present and assess the potential for their installation",
+        "category": "compliance",
+        "priority": "low"
+      }
+    ],
+    "createdAt": "2025-10-06T13:17:17.717Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-b1f2fa78-camera_4",
+    "name": "Patroli Malam - Office Area",
+    "description": "Checklist for Office Area from patrol \"Patroli Malam\"",
+    "locationId": "loc-004",
+    "items": [
+      {
+        "id": 22,
+        "text": "Verify main entrance door is unlocked and a functioning lock is present",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 23,
+        "text": "Confirm fire extinguisher is visible on the wall, and the pin is intact",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 24,
+        "text": "Check for piles of cleaning supplies exceeding 12 inches in height on shelving units",
+        "category": "housekeeping",
+        "priority": "high"
+      },
+      {
+        "id": 25,
+        "text": "Inspect flooring for gaps or displaced tiles greater than 1 inch in diameter",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 26,
+        "text": "Verify there are no obstructions blocking the emergency exit door",
+        "category": "emergency_exits",
+        "priority": "high"
+      },
+      {
+        "id": 27,
+        "text": "Check for visible solvent containers; confirm secondary containment is present",
+        "category": "fire_safety",
+        "priority": "medium"
+      },
+      {
+        "id": 28,
+        "text": "Confirm shelving units are stable and not leaning significantly",
+        "category": "maintenance",
+        "priority": "low"
+      }
+    ],
+    "createdAt": "2025-10-06T13:17:17.717Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-2075dbaa-camera_1",
+    "name": "patrol malam 2 - Main Entrance",
+    "description": "Checklist for Main Entrance from patrol \"patrol malam 2\"",
+    "locationId": "loc-001",
+    "items": [
+      {
+        "id": 1,
+        "text": "Verify main entrance door is fully closed and the deadbolt is engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 2,
+        "text": "Confirm fire extinguisher is mounted on the wall and the pressure gauge is in the green zone",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 3,
+        "text": "Check hallway floor is clear of debris, obstructions, and trip hazards",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 4,
+        "text": "Inspect metal grating and supports for visible corrosion",
+        "category": "maintenance",
+        "priority": "medium"
+      },
+      {
+        "id": 5,
+        "text": "Verify emergency exit signage is illuminated and unobstructed",
+        "category": "emergency_exits",
+        "priority": "high"
+      },
+      {
+        "id": 6,
+        "text": "Inspect the floor for accumulation of dirt and grime",
+        "category": "housekeeping",
+        "priority": "low"
+      },
+      {
+        "id": 7,
+        "text": "Confirm the pressure gauge on the fire extinguisher is showing a reading",
+        "category": "fire_safety",
+        "priority": "medium"
+      }
+    ],
+    "createdAt": "2025-10-06T13:19:49.751Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-2075dbaa-camera_2",
+    "name": "patrol malam 2 - Parking Lot",
+    "description": "Checklist for Parking Lot from patrol \"patrol malam 2\"",
+    "locationId": "loc-002",
+    "items": [
+      {
+        "id": 8,
+        "text": "Verify main entrance door is fully closed with deadbolt engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 9,
+        "text": "Confirm fire extinguisher is mounted on the wall and pressure gauge shows green",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 10,
+        "text": "Check hallway floor is clear of boxes and pallets",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 11,
+        "text": "Inspect shelving units for loose cables and secure connections",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 12,
+        "text": "Verify emergency exit signage is visible and unobstructed",
+        "category": "emergency_exits",
+        "priority": "high"
+      },
+      {
+        "id": 13,
+        "text": "Check for dust and debris accumulation on the floor and equipment",
+        "category": "housekeeping",
+        "priority": "low"
+      },
+      {
+        "id": 14,
+        "text": "Inspect visible lighting fixtures for proper operation and brightness",
+        "category": "lighting",
+        "priority": "low"
+      }
+    ],
+    "createdAt": "2025-10-06T13:19:49.751Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-2075dbaa-camera_3",
+    "name": "patrol malam 2 - Back Exit",
+    "description": "Checklist for Back Exit from patrol \"patrol malam 2\"",
+    "locationId": "loc-003",
+    "items": [
+      {
+        "id": 15,
+        "text": "Verify main entrance door is fully closed with deadbolt engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 16,
+        "text": "Confirm fire extinguisher is mounted on the wall and pressure gauge shows green",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 17,
+        "text": "Check the bright light fixture – confirm it is dimmed to reduce glare",
+        "category": "lighting",
+        "priority": "medium"
+      },
+      {
+        "id": 18,
+        "text": "Inspect the parked SUV – confirm it is positioned to allow clear access to the entryway",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 19,
+        "text": "Verify plastic storage bins are secured or stacked to eliminate trip hazards",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 20,
+        "text": "Check for visible safety signage (emergency exit, contact information)",
+        "category": "emergency_exits",
+        "priority": "low"
+      },
+      {
+        "id": 21,
+        "text": "Inspect the floor – confirm no obstructions or debris impede movement",
+        "category": "housekeeping",
+        "priority": "low"
+      }
+    ],
+    "createdAt": "2025-10-06T13:19:49.751Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-2075dbaa-camera_4",
+    "name": "patrol malam 2 - Office Area",
+    "description": "Checklist for Office Area from patrol \"patrol malam 2\"",
+    "locationId": "loc-004",
+    "items": [
+      {
+        "id": 22,
+        "text": "Verify main entrance door is fully closed with deadbolt engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 23,
+        "text": "Confirm fire extinguisher is mounted on the wall and the pressure gauge shows green",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 24,
+        "text": "Check hallway floor is clear of stacked items and debris",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 25,
+        "text": "Inspect cleaning solutions containers – verify they are stored away from flammable materials",
+        "category": "fire_safety",
+        "priority": "medium"
+      },
+      {
+        "id": 26,
+        "text": "Check emergency exit sign is visible and illuminated",
+        "category": "emergency_exits",
+        "priority": "medium"
+      },
+      {
+        "id": 27,
+        "text": "Verify that cleaning equipment (mop buckets, cleaning solutions) are stored in an organized manner",
+        "category": "housekeeping",
+        "priority": "low"
+      },
+      {
+        "id": 28,
+        "text": "Inspect the immediate area around shelving units for obstructions or trip hazards",
+        "category": "safety_hazards",
+        "priority": "medium"
+      }
+    ],
+    "createdAt": "2025-10-06T13:19:49.751Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-958f5a98-camera_1",
+    "name": "test1234 - Main Entrance",
+    "description": "Checklist for Main Entrance from patrol \"test1234\"",
+    "locationId": "loc-001",
+    "items": [
+      {
+        "id": 1,
+        "text": "Verify main shelving unit rows are spaced to allow for clear visibility to the back of the room",
+        "category": "security_equipment",
+        "priority": "high"
+      },
+      {
+        "id": 2,
+        "text": "Confirm no obstructions block the clearly visible emergency exit signs",
+        "category": "emergency_exits",
+        "priority": "high"
+      },
+      {
+        "id": 3,
+        "text": "Check for dust accumulation on shelving units – assess if excessive (pass/fail criteria: visible dust covering >50% of unit surface)",
+        "category": "housekeeping",
+        "priority": "medium"
+      },
+      {
+        "id": 4,
+        "text": "Inspect the floor for trip hazards – confirm no exposed shelving unit supports or debris present",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 5,
+        "text": "Verify if visible shelving units appear to have locking mechanisms in place and are engaged",
+        "category": "access_control",
+        "priority": "medium"
+      },
+      {
+        "id": 6,
+        "text": "Check if any visible lighting fixtures are functioning and providing adequate illumination.",
+        "category": "lighting",
+        "priority": "low"
+      },
+      {
+        "id": 7,
+        "text": "Confirm no accumulated debris (paper, cardboard, etc.) obstructs the aisles between shelving units.",
+        "category": "housekeeping",
+        "priority": "medium"
+      }
+    ],
+    "createdAt": "2025-10-06T13:38:43.238Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-958f5a98-camera_2",
+    "name": "test1234 - Parking Lot",
+    "description": "Checklist for Parking Lot from patrol \"test1234\"",
+    "locationId": "loc-002",
+    "items": [
+      {
+        "id": 8,
+        "text": "Verify main doorway is closed and the deadbolt is engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 9,
+        "text": "Check if a fire extinguisher is visible on the wall and confirm the pressure gauge reading is within the green zone",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 10,
+        "text": "Inspect the floor for visible obstructions, debris, and trip hazards",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 11,
+        "text": "Confirm lighting is adequate to clearly see the floor and stored items",
+        "category": "lighting",
+        "priority": "medium"
+      },
+      {
+        "id": 12,
+        "text": "Check if any stored items are stacked in a manner that obstructs access to the doorway or emergency exit",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 13,
+        "text": "Observe if there is any visible dust or dirt on the floor surfaces",
+        "category": "housekeeping",
+        "priority": "low"
+      },
+      {
+        "id": 14,
+        "text": "Confirm no stacked items block the emergency exit sign visibility",
+        "category": "emergency_exits",
+        "priority": "medium"
+      }
+    ],
+    "createdAt": "2025-10-06T13:38:43.238Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-958f5a98-camera_3",
+    "name": "test1234 - Back Exit",
+    "description": "Checklist for Back Exit from patrol \"test1234\"",
+    "locationId": "loc-003",
+    "items": [
+      {
+        "id": 15,
+        "text": "Verify main entrance door is fully closed with deadbolt engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 16,
+        "text": "Confirm fire extinguisher is mounted on the wall and pressure gauge shows green",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 17,
+        "text": "Check hallway floor is clear of obstructions and debris",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 18,
+        "text": "Inspect the door frame for signs of water damage or deterioration",
+        "category": "maintenance",
+        "priority": "medium"
+      },
+      {
+        "id": 19,
+        "text": "Confirm the emergency exit sign is illuminated and unobstructed",
+        "category": "emergency_exits",
+        "priority": "high"
+      },
+      {
+        "id": 20,
+        "text": "Check the floor mat at the entrance is securely in place",
+        "category": "housekeeping",
+        "priority": "low"
+      },
+      {
+        "id": 21,
+        "text": "Inspect the desk/table for excessive dust or clutter",
+        "category": "housekeeping",
+        "priority": "low"
+      }
+    ],
+    "createdAt": "2025-10-06T13:38:43.238Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-958f5a98-camera_4",
+    "name": "test1234 - Office Area",
+    "description": "Checklist for Office Area from patrol \"test1234\"",
+    "locationId": "loc-004",
+    "items": [
+      {
+        "id": 22,
+        "text": "Verify main entrance door is unlatched and the door is open",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 23,
+        "text": "Confirm fire extinguisher is visible on the wall and the pressure gauge is in the green zone",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 24,
+        "text": "Check the floor for obstructions, buckets, and potential trip hazards",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 25,
+        "text": "Inspect shelving for signs of instability or damage",
+        "category": "maintenance",
+        "priority": "medium"
+      },
+      {
+        "id": 26,
+        "text": "Confirm the vent cover is free of dust and obstructions",
+        "category": "housekeeping",
+        "priority": "medium"
+      },
+      {
+        "id": 27,
+        "text": "Verify that cleaning supplies are neatly arranged and not spilled",
+        "category": "housekeeping",
+        "priority": "medium"
+      },
+      {
+        "id": 28,
+        "text": "Check if any items are blocking access to the floor or emergency exits",
+        "category": "safety_hazards",
+        "priority": "medium"
+      }
+    ],
+    "createdAt": "2025-10-06T13:38:43.238Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-82b7187e-camera_2",
+    "name": "AABB - Parking Lot",
+    "description": "Checklist for Parking Lot from patrol \"AABB\"",
+    "locationId": "loc-002",
+    "items": [
+      {
+        "id": 1,
+        "text": "Verify main entrance door is fully closed with deadbolt engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 2,
+        "text": "Confirm fire extinguisher is mounted on the wall and pressure gauge shows green",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 3,
+        "text": "Check hallway floor is clear of any debris or obstructions",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 4,
+        "text": "Inspect baseboards and corners for dust accumulation",
+        "category": "housekeeping",
+        "priority": "medium"
+      },
+      {
+        "id": 5,
+        "text": "Verify emergency exit sign is visible and unobstructed",
+        "category": "emergency_exits",
+        "priority": "high"
+      },
+      {
+        "id": 6,
+        "text": "Check lighting appears adequate for nighttime visibility",
+        "category": "lighting",
+        "priority": "low"
+      },
+      {
+        "id": 7,
+        "text": "Confirm no visible safety equipment (fire extinguisher, first aid kit) is missing",
+        "category": "safety_hazards",
+        "priority": "low"
+      }
+    ],
+    "createdAt": "2025-10-12T04:15:31.705Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-84c225da-camera_1",
+    "name": "AACC - Main Entrance",
+    "description": "Checklist for Main Entrance from patrol \"AACC\"",
+    "locationId": "loc-001",
+    "items": [
+      {
+        "id": 1,
+        "text": "Verify main entrance door is fully closed with deadbolt engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 2,
+        "text": "Confirm fire extinguisher is visible on the wall and pressure gauge shows green",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 3,
+        "text": "Check hallway floor for stacked boxes and debris, assessing for trip hazards",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 4,
+        "text": "Inspect cabling running to the server rack for signs of damage or overloading",
+        "category": "maintenance",
+        "priority": "medium"
+      },
+      {
+        "id": 5,
+        "text": "Verify emergency exit sign is illuminated and unobstructed",
+        "category": "emergency_exits",
+        "priority": "medium"
+      },
+      {
+        "id": 6,
+        "text": "Assess dust accumulation on the walls and equipment – note extent of dirt",
+        "category": "housekeeping",
+        "priority": "low"
+      },
+      {
+        "id": 7,
+        "text": "Confirm the presence of any visible emergency lighting fixtures",
+        "category": "lighting",
+        "priority": "low"
+      }
+    ],
+    "createdAt": "2025-10-12T04:25:30.337Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-84c225da-camera_2",
+    "name": "AACC - Parking Lot",
+    "description": "Checklist for Parking Lot from patrol \"AACC\"",
+    "locationId": "loc-002",
+    "items": [
+      {
+        "id": 8,
+        "text": "Verify main entrance door is fully closed with deadbolt engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 9,
+        "text": "Confirm fire extinguisher is mounted on the wall and pressure gauge shows green",
+        "category": "fire_safety",
+        "priority": "high"
+      },
+      {
+        "id": 10,
+        "text": "Check hallway is clear of the discarded black promotional banner",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 11,
+        "text": "Inspect the lighting – assess if the light levels are adequate for visibility",
+        "category": "lighting",
+        "priority": "medium"
+      },
+      {
+        "id": 12,
+        "text": "Verify the ‘Safety’ sign is legible and unobstructed",
+        "category": "compliance",
+        "priority": "medium"
+      },
+      {
+        "id": 13,
+        "text": "Check the wall near the door for any signs of recent patching or repair",
+        "category": "maintenance",
+        "priority": "low"
+      },
+      {
+        "id": 14,
+        "text": "Confirm the camera is securely mounted and functioning (visually)",
+        "category": "security_equipment",
+        "priority": "low"
+      }
+    ],
+    "createdAt": "2025-10-12T04:25:30.337Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-34454fe2-camera_1",
+    "name": "AAAQQWW - Main Entrance",
+    "description": "Checklist for Main Entrance from patrol \"AAAQQWW\"",
+    "locationId": "loc-001",
+    "items": [
+      {
+        "id": 1,
+        "text": "Verify the metal shelving unit displays visible rust and discoloration",
+        "category": "maintenance",
+        "priority": "high"
+      },
+      {
+        "id": 2,
+        "text": "Check if cardboard boxes are stacked within three feet of the floor",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 3,
+        "text": "Confirm the hallway floor is clear of obstructions and debris, with no visible trip hazards",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 4,
+        "text": "Inspect the nearest wall for signs of water damage, staining, or discoloration",
+        "category": "maintenance",
+        "priority": "medium"
+      },
+      {
+        "id": 5,
+        "text": "Verify that emergency exit signage is visible and unobstructed",
+        "category": "emergency_exits",
+        "priority": "high"
+      },
+      {
+        "id": 6,
+        "text": "Check the presence of a visible fire extinguisher, noting its mounting location.",
+        "category": "fire_safety",
+        "priority": "medium"
+      },
+      {
+        "id": 7,
+        "text": "Confirm that all pathways are free of stacked boxes and equipment",
+        "category": "safety_hazards",
+        "priority": "medium"
+      }
+    ],
+    "createdAt": "2025-10-14T13:50:07.765Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-34454fe2-camera_2",
+    "name": "AAAQQWW - Parking Lot",
+    "description": "Checklist for Parking Lot from patrol \"AAAQQWW\"",
+    "locationId": "loc-002",
+    "items": [
+      {
+        "id": 8,
+        "text": "Verify a dark-colored backpack is present near the wall and note its position",
+        "category": "security_equipment",
+        "priority": "high"
+      },
+      {
+        "id": 9,
+        "text": "Check the hallway floor for a visible trip hazard (small object) and confirm it is removed",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 10,
+        "text": "Inspect the wall for signs of discoloration or unevenness",
+        "category": "maintenance",
+        "priority": "medium"
+      },
+      {
+        "id": 11,
+        "text": "Confirm the fluorescent lighting is operational and producing adequate illumination",
+        "category": "lighting",
+        "priority": "medium"
+      },
+      {
+        "id": 12,
+        "text": "Verify the 'Safety' banner is present and legible",
+        "category": "compliance",
+        "priority": "low"
+      },
+      {
+        "id": 13,
+        "text": "Check the immediate area around the wall for any additional clutter or misplaced items",
+        "category": "housekeeping",
+        "priority": "low"
+      },
+      {
+        "id": 14,
+        "text": "Observe the location of emergency exits and note their accessibility",
+        "category": "emergency_exits",
+        "priority": "medium"
+      }
+    ],
+    "createdAt": "2025-10-14T13:50:07.765Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-34454fe2-camera_3",
+    "name": "AAAQQWW - Back Exit",
+    "description": "Checklist for Back Exit from patrol \"AAAQQWW\"",
+    "locationId": "loc-003",
+    "items": [
+      {
+        "id": 15,
+        "text": "Verify the main doorway is closed and the deadbolt is engaged",
+        "category": "access_control",
+        "priority": "high"
+      },
+      {
+        "id": 16,
+        "text": "Confirm the shelving unit is stable and not leaning dangerously against the wall",
+        "category": "maintenance",
+        "priority": "high"
+      },
+      {
+        "id": 17,
+        "text": "Check for visible debris or obstructions blocking any emergency exit pathways",
+        "category": "safety_hazards",
+        "priority": "high"
+      },
+      {
+        "id": 18,
+        "text": "Inspect the hallway floor for cracks, tripping hazards, and accumulated debris",
+        "category": "safety_hazards",
+        "priority": "medium"
+      },
+      {
+        "id": 19,
+        "text": "Verify the lighting is at a minimum and there are no visible signs of emergency lighting",
+        "category": "lighting",
+        "priority": "medium"
+      },
+      {
+        "id": 20,
+        "text": "Confirm the shelving unit is not adjacent to any electrical wiring or flammable materials",
+        "category": "maintenance",
+        "priority": "medium"
+      },
+      {
+        "id": 21,
+        "text": "Check that no large items are obstructing access to the emergency exit signs",
+        "category": "safety_hazards",
+        "priority": "low"
+      }
+    ],
+    "createdAt": "2025-10-14T13:50:07.765Z",
+    "updatedAt": "2026-02-07T06:53:55.482Z"
+  },
+  {
+    "id": "chk-0448520053",
+    "name": "Invalid Items Test",
+    "description": "",
+    "locationId": null,
+    "items": [
+      {
+        "id": 1,
+        "text": "Missing required fields",
+        "category": "general",
+        "priority": "medium"
+      }
+    ],
+    "createdAt": "2026-02-07T07:15:20.053Z",
+    "updatedAt": "2026-02-07T07:15:20.053Z"
+  },
+  {
+    "id": "chk-1334300918",
+    "name": "Patrol Kebersihan",
+    "description": "",
+    "locationId": "loc-001",
+    "items": [
+      {
+        "id": 1,
+        "text": "Pastikan pintu tertutup rapat",
+        "category": "general",
+        "priority": "medium"
+      },
+      {
+        "id": 2,
+        "text": "Pastikan lantai bersih tidak ada sampah",
+        "category": "general",
+        "priority": "medium"
+      },
+      {
+        "id": 3,
+        "text": "Pastikan ada kursi terlihat oleh cctv",
+        "category": "general",
+        "priority": "medium"
+      }
+    ],
+    "createdAt": "2026-02-17T13:18:20.918Z",
+    "updatedAt": "2026-02-17T13:18:20.918Z"
+  }
+]

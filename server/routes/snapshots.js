@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const snapshotService = require('../services/snapshotService');
 
 const router = express.Router();
 
@@ -15,8 +16,22 @@ router.get('/:filename', (req, res) => {
     try {
         const filename = req.params.filename;
 
-        // Security: Validate filename format (only allow patrol snapshots)
-        if (!filename || !filename.match(/^patrol-[a-f0-9-]+-camera[1-4]-[\d-T:Z]+\.jpg$/)) {
+        // Security: Validate filename format (allow patrol, test, checklist, and execution snapshots)
+        // Patterns:
+        // - patrol-{uuid}-camera{1-4}-{timestamp}.jpg
+        // - test-loc-{uuid}-{timestamp}.jpg or test-temp-{timestamp}.jpg
+        // - checklist-camera{1-4}-{timestamp}.jpg (ISO timestamp with dots allowed)
+        // - exec-exec-{uuid}-point{N}-{timestamp}.jpg
+        const validPatterns = [
+            /^patrol-[a-f0-9-]+-camera[1-4]-[\d-T:Z]+\.jpg$/,           // Patrol snapshots
+            /^test-(loc-[a-f0-9-]+|temp)-\d+\.jpg$/,                     // Test snapshots
+            /^checklist-camera[1-4]-[\d\-T:Z.]+\.jpg$/,                  // Checklist snapshots (with dots)
+            /^exec-exec-[a-f0-9-]+-point\d+-\d+\.jpg$/                   // Execution snapshots
+        ];
+
+        const isValidFilename = validPatterns.some(pattern => pattern.test(filename));
+
+        if (!filename || !isValidFilename) {
             return res.status(400).json({
                 success: false,
                 error: 'Invalid filename format'
@@ -138,6 +153,56 @@ router.get('/', (req, res) => {
         res.status(500).json({
             success: false,
             error: 'Failed to list snapshots'
+        });
+    }
+});
+
+/**
+ * POST /api/snapshots/capture - Capture a snapshot from a single camera
+ */
+router.post('/capture', async (req, res) => {
+    try {
+        const { cameraNumber } = req.body;
+
+        if (!cameraNumber || cameraNumber < 1 || cameraNumber > 4) {
+            return res.status(400).json({
+                success: false,
+                error: 'Valid cameraNumber (1-4) is required'
+            });
+        }
+
+        // Ensure snapshots directory exists
+        await snapshotService.ensureSnapshotsDirectory(SNAPSHOTS_DIR);
+
+        console.log(`📸 Capturing snapshot from camera ${cameraNumber}`);
+
+        // Create filename with timestamp
+        const timestamp = new Date().toISOString().replace(/:/g, '-');
+        const filename = `checklist-camera${cameraNumber}-${timestamp}.jpg`;
+        const outputPath = path.join(SNAPSHOTS_DIR, filename);
+
+        // Capture snapshot using snapshot service
+        const result = await snapshotService.captureSnapshot(cameraNumber, outputPath);
+
+        if (result.success) {
+            res.json({
+                success: true,
+                snapshotPath: result.path,
+                filename: filename,
+                message: 'Snapshot captured successfully'
+            });
+        } else {
+            res.status(500).json({
+                success: false,
+                error: result.error || 'Failed to capture snapshot'
+            });
+        }
+    } catch (error) {
+        console.error('Error capturing snapshot:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Internal server error',
+            message: error.message
         });
     }
 });

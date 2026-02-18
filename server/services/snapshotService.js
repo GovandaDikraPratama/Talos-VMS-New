@@ -3,35 +3,24 @@ const fs = require('fs').promises;
 const path = require('path');
 const { spawn } = require('child_process');
 const axios = require('axios');
+const { getCameras } = require('../utils/cameraConfig');
 
 /**
  * Simple Snapshot Service for capturing single frames from cameras
- * Uses HTTP endpoints with FFmpeg fallback for reliability
+ * Camera URLs are loaded from /config file for easy modification
  */
 class SnapshotService {
     constructor() {
-        this.cameras = {
-            1: {
-                name: 'Main Entrance',
-                httpUrl: 'http://admin:cctv1234!@192.168.12.120/ISAPI/Streaming/channels/101/picture',
-                rtspUrl: 'rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/101'
-            },
-            2: {
-                name: 'Parking Lot',
-                httpUrl: 'http://admin:cctv1234!@192.168.12.120/ISAPI/Streaming/channels/201/picture',
-                rtspUrl: 'rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/201'
-            },
-            3: {
-                name: 'Back Exit',
-                httpUrl: 'http://admin:cctv1234!@192.168.12.120/ISAPI/Streaming/channels/301/picture',
-                rtspUrl: 'rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/301'
-            },
-            4: {
-                name: 'Office Area',
-                httpUrl: 'http://admin:cctv1234!@192.168.12.120/ISAPI/Streaming/channels/401/picture',
-                rtspUrl: 'rtsp://admin:cctv1234!@192.168.12.120:554/Streaming/Channels/401'
-            }
-        };
+        // Load camera configuration from /config file
+        // This allows easy modification without changing code
+        try {
+            this.cameras = getCameras();
+            console.log('📹 SnapshotService: Camera configuration loaded from /config');
+        } catch (error) {
+            console.error('❌ SnapshotService: Failed to load camera config:', error.message);
+            // Fallback to empty object to prevent crashes
+            this.cameras = {};
+        }
     }
 
     /**
@@ -49,16 +38,24 @@ class SnapshotService {
 
         console.log(`📸 Capturing snapshot from Camera ${cameraId}: ${camera.name}`);
 
-        // Check if we should use test mode (when cameras are not available)
-        const testMode = process.env.NODE_ENV === 'development' || process.env.SNAPSHOT_TEST_MODE === 'true';
+        // Check if we should use test mode (only when explicitly enabled)
+        const testMode = process.env.SNAPSHOT_TEST_MODE === 'true';
 
         if (testMode) {
             console.log(`🧪 Using test mode for snapshot capture (Camera ${cameraId})`);
             return await this.captureTestSnapshot(cameraId, camera.name, outputPath);
         }
 
-        // Use HTTP ISAPI endpoint directly
+        // Try HTTP ISAPI endpoint first
         const httpResult = await this.captureSnapshotHTTP(camera, outputPath);
+
+        // If HTTP failed, fallback to FFmpeg via RTSP
+        if (!httpResult.success) {
+            console.log(`⚠️ HTTP capture failed for Camera ${cameraId}, trying FFmpeg via RTSP...`);
+            const ffmpegResult = await this.captureSnapshotFFmpeg(camera, outputPath);
+            return ffmpegResult;
+        }
+
         return httpResult;
     }
 
@@ -68,12 +65,12 @@ class SnapshotService {
     async captureSnapshotHTTP(camera, outputPath) {
         return new Promise((resolve) => {
             // Use curl to download the image directly with digest auth
+            // The camera.httpUrl already contains credentials (e.g., http://admin:password@ip/path)
             const curlArgs = [
                 '--digest',
-                '-u', 'admin:cctv1234!',
                 camera.httpUrl,
                 '--output', outputPath,
-                '--max-time', '5',
+                '--max-time', '2',
                 '--silent'
             ];
 
@@ -84,7 +81,7 @@ class SnapshotService {
             const timeout = setTimeout(() => {
                 curl.kill();
                 resolve({ success: false, error: 'Curl timeout' });
-            }, 6000);
+            }, 3000);
 
             curl.on('close', async (code) => {
                 clearTimeout(timeout);
@@ -122,30 +119,52 @@ class SnapshotService {
 
     /**
      * Capture snapshot using FFmpeg (fallback method)
+     * Includes retry logic for busy cameras
      */
-    async captureSnapshotFFmpeg(camera, outputPath) {
+    async captureSnapshotFFmpeg(camera, outputPath, retryCount = 0) {
+        const maxRetries = 2; // Try up to 3 times total (initial + 2 retries)
+
         return new Promise((resolve) => {
             const ffmpegArgs = [
+                '-y', // Overwrite output file (must be first)
                 '-fflags', '+genpts',
                 '-rtsp_transport', 'tcp',
+                '-timeout', '5000000', // 5 second timeout in microseconds
                 '-i', camera.rtspUrl,
                 '-frames:v', '1',
                 '-q:v', '2',
-                '-y', // Overwrite output file
+                '-f', 'image2', // Force image2 muxer
+                '-update', '1', // Write single image without sequence pattern
                 outputPath
             ];
 
+            console.log(`🎬 FFmpeg snapshot command: ffmpeg ${ffmpegArgs.join(' ')}`);
+
             const ffmpeg = spawn('ffmpeg', ffmpegArgs, {
-                stdio: ['ignore', 'ignore', 'pipe']
+                stdio: ['ignore', 'pipe', 'pipe']
+            });
+
+            let stderrData = '';
+
+            // Capture stderr for debugging
+            ffmpeg.stderr.on('data', (data) => {
+                stderrData += data.toString();
             });
 
             const timeout = setTimeout(() => {
-                ffmpeg.kill();
-                resolve({ success: false, error: 'FFmpeg timeout' });
-            }, 5000); // 5 second timeout
+                console.log(`⏱️ FFmpeg timeout after 10s for ${camera.name}`);
+                ffmpeg.kill('SIGKILL');
+                resolve({ success: false, error: 'FFmpeg timeout after 10 seconds' });
+            }, 10000); // 10 second timeout
 
             ffmpeg.on('close', async (code) => {
                 clearTimeout(timeout);
+
+                // Log last part of stderr for debugging
+                if (stderrData) {
+                    const lastLines = stderrData.split('\n').slice(-5).join('\n');
+                    console.log(`📹 FFmpeg stderr (last 5 lines):\n${lastLines}`);
+                }
 
                 if (code === 0) {
                     try {
@@ -160,18 +179,29 @@ class SnapshotService {
                                 method: 'ffmpeg'
                             });
                         } else {
-                            resolve({ success: false, error: 'FFmpeg snapshot file too small' });
+                            console.warn(`⚠️ FFmpeg snapshot file too small: ${stats.size} bytes`);
+                            resolve({ success: false, error: `FFmpeg snapshot file too small: ${stats.size} bytes` });
                         }
                     } catch (error) {
+                        console.error(`❌ FFmpeg snapshot file not found: ${outputPath}`);
                         resolve({ success: false, error: 'FFmpeg snapshot file not found' });
                     }
+                } else if (code === 8 && retryCount < maxRetries) {
+                    // Exit code 8 usually means server error (500), retry after short delay
+                    console.log(`⚠️ FFmpeg exit code 8 (server error), retrying (${retryCount + 1}/${maxRetries})...`);
+                    setTimeout(async () => {
+                        const retryResult = await this.captureSnapshotFFmpeg(camera, outputPath, retryCount + 1);
+                        resolve(retryResult);
+                    }, 2000); // Wait 2 seconds before retry
                 } else {
+                    console.error(`❌ FFmpeg exited with code ${code} for ${camera.name}`);
                     resolve({ success: false, error: `FFmpeg exited with code ${code}` });
                 }
             });
 
             ffmpeg.on('error', (error) => {
                 clearTimeout(timeout);
+                console.error(`❌ FFmpeg spawn error for ${camera.name}:`, error.message);
                 resolve({ success: false, error: `FFmpeg error: ${error.message}` });
             });
         });

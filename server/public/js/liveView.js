@@ -13,36 +13,92 @@ const LiveView = {
     /**
      * Initialize Live View system
      */
-    init() {
-        console.log('📹 Live View DISABLED for performance optimization');
+    async init() {
+        console.log('📹 Initializing Live View system');
 
-        // Disable live view to improve PC performance
-        // Initialize camera configurations without streaming
-        this.initCameras();
+        // Initialize camera configurations from API
+        await this.initCameras();
 
-        // Skip streaming initialization to save resources
-        // this.startAllStreams();
-        // this.startStatusMonitoring();
-        // this.setupEventHandlers();
+        // Start streaming for all cameras
+        this.startAllStreams();
 
-        console.log('⚠️ Live View streams disabled - use Patrol page only');
+        // Start status monitoring
+        this.startStatusMonitoring();
+
+        // Setup event handlers
+        this.setupEventHandlers();
+
+        console.log('✅ Live View initialized successfully');
     },
 
     /**
-     * Initialize camera configurations
+     * Initialize camera configurations from API
+     * Fetches camera config from /api/cameras (locations.json)
      */
-    initCameras() {
-        this.cameras = {
-            1: { name: 'Main Entrance', status: 'offline', streamUrl: '/stream/camera1' },
-            2: { name: 'Parking Lot', status: 'offline', streamUrl: '/stream/camera2' },
-            3: { name: 'Back Exit', status: 'offline', streamUrl: '/stream/camera3' },
-            4: { name: 'Office Area', status: 'offline', streamUrl: '/stream/camera4' }
-        };
+    async initCameras() {
+        try {
+            console.log('🔄 Fetching camera configuration from API...');
 
-        // Initialize retry attempts
-        for (let i = 1; i <= 4; i++) {
-            this.retryAttempts[i] = 0;
+            const response = await fetch('/api/cameras');
+            const result = await response.json();
+
+            if (result.success && result.data) {
+                // Build cameras object from API data
+                this.cameras = {};
+                Object.values(result.data).forEach(camera => {
+                    this.cameras[camera.id] = {
+                        name: camera.name,
+                        locationId: camera.locationId,
+                        status: 'offline',
+                        streamUrl: `/stream/camera${camera.id}`
+                    };
+                });
+
+                // Initialize retry attempts
+                Object.keys(this.cameras).forEach(cameraId => {
+                    this.retryAttempts[cameraId] = 0;
+                });
+
+                console.log(`✅ Loaded ${Object.keys(this.cameras).length} cameras from API:`, this.cameras);
+            } else {
+                throw new Error('Failed to load cameras from API');
+            }
+        } catch (error) {
+            console.error('❌ Error loading cameras from API:', error);
+            console.warn('⚠️  Falling back to default camera configuration');
+
+            // Fallback to hardcoded config if API fails
+            this.cameras = {
+                1: { name: 'Main Entrance', status: 'offline', streamUrl: '/stream/camera1' },
+                2: { name: 'Parking Lot', status: 'offline', streamUrl: '/stream/camera2' },
+                3: { name: 'Back Exit', status: 'offline', streamUrl: '/stream/camera3' },
+                4: { name: 'Office Area', status: 'offline', streamUrl: '/stream/camera4' }
+            };
+
+            // Initialize retry attempts
+            for (let i = 1; i <= 4; i++) {
+                this.retryAttempts[i] = 0;
+            }
         }
+    },
+
+    /**
+     * Reload camera configuration and restart streams
+     * Call this after updating locations in UI
+     */
+    async reloadCameras() {
+        console.log('🔄 Reloading camera configuration...');
+
+        // Stop all current streams
+        this.stopAllStreams();
+
+        // Reload camera config from API
+        await this.initCameras();
+
+        // Restart streams
+        this.startAllStreams();
+
+        console.log('✅ Camera configuration reloaded');
     },
 
     /**
@@ -51,9 +107,26 @@ const LiveView = {
     startAllStreams() {
         console.log('🚀 Starting streams for all cameras');
 
-        for (let cameraId = 1; cameraId <= 4; cameraId++) {
-            this.startCameraStream(cameraId);
-        }
+        // Iterate through all configured cameras (dynamic)
+        Object.keys(this.cameras).forEach(cameraId => {
+            this.startCameraStream(parseInt(cameraId));
+        });
+    },
+
+    /**
+     * Stop all camera streams
+     */
+    stopAllStreams() {
+        console.log('🛑 Stopping all camera streams');
+
+        Object.keys(this.cameras).forEach(cameraId => {
+            const streamImg = document.getElementById(`stream-${cameraId}`);
+            if (streamImg) {
+                streamImg.src = '';
+                streamImg.style.display = 'none';
+            }
+            this.updateCameraState(parseInt(cameraId), 'offline');
+        });
     },
 
     /**
