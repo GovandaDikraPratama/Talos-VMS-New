@@ -160,5 +160,37 @@
     "notes": [],
     "createdAt": "2026-02-18T16:20:31.632Z",
     "updatedAt": "2026-02-18T16:20:31.632Z"
+  },
+  {
+    "id": "icd-1853060801",
+    "title": "Pastikan lantai bersih tanpa ada kotoran",
+    "description": "Item not mentioned in AI analysis - requires manual verification",
+    "status": "Draft",
+    "priority": "medium",
+    "category": "general",
+    "locationId": "loc-001",
+    "locationName": "Main Entrancee",
+    "executionId": "exec-153db8d9-05a0-46bf-996a-54af9f40e406",
+    "snapshotUrl": "/api/snapshots/exec-exec-153db8d9-05a0-46bf-996a-54af9f40e406-point1-1771853042564.jpg",
+    "reporter": "SYSTEM",
+    "notes": [],
+    "createdAt": "2026-02-23T13:24:20.801Z",
+    "updatedAt": "2026-02-23T13:24:20.801Z"
+  },
+  {
+    "id": "icd-1853060802",
+    "title": "Pastikan pintu tertutup",
+    "description": "Item not mentioned in AI analysis - requires manual verification",
+    "status": "Draft",
+    "priority": "medium",
+    "category": "general",
+    "locationId": "loc-001",
+    "locationName": "Main Entrancee",
+    "executionId": "exec-153db8d9-05a0-46bf-996a-54af9f40e406",
+    "snapshotUrl": "/api/snapshots/exec-exec-153db8d9-05a0-46bf-996a-54af9f40e406-point1-1771853042564.jpg",
+    "reporter": "SYSTEM",
+    "notes": [],
+    "createdAt": "2026-02-23T13:24:20.802Z",
+    "updatedAt": "2026-02-23T13:24:20.802Z"
   }
 ]

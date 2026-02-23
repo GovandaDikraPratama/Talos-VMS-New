@@ -802,5 +802,41 @@
     ],
     "createdAt": "2026-02-18T16:20:10.064Z",
     "updatedAt": "2026-02-18T16:20:31.635Z"
+  },
+  {
+    "id": "sched-1853036889",
+    "scheduleNumber": "PS#00024",
+    "title": "Patroli Malam 23 Feb",
+    "description": "",
+    "routeId": "f5033890-d0ac-45bd-a67e-aecb0a2e48e5",
+    "dueDate": "2026-02-23",
+    "dueTime": "00:00",
+    "assignedTo": "Unassigned",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-153db8d9-05a0-46bf-996a-54af9f40e406",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-02-23T13:23:56.889Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-02-23T13:24:02.563Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-153db8d9-05a0-46bf-996a-54af9f40e406",
+        "timestamp": "2026-02-23T13:24:20.804Z"
+      }
+    ],
+    "createdAt": "2026-02-23T13:23:56.889Z",
+    "updatedAt": "2026-02-23T13:24:20.804Z"
   }
 ]

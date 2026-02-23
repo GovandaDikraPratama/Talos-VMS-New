@@ -978,5 +978,27 @@
     ],
     "createdAt": "2026-02-17T13:18:20.918Z",
     "updatedAt": "2026-02-17T13:18:20.918Z"
+  },
+  {
+    "id": "chk-1852946823",
+    "name": "Patrol Kebersihan Malam",
+    "description": "",
+    "locationId": "loc-001",
+    "items": [
+      {
+        "id": 1,
+        "text": "Pastikan lantai bersih tanpa ada kotoran",
+        "category": "general",
+        "priority": "medium"
+      },
+      {
+        "id": 2,
+        "text": "Pastikan pintu tertutup",
+        "category": "general",
+        "priority": "medium"
+      }
+    ],
+    "createdAt": "2026-02-23T13:22:26.823Z",
+    "updatedAt": "2026-02-23T13:22:26.823Z"
   }
 ]
