@@ -748,6 +748,42 @@
                             No items added yet. Click "Add Item" to create checklist items.
                         </div>
                     </div>
+                    <!-- Inline Add Item Form (hidden by default) -->
+                    <div id="addItemForm" style="display: none; border: 1px solid #007bff; border-radius: 4px; padding: 12px; margin-top: 10px; background: #f0f7ff;">
+                        <div class="form-group" style="margin-bottom: 8px;">
+                            <label style="font-size: 0.85rem;">Item Text *</label>
+                            <input type="text" id="newItemText" placeholder="e.g., Check door locks are secured" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box;">
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                            <div style="flex: 1;">
+                                <label style="font-size: 0.85rem;">Category</label>
+                                <select id="newItemCategory" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
+                                    <option value="general">General</option>
+                                    <option value="access_control">Access Control</option>
+                                    <option value="fire_safety">Fire Safety</option>
+                                    <option value="safety_hazards">Safety Hazards</option>
+                                    <option value="equipment">Equipment</option>
+                                    <option value="perimeter">Perimeter</option>
+                                </select>
+                            </div>
+                            <div style="flex: 1;">
+                                <label style="font-size: 0.85rem;">Priority</label>
+                                <select id="newItemPriority" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" id="confirmAddItemBtn" class="btn btn-primary btn-sm">
+                                <i class="fas fa-check"></i> Add
+                            </button>
+                            <button type="button" id="cancelAddItemBtn" class="btn btn-secondary btn-sm">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
                     <button type="button" id="addChecklistItemBtn" class="btn btn-secondary" style="margin-top: 10px;">
                         <i class="fas fa-plus"></i> Add Item
                     </button>
@@ -855,6 +891,35 @@
                     <div id="patrolPointsList" style="border: 1px solid #dee2e6; border-radius: 4px; padding: 10px; min-height: 150px; max-height: 400px; overflow-y: auto; background: #f8f9fa; margin-bottom: 10px;">
                         <div style="text-align: center; padding: 1rem; color: #666;">
                             No patrol points added yet. Click "Add Patrol Point" to build the route.
+                        </div>
+                    </div>
+                    <!-- Inline Add Patrol Point Form (hidden by default) -->
+                    <div id="addPointForm" style="display: none; border: 1px solid #007bff; border-radius: 4px; padding: 12px; margin-bottom: 10px; background: #f0f7ff;">
+                        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                            <div style="flex: 2;">
+                                <label style="font-size: 0.85rem;">Location *</label>
+                                <select id="newPointLocation" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
+                                    <option value="">-- Select Location --</option>
+                                </select>
+                            </div>
+                            <div style="flex: 2;">
+                                <label style="font-size: 0.85rem;">Checklist (optional)</label>
+                                <select id="newPointChecklist" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
+                                    <option value="">-- None --</option>
+                                </select>
+                            </div>
+                            <div style="flex: 3;">
+                                <label style="font-size: 0.85rem;">Notes (optional)</label>
+                                <input type="text" id="newPointNotes" placeholder="e.g., Check all doors" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" id="confirmAddPointBtn" class="btn btn-primary btn-sm">
+                                <i class="fas fa-check"></i> Add
+                            </button>
+                            <button type="button" id="cancelAddPointBtn" class="btn btn-secondary btn-sm">
+                                Cancel
+                            </button>
                         </div>
                     </div>
                     <button type="button" id="addPatrolPointBtn" class="btn btn-secondary">

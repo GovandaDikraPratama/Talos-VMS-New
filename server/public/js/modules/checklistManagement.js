@@ -45,9 +45,17 @@ class ChecklistManagement {
       this.saveChecklist();
     });
 
-    // Add item button
+    // Add item button — show inline form
     document.getElementById('addChecklistItemBtn')?.addEventListener('click', () => {
-      this.addItem();
+      this.showAddItemForm();
+    });
+
+    document.getElementById('confirmAddItemBtn')?.addEventListener('click', () => {
+      this.confirmAddItem();
+    });
+
+    document.getElementById('cancelAddItemBtn')?.addEventListener('click', () => {
+      this.hideAddItemForm();
     });
 
     // AI Generation button
@@ -299,47 +307,70 @@ class ChecklistManagement {
   }
 
   /**
-   * Add new item
+   * Show inline add/edit item form
    */
-  addItem() {
-    const text = prompt('Enter checklist item text:');
-    if (!text || !text.trim()) return;
+  showAddItemForm() {
+    this._editingIndex = null;
+    document.getElementById('newItemText').value = '';
+    document.getElementById('newItemCategory').value = 'general';
+    document.getElementById('newItemPriority').value = 'medium';
+    document.getElementById('addItemForm').style.display = 'block';
+    document.getElementById('newItemText').focus();
+  }
 
-    const category = prompt('Category (access_control, fire_safety, safety_hazards, etc):', 'general');
-    const priority = prompt('Priority (high, medium, low):', 'medium');
+  /**
+   * Hide inline add/edit item form
+   */
+  hideAddItemForm() {
+    document.getElementById('addItemForm').style.display = 'none';
+    this._editingIndex = null;
+  }
 
-    this.currentItems.push({
-      id: this.nextItemId++,
-      text: text.trim(),
-      category: category || 'general',
-      priority: priority || 'medium'
-    });
+  /**
+   * Confirm add or save edit from inline form
+   */
+  confirmAddItem() {
+    const text = document.getElementById('newItemText').value.trim();
+    if (!text) {
+      document.getElementById('newItemText').focus();
+      return;
+    }
+    const category = document.getElementById('newItemCategory').value;
+    const priority = document.getElementById('newItemPriority').value;
 
+    if (this._editingIndex !== null) {
+      this.currentItems[this._editingIndex] = {
+        ...this.currentItems[this._editingIndex],
+        text,
+        category,
+        priority
+      };
+    } else {
+      this.currentItems.push({
+        id: this.nextItemId++,
+        text,
+        category,
+        priority
+      });
+    }
+
+    this.hideAddItemForm();
     this.renderItems();
   }
 
   /**
-   * Edit item
+   * Edit item — prefill inline form with existing data
    */
   editItem(index) {
     const item = this.currentItems[index];
     if (!item) return;
 
-    const text = prompt('Edit item text:', item.text);
-    if (text === null) return; // Cancelled
-
-    const category = prompt('Category:', item.category);
-    const priority = prompt('Priority (high, medium, low):', item.priority);
-
-    if (text.trim()) {
-      this.currentItems[index] = {
-        ...item,
-        text: text.trim(),
-        category: category || item.category,
-        priority: priority || item.priority
-      };
-      this.renderItems();
-    }
+    this._editingIndex = index;
+    document.getElementById('newItemText').value = item.text;
+    document.getElementById('newItemCategory').value = item.category || 'general';
+    document.getElementById('newItemPriority').value = item.priority || 'medium';
+    document.getElementById('addItemForm').style.display = 'block';
+    document.getElementById('newItemText').focus();
   }
 
   /**

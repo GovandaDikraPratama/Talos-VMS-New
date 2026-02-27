@@ -47,7 +47,13 @@ class RouteManagement {
 
     // Add patrol point button
     document.getElementById('addPatrolPointBtn')?.addEventListener('click', () => {
-      this.addPatrolPoint();
+      this.showAddPointForm();
+    });
+    document.getElementById('confirmAddPointBtn')?.addEventListener('click', () => {
+      this.confirmAddPoint();
+    });
+    document.getElementById('cancelAddPointBtn')?.addEventListener('click', () => {
+      this.hideAddPointForm();
     });
 
     // Close modal on backdrop click
@@ -208,6 +214,7 @@ class RouteManagement {
     modal.style.display = 'none';
     this.editingId = null;
     this.currentPoints = [];
+    this.hideAddPointForm();
   }
 
   /**
@@ -260,47 +267,80 @@ class RouteManagement {
   }
 
   /**
-   * Add new patrol point
+   * Show inline add/edit patrol point form
    */
-  addPatrolPoint() {
-    // Simple prompt-based UI (can be enhanced with a modal later)
-    const locationId = this.promptForLocation('Select location for patrol point:');
-    if (!locationId) return;
+  showAddPointForm() {
+    this._editingPointIndex = null;
 
-    const checklistId = this.promptForChecklist('Select checklist (or cancel for none):');
-    const notes = prompt('Notes (optional):') || '';
-
-    this.currentPoints.push({
-      ordinal: this.currentPoints.length + 1,
-      locationId,
-      checklistId: checklistId || null,
-      notes
+    const locSelect = document.getElementById('newPointLocation');
+    locSelect.innerHTML = '<option value="">-- Select Location --</option>';
+    this.locations.forEach(loc => {
+      locSelect.innerHTML += `<option value="${loc.id}">${this.escapeHtml(loc.name)}</option>`;
     });
 
+    const chkSelect = document.getElementById('newPointChecklist');
+    chkSelect.innerHTML = '<option value="">-- None --</option>';
+    this.checklists.forEach(chk => {
+      chkSelect.innerHTML += `<option value="${chk.id}">${this.escapeHtml(chk.name)}</option>`;
+    });
+
+    document.getElementById('newPointNotes').value = '';
+    document.getElementById('addPointForm').style.display = 'block';
+    document.getElementById('newPointLocation').focus();
+  }
+
+  /**
+   * Hide inline add/edit patrol point form
+   */
+  hideAddPointForm() {
+    document.getElementById('addPointForm').style.display = 'none';
+    this._editingPointIndex = null;
+  }
+
+  /**
+   * Confirm add or edit patrol point from inline form
+   */
+  confirmAddPoint() {
+    const locationId = document.getElementById('newPointLocation').value;
+    if (!locationId) {
+      document.getElementById('newPointLocation').focus();
+      return;
+    }
+    const checklistId = document.getElementById('newPointChecklist').value || null;
+    const notes = document.getElementById('newPointNotes').value.trim();
+
+    if (this._editingPointIndex !== null) {
+      this.currentPoints[this._editingPointIndex] = {
+        ...this.currentPoints[this._editingPointIndex],
+        locationId,
+        checklistId,
+        notes
+      };
+    } else {
+      this.currentPoints.push({
+        ordinal: this.currentPoints.length + 1,
+        locationId,
+        checklistId,
+        notes
+      });
+    }
+
+    this.hideAddPointForm();
     this.renderPatrolPoints();
   }
 
   /**
-   * Edit patrol point
+   * Edit patrol point (pre-fill inline form)
    */
   editPatrolPoint(index) {
     const point = this.currentPoints[index];
     if (!point) return;
 
-    const locationId = this.promptForLocation('Select location:', point.locationId);
-    if (!locationId) return;
-
-    const checklistId = this.promptForChecklist('Select checklist (or cancel for none):', point.checklistId);
-    const notes = prompt('Notes:', point.notes) || '';
-
-    this.currentPoints[index] = {
-      ordinal: index + 1,
-      locationId,
-      checklistId: checklistId || null,
-      notes
-    };
-
-    this.renderPatrolPoints();
+    this.showAddPointForm();
+    this._editingPointIndex = index;
+    document.getElementById('newPointLocation').value = point.locationId || '';
+    document.getElementById('newPointChecklist').value = point.checklistId || '';
+    document.getElementById('newPointNotes').value = point.notes || '';
   }
 
   /**
@@ -356,74 +396,6 @@ class RouteManagement {
     }));
 
     this.renderPatrolPoints();
-  }
-
-  /**
-   * Prompt for location selection
-   */
-  promptForLocation(message, currentValue = null) {
-    const locationList = this.locations.map((loc, i) =>
-      `${i + 1}. ${loc.name} (${loc.id})`
-    ).join('\n');
-
-    const currentLoc = currentValue
-      ? this.locations.find(l => l.id === currentValue)
-      : null;
-
-    const currentText = currentLoc ? ` [Current: ${currentLoc.name}]` : '';
-
-    const input = prompt(`${message}${currentText}\n\n${locationList}\n\nEnter number or location ID:`);
-    if (!input) return null;
-
-    // Try to parse as number first
-    const num = parseInt(input);
-    if (!isNaN(num) && num > 0 && num <= this.locations.length) {
-      return this.locations[num - 1].id;
-    }
-
-    // Try to find by ID
-    const location = this.locations.find(l => l.id === input);
-    if (location) {
-      return location.id;
-    }
-
-    this.showError('Invalid location selection');
-    return null;
-  }
-
-  /**
-   * Prompt for checklist selection
-   */
-  promptForChecklist(message, currentValue = null) {
-    const checklistList = this.checklists.map((chk, i) =>
-      `${i + 1}. ${chk.name} (${chk.id})`
-    ).join('\n');
-
-    const currentChk = currentValue
-      ? this.checklists.find(c => c.id === currentValue)
-      : null;
-
-    const currentText = currentChk ? ` [Current: ${currentChk.name}]` : '';
-
-    const input = prompt(`${message}${currentText}\n\n0. None\n${checklistList}\n\nEnter number or checklist ID (0 for none):`);
-    if (input === null) return currentValue; // Cancelled
-
-    if (input === '0' || input === '') return null;
-
-    // Try to parse as number first
-    const num = parseInt(input);
-    if (!isNaN(num) && num > 0 && num <= this.checklists.length) {
-      return this.checklists[num - 1].id;
-    }
-
-    // Try to find by ID
-    const checklist = this.checklists.find(c => c.id === input);
-    if (checklist) {
-      return checklist.id;
-    }
-
-    this.showError('Invalid checklist selection');
-    return currentValue;
   }
 
   /**
