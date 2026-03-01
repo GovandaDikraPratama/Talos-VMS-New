@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TALOS - Video Management System</title>
     <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 </head>
 <body>
@@ -368,6 +369,7 @@
                                 </tr>
                             </tbody>
                         </table>
+                        <div id="checklistsPagination" class="pagination-container"></div>
                     </div>
                 </div>
 
@@ -400,6 +402,7 @@
                                 </tr>
                             </tbody>
                         </table>
+                        <div id="routesPagination" class="pagination-container"></div>
                     </div>
                 </div>
 
@@ -466,6 +469,7 @@
                                 <tr><td colspan="7" style="text-align: center;">Loading...</td></tr>
                             </tbody>
                         </table>
+                        <div id="schedulesPagination" class="pagination-container"></div>
                     </div>
                 </div>
 
@@ -522,7 +526,7 @@
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th>Execution ID</th>
+                                    <th>Report #</th>
                                     <th>Route</th>
                                     <th>Schedule</th>
                                     <th>Date/Time</th>
@@ -535,6 +539,7 @@
                                 <tr><td colspan="7" style="text-align: center;">Loading...</td></tr>
                             </tbody>
                         </table>
+                        <div id="reportsPagination" class="pagination-container"></div>
                     </div>
                 </div>
 
@@ -609,6 +614,7 @@
                                 <tr><td colspan="7" style="text-align: center;">Loading...</td></tr>
                             </tbody>
                         </table>
+                        <div id="incidentsPagination" class="pagination-container"></div>
                     </div>
                 </div>
             </div>
@@ -639,62 +645,87 @@
     <!-- Location Modal -->
     <div id="locationModal" class="modal">
         <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="locationModalTitle">Add New Location</h3>
+            <div class="modal-header location-modal-header">
+                <div class="modal-header-title">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3 id="locationModalTitle">Add New Location</h3>
+                </div>
                 <button class="modal-close" id="closeLocationModal">&times;</button>
             </div>
             <form id="locationForm">
-                <div class="form-group">
-                    <label for="locationName">Name *</label>
-                    <input type="text" id="locationName" required placeholder="e.g., Main Entrance">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="locationName">
+                            <i class="fas fa-tag"></i> Name <span class="required">*</span>
+                        </label>
+                        <input type="text" id="locationName" required placeholder="e.g., Main Entrance">
+                    </div>
+                    <div class="form-group">
+                        <label for="locationType">
+                            <i class="fas fa-layer-group"></i> Type <span class="required">*</span>
+                        </label>
+                        <select id="locationType" required>
+                            <option value="camera">Camera</option>
+                            <option value="checkpoint">Checkpoint</option>
+                            <option value="zone">Zone</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="cameraNumberGroup">
+                        <label for="locationCameraNumber">
+                            <i class="fas fa-video"></i> Camera Number (Live View Position)
+                        </label>
+                        <select id="locationCameraNumber">
+                            <option value="">None (Not shown in Live View)</option>
+                            <option value="1">Camera 1 (Top Left)</option>
+                            <option value="2">Camera 2 (Top Right)</option>
+                            <option value="3">Camera 3 (Bottom Left)</option>
+                            <option value="4">Camera 4 (Bottom Right)</option>
+                        </select>
+                        <small style="color: #666; display: block; margin-top: 0.25rem;">Select which position this camera appears in Live View grid</small>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="locationChannel">
+                                <i class="fas fa-hashtag"></i> Channel
+                            </label>
+                            <input type="text" id="locationChannel" placeholder="e.g., 101">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="locationRtspUrl">
+                            <i class="fas fa-link"></i> RTSP URL
+                        </label>
+                        <input type="text" id="locationRtspUrl" placeholder="rtsp://admin:pass@192.168.1.100:554/...">
+                    </div>
+                    <div class="form-group">
+                        <label for="locationHttpUrl">
+                            <i class="fas fa-globe"></i> HTTP URL
+                        </label>
+                        <input type="text" id="locationHttpUrl" placeholder="http://admin:pass@192.168.1.100/ISAPI/...">
+                    </div>
+                    <div class="form-group">
+                        <label for="locationDescription">
+                            <i class="fas fa-align-left"></i> Description
+                        </label>
+                        <textarea id="locationDescription" rows="3" placeholder="Optional description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="locationEnabled" checked>
+                            <span>Enabled</span>
+                        </label>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="locationType">Type *</label>
-                    <select id="locationType" required>
-                        <option value="camera">Camera</option>
-                        <option value="checkpoint">Checkpoint</option>
-                        <option value="zone">Zone</option>
-                    </select>
-                </div>
-                <div class="form-group" id="cameraNumberGroup">
-                    <label for="locationCameraNumber">Camera Number (Live View Position) *</label>
-                    <select id="locationCameraNumber">
-                        <option value="">None (Not shown in Live View)</option>
-                        <option value="1">Camera 1 (Top Left)</option>
-                        <option value="2">Camera 2 (Top Right)</option>
-                        <option value="3">Camera 3 (Bottom Left)</option>
-                        <option value="4">Camera 4 (Bottom Right)</option>
-                    </select>
-                    <small style="color: #666; display: block; margin-top: 0.25rem;">Select which position this camera appears in Live View grid</small>
-                </div>
-                <div class="form-group">
-                    <label for="locationChannel">Channel</label>
-                    <input type="text" id="locationChannel" placeholder="e.g., 101">
-                </div>
-                <div class="form-group">
-                    <label for="locationRtspUrl">RTSP URL</label>
-                    <input type="text" id="locationRtspUrl" placeholder="rtsp://admin:pass@192.168.1.100:554/...">
-                </div>
-                <div class="form-group">
-                    <label for="locationHttpUrl">HTTP URL</label>
-                    <input type="text" id="locationHttpUrl" placeholder="http://admin:pass@192.168.1.100/ISAPI/...">
-                </div>
-                <div class="form-group">
-                    <label for="locationDescription">Description</label>
-                    <textarea id="locationDescription" rows="3" placeholder="Optional description"></textarea>
-                </div>
-                <div class="form-group">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="locationEnabled" checked>
-                        <span>Enabled</span>
-                    </label>
-                </div>
-                <div class="form-actions">
+                <div class="modal-footer">
                     <button type="button" id="testConnectionBtn" class="btn btn-secondary">
                         <i class="fas fa-plug"></i> Test Connection
                     </button>
-                    <button type="button" id="cancelLocationBtn" class="btn btn-secondary">Cancel</button>
-                    <button type="button" id="saveLocationBtn" class="btn btn-primary">Save</button>
+                    <button type="button" id="cancelLocationBtn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="button" id="saveLocationBtn" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save
+                    </button>
                 </div>
             </form>
         </div>
@@ -722,75 +753,92 @@
     <!-- Checklist Modal -->
     <div id="checklistModal" class="modal">
         <div class="modal-content" style="max-width: 800px;">
-            <div class="modal-header">
-                <h3 id="checklistModalTitle">Add New Checklist</h3>
+            <div class="modal-header checklist-modal-header">
+                <div class="modal-header-title">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3 id="checklistModalTitle">Add New Checklist</h3>
+                </div>
                 <button class="modal-close" id="closeChecklistModal">&times;</button>
             </div>
             <form id="checklistForm">
-                <div class="form-group">
-                    <label for="checklistName">Name *</label>
-                    <input type="text" id="checklistName" required placeholder="e.g., Main Entrance Security Checks">
-                </div>
-                <div class="form-group">
-                    <label for="checklistLocation">Location</label>
-                    <select id="checklistLocation">
-                        <option value="">None (General Checklist)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="checklistDescription">Description</label>
-                    <textarea id="checklistDescription" rows="2" placeholder="Optional description of this checklist"></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Checklist Items *</label>
-                    <div id="checklistItemsList" style="border: 1px solid #dee2e6; border-radius: 4px; padding: 10px; min-height: 100px; max-height: 300px; overflow-y: auto; background: #f8f9fa;">
-                        <div style="text-align: center; padding: 1rem; color: #666;">
-                            No items added yet. Click "Add Item" to create checklist items.
-                        </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="checklistName">
+                            <i class="fas fa-tag"></i> Name <span class="required">*</span>
+                        </label>
+                        <input type="text" id="checklistName" required placeholder="e.g., Main Entrance Security Checks">
                     </div>
-                    <!-- Inline Add Item Form (hidden by default) -->
-                    <div id="addItemForm" style="display: none; border: 1px solid #007bff; border-radius: 4px; padding: 12px; margin-top: 10px; background: #f0f7ff;">
-                        <div class="form-group" style="margin-bottom: 8px;">
-                            <label style="font-size: 0.85rem;">Item Text *</label>
-                            <input type="text" id="newItemText" placeholder="e.g., Check door locks are secured" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box;">
-                        </div>
-                        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
-                            <div style="flex: 1;">
-                                <label style="font-size: 0.85rem;">Category</label>
-                                <select id="newItemCategory" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
-                                    <option value="general">General</option>
-                                    <option value="access_control">Access Control</option>
-                                    <option value="fire_safety">Fire Safety</option>
-                                    <option value="safety_hazards">Safety Hazards</option>
-                                    <option value="equipment">Equipment</option>
-                                    <option value="perimeter">Perimeter</option>
-                                </select>
-                            </div>
-                            <div style="flex: 1;">
-                                <label style="font-size: 0.85rem;">Priority</label>
-                                <select id="newItemPriority" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
-                                    <option value="medium">Medium</option>
-                                    <option value="high">High</option>
-                                    <option value="low">Low</option>
-                                </select>
+                    <div class="form-group">
+                        <label for="checklistLocation">
+                            <i class="fas fa-map-marker-alt"></i> Location
+                        </label>
+                        <select id="checklistLocation">
+                            <option value="">None (General Checklist)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="checklistDescription">
+                            <i class="fas fa-align-left"></i> Description
+                        </label>
+                        <textarea id="checklistDescription" rows="2" placeholder="Optional description of this checklist"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-list-check"></i> Checklist Items <span class="required">*</span>
+                        </label>
+                        <div id="checklistItemsList" style="border: 1px solid #dee2e6; border-radius: 4px; padding: 10px; min-height: 100px; max-height: 300px; overflow-y: auto; background: #f8f9fa;">
+                            <div style="text-align: center; padding: 1rem; color: #666;">
+                                No items added yet. Click "Add Item" to create checklist items.
                             </div>
                         </div>
-                        <div style="display: flex; gap: 8px;">
-                            <button type="button" id="confirmAddItemBtn" class="btn btn-primary btn-sm">
-                                <i class="fas fa-check"></i> Add
-                            </button>
-                            <button type="button" id="cancelAddItemBtn" class="btn btn-secondary btn-sm">
-                                Cancel
-                            </button>
+                        <!-- Inline Add Item Form (hidden by default) -->
+                        <div id="addItemForm" style="display: none; border: 1px solid #007bff; border-radius: 4px; padding: 12px; margin-top: 10px; background: #f0f7ff;">
+                            <div class="form-group" style="margin-bottom: 8px;">
+                                <label style="font-size: 0.85rem;">Item Text *</label>
+                                <input type="text" id="newItemText" placeholder="e.g., Check door locks are secured" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <div style="flex: 1;">
+                                    <label style="font-size: 0.85rem;">Category</label>
+                                    <select id="newItemCategory" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
+                                        <option value="general">General</option>
+                                        <option value="access_control">Access Control</option>
+                                        <option value="fire_safety">Fire Safety</option>
+                                        <option value="safety_hazards">Safety Hazards</option>
+                                        <option value="equipment">Equipment</option>
+                                        <option value="perimeter">Perimeter</option>
+                                    </select>
+                                </div>
+                                <div style="flex: 1;">
+                                    <label style="font-size: 0.85rem;">Priority</label>
+                                    <select id="newItemPriority" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
+                                        <option value="medium">Medium</option>
+                                        <option value="high">High</option>
+                                        <option value="low">Low</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button type="button" id="confirmAddItemBtn" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-check"></i> Add
+                                </button>
+                                <button type="button" id="cancelAddItemBtn" class="btn btn-secondary btn-sm">
+                                    Cancel
+                                </button>
+                            </div>
                         </div>
+                        <button type="button" id="addChecklistItemBtn" class="btn btn-secondary" style="margin-top: 10px;">
+                            <i class="fas fa-plus"></i> Add Item
+                        </button>
                     </div>
-                    <button type="button" id="addChecklistItemBtn" class="btn btn-secondary" style="margin-top: 10px;">
-                        <i class="fas fa-plus"></i> Add Item
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancelChecklistBtn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
                     </button>
-                </div>
-                <div class="form-actions">
-                    <button type="button" id="cancelChecklistBtn" class="btn btn-secondary">Cancel</button>
-                    <button type="button" id="saveChecklistBtn" class="btn btn-primary">Save Checklist</button>
+                    <button type="button" id="saveChecklistBtn" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Checklist
+                    </button>
                 </div>
             </form>
         </div>
@@ -867,68 +915,84 @@
     <!-- Route Modal -->
     <div id="routeModal" class="modal">
         <div class="modal-content" style="max-width: 900px;">
-            <div class="modal-header">
-                <h3 id="routeModalTitle">Add New Route</h3>
+            <div class="modal-header route-modal-header">
+                <div class="modal-header-title">
+                    <i class="fas fa-route"></i>
+                    <h3 id="routeModalTitle">Add New Route</h3>
+                </div>
                 <button class="modal-close" id="closeRouteModal">&times;</button>
             </div>
             <form id="routeForm">
-                <div class="form-group">
-                    <label for="routeName">Route Name *</label>
-                    <input type="text" id="routeName" required placeholder="e.g., Night Security Patrol">
-                </div>
-                <div class="form-group">
-                    <label for="routeDescription">Description</label>
-                    <textarea id="routeDescription" rows="2" placeholder="Optional description of this route"></textarea>
-                </div>
-                <div class="form-group">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="routeEnabled" checked>
-                        <span>Enabled</span>
-                    </label>
-                </div>
-                <div class="form-group">
-                    <label>Patrol Points * <small style="color: #666;">(ordered sequence of checkpoints)</small></label>
-                    <div id="patrolPointsList" style="border: 1px solid #dee2e6; border-radius: 4px; padding: 10px; min-height: 150px; max-height: 400px; overflow-y: auto; background: #f8f9fa; margin-bottom: 10px;">
-                        <div style="text-align: center; padding: 1rem; color: #666;">
-                            No patrol points added yet. Click "Add Patrol Point" to build the route.
-                        </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="routeName">
+                            <i class="fas fa-tag"></i> Route Name <span class="required">*</span>
+                        </label>
+                        <input type="text" id="routeName" required placeholder="e.g., Night Security Patrol">
                     </div>
-                    <!-- Inline Add Patrol Point Form (hidden by default) -->
-                    <div id="addPointForm" style="display: none; border: 1px solid #007bff; border-radius: 4px; padding: 12px; margin-bottom: 10px; background: #f0f7ff;">
-                        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
-                            <div style="flex: 2;">
-                                <label style="font-size: 0.85rem;">Location *</label>
-                                <select id="newPointLocation" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
-                                    <option value="">-- Select Location --</option>
-                                </select>
-                            </div>
-                            <div style="flex: 2;">
-                                <label style="font-size: 0.85rem;">Checklist (optional)</label>
-                                <select id="newPointChecklist" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
-                                    <option value="">-- None --</option>
-                                </select>
-                            </div>
-                            <div style="flex: 3;">
-                                <label style="font-size: 0.85rem;">Notes (optional)</label>
-                                <input type="text" id="newPointNotes" placeholder="e.g., Check all doors" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box;">
-                            </div>
-                        </div>
-                        <div style="display: flex; gap: 8px;">
-                            <button type="button" id="confirmAddPointBtn" class="btn btn-primary btn-sm">
-                                <i class="fas fa-check"></i> Add
-                            </button>
-                            <button type="button" id="cancelAddPointBtn" class="btn btn-secondary btn-sm">
-                                Cancel
-                            </button>
-                        </div>
+                    <div class="form-group">
+                        <label for="routeDescription">
+                            <i class="fas fa-align-left"></i> Description
+                        </label>
+                        <textarea id="routeDescription" rows="2" placeholder="Optional description of this route"></textarea>
                     </div>
-                    <button type="button" id="addPatrolPointBtn" class="btn btn-secondary">
-                        <i class="fas fa-plus"></i> Add Patrol Point
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="routeEnabled" checked>
+                            <span>Enabled</span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-map-signs"></i> Patrol Points <span class="required">*</span>
+                            <small style="color: #666; font-weight: normal;">(ordered sequence of checkpoints)</small>
+                        </label>
+                        <div id="patrolPointsList" style="border: 1px solid #dee2e6; border-radius: 4px; padding: 10px; min-height: 150px; max-height: 400px; overflow-y: auto; background: #f8f9fa; margin-bottom: 10px;">
+                            <div style="text-align: center; padding: 1rem; color: #666;">
+                                No patrol points added yet. Click "Add Patrol Point" to build the route.
+                            </div>
+                        </div>
+                        <!-- Inline Add Patrol Point Form (hidden by default) -->
+                        <div id="addPointForm" style="display: none; border: 1px solid #007bff; border-radius: 4px; padding: 12px; margin-bottom: 10px; background: #f0f7ff;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <div style="flex: 2;">
+                                    <label style="font-size: 0.85rem;">Location *</label>
+                                    <select id="newPointLocation" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
+                                        <option value="">-- Select Location --</option>
+                                    </select>
+                                </div>
+                                <div style="flex: 2;">
+                                    <label style="font-size: 0.85rem;">Checklist (optional)</label>
+                                    <select id="newPointChecklist" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
+                                        <option value="">-- None --</option>
+                                    </select>
+                                </div>
+                                <div style="flex: 3;">
+                                    <label style="font-size: 0.85rem;">Notes (optional)</label>
+                                    <input type="text" id="newPointNotes" placeholder="e.g., Check all doors" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box;">
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button type="button" id="confirmAddPointBtn" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-check"></i> Add
+                                </button>
+                                <button type="button" id="cancelAddPointBtn" class="btn btn-secondary btn-sm">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" id="addPatrolPointBtn" class="btn btn-secondary">
+                            <i class="fas fa-plus"></i> Add Patrol Point
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancelRouteBtn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
                     </button>
-                </div>
-                <div class="form-actions">
-                    <button type="button" id="cancelRouteBtn" class="btn btn-secondary">Cancel</button>
-                    <button type="button" id="saveRouteBtn" class="btn btn-primary">Save Route</button>
+                    <button type="button" id="saveRouteBtn" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Route
+                    </button>
                 </div>
             </form>
         </div>
@@ -937,51 +1001,77 @@
     <!-- Schedule Modal -->
     <div id="scheduleModal" class="modal">
         <div class="modal-content">
-            <h3 id="scheduleModalTitle">Create New Schedule</h3>
+            <div class="modal-header schedule-modal-header">
+                <div class="modal-header-title">
+                    <i class="fas fa-calendar-plus"></i>
+                    <h3 id="scheduleModalTitle">Create New Schedule</h3>
+                </div>
+                <button class="modal-close" type="button" onclick="scheduleManagement.closeModal()">&times;</button>
+            </div>
             <form id="scheduleForm">
                 <input type="hidden" id="scheduleId">
-                <div class="form-group">
-                    <label for="scheduleTitle">Title *</label>
-                    <input type="text" id="scheduleTitle" required>
-                </div>
-                <div class="form-group">
-                    <label for="scheduleDescription">Description</label>
-                    <textarea id="scheduleDescription" rows="3"></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="scheduleRoute">Route *</label>
-                    <select id="scheduleRoute" required>
-                        <option value="">Select Route</option>
-                    </select>
-                </div>
-                <div class="form-row">
+                <div class="modal-body">
                     <div class="form-group">
-                        <label for="scheduleDueDate">Due Date *</label>
-                        <input type="date" id="scheduleDueDate" required>
+                        <label for="scheduleTitle">
+                            <i class="fas fa-tag"></i> Title <span class="required">*</span>
+                        </label>
+                        <input type="text" id="scheduleTitle" required placeholder="Enter schedule title">
                     </div>
                     <div class="form-group">
-                        <label for="scheduleDueTime">Due Time</label>
-                        <input type="time" id="scheduleDueTime">
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="scheduleAssignedTo">Assigned To</label>
-                        <input type="text" id="scheduleAssignedTo">
+                        <label for="scheduleDescription">
+                            <i class="fas fa-align-left"></i> Description
+                        </label>
+                        <textarea id="scheduleDescription" rows="3" placeholder="Optional description..."></textarea>
                     </div>
                     <div class="form-group">
-                        <label for="schedulePriority">Priority</label>
-                        <select id="schedulePriority">
-                            <option value="Low">Low</option>
-                            <option value="Medium" selected>Medium</option>
-                            <option value="High">High</option>
-                            <option value="Critical">Critical</option>
+                        <label for="scheduleRoute">
+                            <i class="fas fa-route"></i> Route <span class="required">*</span>
+                        </label>
+                        <select id="scheduleRoute" required>
+                            <option value="">Select Route</option>
                         </select>
                     </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="scheduleDueDate">
+                                <i class="fas fa-calendar"></i> Due Date <span class="required">*</span>
+                            </label>
+                            <input type="date" id="scheduleDueDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="scheduleDueTime">
+                                <i class="fas fa-clock"></i> Due Time
+                            </label>
+                            <input type="time" id="scheduleDueTime">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="scheduleAssignedTo">
+                                <i class="fas fa-user"></i> Assigned To
+                            </label>
+                            <input type="text" id="scheduleAssignedTo" placeholder="Guard name or team">
+                        </div>
+                        <div class="form-group">
+                            <label for="schedulePriority">
+                                <i class="fas fa-flag"></i> Priority
+                            </label>
+                            <select id="schedulePriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
-                <div class="modal-actions">
-                    <button type="button" onclick="scheduleManagement.closeModal()" class="btn btn-secondary">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Schedule</button>
+                <div class="modal-footer">
+                    <button type="button" onclick="scheduleManagement.closeModal()" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Schedule
+                    </button>
                 </div>
             </form>
         </div>

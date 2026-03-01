@@ -9,6 +9,27 @@ const dataManager = new DataManager();
  * Read-only access to patrol execution results
  */
 
+// Backfill reportNumber for existing executions that don't have it
+(async () => {
+  try {
+    const all = await dataManager.readAll('executions');
+    const needsBackfill = all.some(e => !e.reportNumber);
+    if (needsBackfill) {
+      const sorted = [...all].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+      let counter = 1;
+      for (const exec of sorted) {
+        if (!exec.reportNumber) {
+          await dataManager.update('executions', exec.id, { reportNumber: counter });
+        }
+        counter++;
+      }
+      console.log(`✅ Backfilled reportNumber for ${sorted.filter(e => !e.reportNumber).length} executions`);
+    }
+  } catch (err) {
+    console.error('Backfill reportNumber error:', err);
+  }
+})();
+
 // GET /api/executions - Get all executions with filtering
 router.get('/', async (req, res) => {
   try {

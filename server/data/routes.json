@@ -786,5 +786,49 @@
     "enabled": true,
     "createdAt": "2026-02-23T13:23:39.272Z",
     "updatedAt": "2026-02-23T13:23:39.272Z"
+  },
+  {
+    "id": "8db88291-6dc9-49c8-ad38-5da6b805bffc",
+    "name": "Patrol 28 Feb",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-1852946823",
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2026-03-01T11:33:50.115Z",
+    "updatedAt": "2026-03-01T11:33:50.115Z"
+  },
+  {
+    "id": "71b3415f-850a-4466-b4c1-52f36d797475",
+    "name": "Patrol AI",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-1852946823",
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": "chk-1852946823",
+        "notes": ""
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-004",
+        "checklistId": "chk-1852946823",
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2026-03-01T14:46:48.899Z",
+    "updatedAt": "2026-03-01T14:46:48.899Z"
   }
 ]

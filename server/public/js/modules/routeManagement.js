@@ -10,6 +10,9 @@ class RouteManagement {
     this.checklists = [];
     this.editingId = null;
     this.currentPoints = [];
+    this.currentPage = 1;
+    this.pageSize = 10;
+    this.sortedData = [];
   }
 
   /**
@@ -123,7 +126,10 @@ class RouteManagement {
     const tbody = document.getElementById('routesTableBody');
     if (!tbody) return;
 
-    if (this.routes.length === 0) {
+    this.sortedData = [...this.routes].reverse();
+    this.currentPage = 1;
+
+    if (this.sortedData.length === 0) {
       tbody.innerHTML = `
         <tr>
           <td colspan="5" style="text-align: center; padding: 2rem; color: #666;">
@@ -131,10 +137,22 @@ class RouteManagement {
           </td>
         </tr>
       `;
+      document.getElementById('routesPagination').innerHTML = '';
       return;
     }
 
-    tbody.innerHTML = this.routes.map(route => `
+    this.renderPageRows(tbody);
+    this.renderPagination(this.sortedData.length, 'routesPagination', 'routeManagement');
+  }
+
+  /**
+   * Render current page rows
+   */
+  renderPageRows(tbody) {
+    const start = (this.currentPage - 1) * this.pageSize;
+    const pageData = this.sortedData.slice(start, start + this.pageSize);
+
+    tbody.innerHTML = pageData.map(route => `
       <tr>
         <td>${this.escapeHtml(route.name)}</td>
         <td>${route.patrolPoints.length}</td>
@@ -155,6 +173,56 @@ class RouteManagement {
         </td>
       </tr>
     `).join('');
+  }
+
+  /**
+   * Navigate to a specific page
+   */
+  goToPage(page) {
+    const totalPages = Math.ceil(this.sortedData.length / this.pageSize);
+    if (page < 1 || page > totalPages) return;
+    this.currentPage = page;
+    const tbody = document.getElementById('routesTableBody');
+    this.renderPageRows(tbody);
+    this.renderPagination(this.sortedData.length, 'routesPagination', 'routeManagement');
+  }
+
+  /**
+   * Render pagination controls
+   */
+  renderPagination(total, containerId, moduleName) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    if (total === 0) { container.innerHTML = ''; return; }
+
+    const totalPages = Math.ceil(total / this.pageSize);
+    const start = (this.currentPage - 1) * this.pageSize + 1;
+    const end = Math.min(this.currentPage * this.pageSize, total);
+
+    let startPage = Math.max(1, this.currentPage - 2);
+    let endPage = Math.min(totalPages, startPage + 4);
+    if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
+
+    let pageButtons = '';
+    for (let i = startPage; i <= endPage; i++) {
+      pageButtons += `<button class="page-btn${i === this.currentPage ? ' active' : ''}"
+          onclick="${moduleName}.goToPage(${i})">${i}</button>`;
+    }
+
+    container.innerHTML = `
+      <span class="pagination-info">Showing ${start}–${end} of ${total}</span>
+      <div class="pagination-controls">
+        <button class="btn btn-sm btn-secondary" onclick="${moduleName}.goToPage(${this.currentPage - 1})"
+            ${this.currentPage === 1 ? 'disabled' : ''}>
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        ${pageButtons}
+        <button class="btn btn-sm btn-secondary" onclick="${moduleName}.goToPage(${this.currentPage + 1})"
+            ${this.currentPage === totalPages ? 'disabled' : ''}>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    `;
   }
 
   /**

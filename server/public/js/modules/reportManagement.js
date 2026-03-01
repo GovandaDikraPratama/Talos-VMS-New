@@ -7,6 +7,9 @@ const reportManagement = {
   currentExecutions: [],
   currentFilter: {},
   isInitialized: false,
+  currentPage: 1,
+  pageSize: 10,
+  sortedData: [],
 
   /**
    * Initialize the module
@@ -137,7 +140,10 @@ const reportManagement = {
     const tbody = document.getElementById('executionsTableBody');
     if (!tbody) return;
 
-    if (executions.length === 0) {
+    this.sortedData = [...executions].sort((a, b) => new Date(b.startTime) - new Date(a.startTime));
+    this.currentPage = 1;
+
+    if (this.sortedData.length === 0) {
       tbody.innerHTML = `
         <tr>
           <td colspan="7" style="text-align: center; padding: 2rem; color: #666;">
@@ -146,10 +152,22 @@ const reportManagement = {
           </td>
         </tr>
       `;
+      document.getElementById('reportsPagination').innerHTML = '';
       return;
     }
 
-    tbody.innerHTML = executions.map(execution => {
+    this.renderPageRows(tbody);
+    this.renderPagination(this.sortedData.length, 'reportsPagination', 'reportManagement');
+  },
+
+  /**
+   * Render current page rows
+   */
+  renderPageRows(tbody) {
+    const start = (this.currentPage - 1) * this.pageSize;
+    const pageData = this.sortedData.slice(start, start + this.pageSize);
+
+    tbody.innerHTML = pageData.map(execution => {
       const successRate = execution.summary.totalPoints > 0
         ? Math.round((execution.summary.completedPoints / execution.summary.totalPoints) * 100)
         : 0;
@@ -157,7 +175,7 @@ const reportManagement = {
       return `
         <tr onclick="reportManagement.viewExecutionDetail('${execution.id}')" style="cursor: pointer;">
           <td>
-            <strong>${execution.id.substring(0, 12)}...</strong>
+            <strong>${this.formatReportNumber(execution)}</strong>
           </td>
           <td>${this.escapeHtml(execution.routeName)}</td>
           <td>${this.escapeHtml(execution.scheduleName)}</td>
@@ -193,6 +211,56 @@ const reportManagement = {
   },
 
   /**
+   * Navigate to a specific page
+   */
+  goToPage(page) {
+    const totalPages = Math.ceil(this.sortedData.length / this.pageSize);
+    if (page < 1 || page > totalPages) return;
+    this.currentPage = page;
+    const tbody = document.getElementById('executionsTableBody');
+    this.renderPageRows(tbody);
+    this.renderPagination(this.sortedData.length, 'reportsPagination', 'reportManagement');
+  },
+
+  /**
+   * Render pagination controls
+   */
+  renderPagination(total, containerId, moduleName) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    if (total === 0) { container.innerHTML = ''; return; }
+
+    const totalPages = Math.ceil(total / this.pageSize);
+    const start = (this.currentPage - 1) * this.pageSize + 1;
+    const end = Math.min(this.currentPage * this.pageSize, total);
+
+    let startPage = Math.max(1, this.currentPage - 2);
+    let endPage = Math.min(totalPages, startPage + 4);
+    if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
+
+    let pageButtons = '';
+    for (let i = startPage; i <= endPage; i++) {
+      pageButtons += `<button class="page-btn${i === this.currentPage ? ' active' : ''}"
+          onclick="${moduleName}.goToPage(${i})">${i}</button>`;
+    }
+
+    container.innerHTML = `
+      <span class="pagination-info">Showing ${start}–${end} of ${total}</span>
+      <div class="pagination-controls">
+        <button class="btn btn-sm btn-secondary" onclick="${moduleName}.goToPage(${this.currentPage - 1})"
+            ${this.currentPage === 1 ? 'disabled' : ''}>
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        ${pageButtons}
+        <button class="btn btn-sm btn-secondary" onclick="${moduleName}.goToPage(${this.currentPage + 1})"
+            ${this.currentPage === totalPages ? 'disabled' : ''}>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    `;
+  },
+
+  /**
    * View execution detail
    */
   async viewExecutionDetail(executionId) {
@@ -210,112 +278,134 @@ const reportManagement = {
   },
 
   /**
-   * Show execution detail modal
+   * Show execution detail modal (redesigned)
    */
   showExecutionDetail(execution) {
     const modal = document.getElementById('executionDetailModal');
     if (!modal) return;
 
     const detailBody = document.getElementById('executionDetailBody');
-
     const successRate = execution.summary.totalPoints > 0
       ? Math.round((execution.summary.completedPoints / execution.summary.totalPoints) * 100)
       : 0;
 
+    const rateColor = successRate >= 70 ? '#22c55e' : successRate >= 30 ? '#f59e0b' : '#ef4444';
+
     detailBody.innerHTML = `
-      <div class="execution-detail">
-        <!-- Header -->
-        <div class="detail-header">
-          <div>
-            <h3>Execution Report</h3>
-            <p class="text-muted">ID: ${execution.id}</p>
+      <div class="exec-detail">
+
+        <!-- HEADER -->
+        <div class="exec-detail-header">
+          <div class="exec-detail-title">
+            <h3>${this.escapeHtml(execution.routeName)}</h3>
+            <div class="exec-detail-meta-row">
+              <span class="exec-id-badge">${this.formatReportNumber(execution)}</span>
+              <span class="exec-meta-sep">&middot;</span>
+              <span class="exec-meta-item"><i class="fas fa-calendar-alt"></i> ${this.escapeHtml(execution.scheduleName)}</span>
+            </div>
           </div>
-          <span class="badge badge-${this.getStatusClass(execution.status)}" style="font-size: 1rem; padding: 0.5rem 1rem;">
-            ${execution.status}
+          <span class="badge badge-${this.getStatusClass(execution.status)} exec-status-badge">
+            ${execution.status.toUpperCase()}
           </span>
         </div>
 
-        <!-- Summary Stats -->
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-value">${execution.summary.totalPoints}</div>
-            <div class="stat-label">Total Points</div>
+        <!-- STATS BAR -->
+        <div class="exec-stats-bar">
+          <div class="exec-stat-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span class="exec-stat-value">${execution.summary.totalPoints}</span>
+            <span class="exec-stat-label">Total Points</span>
           </div>
-          <div class="stat-card">
-            <div class="stat-value" style="color: #22c55e;">${execution.summary.completedPoints}</div>
-            <div class="stat-label">Completed</div>
+          <div class="exec-stat-item success">
+            <i class="fas fa-check-circle"></i>
+            <span class="exec-stat-value">${execution.summary.completedPoints}</span>
+            <span class="exec-stat-label">Completed</span>
           </div>
-          <div class="stat-card">
-            <div class="stat-value" style="color: #ef4444;">${execution.summary.totalPoints - execution.summary.completedPoints}</div>
-            <div class="stat-label">Failed</div>
+          <div class="exec-stat-item danger">
+            <i class="fas fa-times-circle"></i>
+            <span class="exec-stat-value">${execution.summary.totalPoints - execution.summary.completedPoints}</span>
+            <span class="exec-stat-label">Failed</span>
           </div>
-          <div class="stat-card">
-            <div class="stat-value">${successRate}%</div>
-            <div class="stat-label">Success Rate</div>
+          <div class="exec-stat-item">
+            <i class="fas fa-chart-pie"></i>
+            <span class="exec-stat-value" style="color:${rateColor}">${successRate}%</span>
+            <span class="exec-stat-label">Success Rate</span>
+            <div class="exec-stat-bar"><div class="exec-stat-bar-fill" style="width:${successRate}%;background:${rateColor}"></div></div>
           </div>
-          <div class="stat-card">
-            <div class="stat-value">${execution.summary.passedChecks}</div>
-            <div class="stat-label">Passed Checks</div>
+          <div class="exec-stat-item success">
+            <i class="fas fa-clipboard-check"></i>
+            <span class="exec-stat-value">${execution.summary.passedChecks}</span>
+            <span class="exec-stat-label">Passed Checks</span>
           </div>
-          <div class="stat-card">
-            <div class="stat-value" style="color: #f59e0b;">${execution.summary.failedChecks}</div>
-            <div class="stat-label">Failed Checks</div>
-          </div>
-        </div>
-
-        <!-- Execution Info -->
-        <div class="detail-grid">
-          <div class="detail-item">
-            <strong>Route:</strong>
-            <span>${this.escapeHtml(execution.routeName)}</span>
-          </div>
-          <div class="detail-item">
-            <strong>Schedule:</strong>
-            <span>${this.escapeHtml(execution.scheduleName)}</span>
-          </div>
-          <div class="detail-item">
-            <strong>Start Time:</strong>
-            <span>${this.formatDateTime(execution.startTime)}</span>
-          </div>
-          <div class="detail-item">
-            <strong>End Time:</strong>
-            <span>${this.formatDateTime(execution.endTime)}</span>
-          </div>
-          <div class="detail-item">
-            <strong>Duration:</strong>
-            <span>${execution.summary.duration}</span>
-          </div>
-          <div class="detail-item">
-            <strong>Incidents Created:</strong>
-            <span>${execution.summary.incidentsCreated}</span>
+          <div class="exec-stat-item warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span class="exec-stat-value">${execution.summary.failedChecks}</span>
+            <span class="exec-stat-label">Failed Checks</span>
           </div>
         </div>
 
-        <!-- Point Results -->
-        <div class="detail-section">
-          <h4>Point-by-Point Results</h4>
-          <div class="point-results">
+        <!-- METADATA GRID -->
+        <div class="exec-meta-grid">
+          <div class="exec-meta-card">
+            <span class="exec-meta-label"><i class="fas fa-route"></i> Route</span>
+            <span class="exec-meta-value">${this.escapeHtml(execution.routeName)}</span>
+          </div>
+          <div class="exec-meta-card">
+            <span class="exec-meta-label"><i class="fas fa-calendar-alt"></i> Schedule</span>
+            <span class="exec-meta-value">${this.escapeHtml(execution.scheduleName)}</span>
+          </div>
+          <div class="exec-meta-card">
+            <span class="exec-meta-label"><i class="fas fa-stopwatch"></i> Duration</span>
+            <span class="exec-meta-value">${execution.summary.duration || '&mdash;'}</span>
+          </div>
+          <div class="exec-meta-card">
+            <span class="exec-meta-label"><i class="fas fa-play-circle"></i> Start Time</span>
+            <span class="exec-meta-value">${this.formatDateTime(execution.startTime)}</span>
+          </div>
+          <div class="exec-meta-card">
+            <span class="exec-meta-label"><i class="fas fa-stop-circle"></i> End Time</span>
+            <span class="exec-meta-value">${this.formatDateTime(execution.endTime)}</span>
+          </div>
+          <div class="exec-meta-card ${execution.summary.incidentsCreated > 0 ? 'exec-meta-card--warn' : ''}">
+            <span class="exec-meta-label"><i class="fas fa-exclamation-circle"></i> Incidents</span>
+            <span class="exec-meta-value">${execution.summary.incidentsCreated}</span>
+          </div>
+        </div>
+
+        <!-- POINT RESULTS -->
+        <div class="exec-section">
+          <h4 class="exec-section-title">
+            <i class="fas fa-map-signs"></i> Point-by-Point Results
+            <span class="exec-section-count">${execution.pointResults.length} points</span>
+          </h4>
+          <div class="exec-point-list">
             ${execution.pointResults.map(point => this.renderPointResult(point)).join('')}
           </div>
         </div>
 
-        <!-- Incidents -->
+        <!-- INCIDENTS -->
         ${execution.incidents && execution.incidents.length > 0 ? `
-          <div class="detail-section">
-            <h4>Related Incidents (${execution.incidents.length})</h4>
-            <div class="incidents-list">
+          <div class="exec-section">
+            <h4 class="exec-section-title">
+              <i class="fas fa-fire-alt"></i> Related Incidents
+              <span class="exec-section-count">${execution.incidents.length}</span>
+            </h4>
+            <div class="exec-incidents-list">
               ${execution.incidents.map(incident => `
-                <div class="incident-item" onclick="reportManagement.viewIncident('${incident.id}')">
-                  <div class="incident-header">
+                <div class="exec-incident-card exec-incident--${incident.status.toLowerCase()}"
+                     onclick="reportManagement.viewIncident('${incident.id}')">
+                  <div class="exec-incident-top">
                     <strong>${this.escapeHtml(incident.title)}</strong>
-                    <span class="badge badge-${incident.status.toLowerCase()}">${incident.status}</span>
+                    <span class="badge badge-${this.getStatusClass(incident.status)}">${incident.status}</span>
                   </div>
-                  <p class="text-muted">${this.escapeHtml(incident.description || 'No description')}</p>
+                  <p class="exec-incident-desc">${this.escapeHtml(incident.description || 'No description')}</p>
+                  <span class="exec-incident-arrow"><i class="fas fa-arrow-right"></i></span>
                 </div>
               `).join('')}
             </div>
           </div>
         ` : ''}
+
       </div>
     `;
 
@@ -323,61 +413,137 @@ const reportManagement = {
   },
 
   /**
-   * Render single point result
+   * Render single point result (redesigned)
    */
   renderPointResult(point) {
-    const statusIcon = point.status === 'completed'
-      ? '<i class="fas fa-check-circle" style="color: #22c55e;"></i>'
-      : '<i class="fas fa-times-circle" style="color: #ef4444;"></i>';
+    const isCompleted = point.status === 'completed';
+    const statusIcon = isCompleted
+      ? '<i class="fas fa-check-circle" style="color:#22c55e"></i>'
+      : '<i class="fas fa-times-circle" style="color:#ef4444"></i>';
+
+    // Checklist progress
+    let checklistHtml = '';
+    if (point.checklistVerification) {
+      const cv = point.checklistVerification;
+      const total = cv.passedChecks + cv.failedChecks;
+      const pct = total > 0 ? Math.round((cv.passedChecks / total) * 100) : 0;
+      const pctColor = pct >= 70 ? '#22c55e' : pct >= 40 ? '#f59e0b' : '#ef4444';
+
+      checklistHtml = `
+        <div class="exec-point-checklist">
+          <div class="exec-checklist-header">
+            <span class="exec-checklist-name">${this.escapeHtml(cv.checklistName)}</span>
+            <span class="exec-checklist-score" style="color:${pctColor}">${cv.passedChecks}/${total} pass</span>
+          </div>
+          <div class="exec-progress-bar">
+            <div class="exec-progress-fill" style="width:${pct}%;background:${pctColor}"></div>
+          </div>
+          <div class="exec-checklist-items">
+            ${cv.items.map(item => `
+              <div class="exec-check-item exec-check-item--${item.status}">
+                <span class="exec-check-icon">${item.status === 'pass' ? '✅' : '❌'}</span>
+                <div class="exec-check-body">
+                  <span class="exec-check-text">${this.escapeHtml(item.checklistItem)}</span>
+                  ${item.status === 'fail' && item.aiReasoning ? `
+                    <span class="exec-check-reason">${this.escapeHtml(item.aiReasoning)}</span>
+                  ` : ''}
+                </div>
+                <span class="exec-check-priority exec-priority--${item.priority}">${item.priority}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // AI Analysis (collapsible)
+    let aiHtml = '';
+    if (point.aiAnalysis) {
+      const shortText = point.aiAnalysis.length > 200
+        ? point.aiAnalysis.substring(0, 200) + '\u2026'
+        : point.aiAnalysis;
+      const needsToggle = point.aiAnalysis.length > 200;
+      const uid = `ai-${point.ordinal}-${Date.now()}`;
+
+      aiHtml = `
+        <div class="exec-ai-section">
+          <div class="exec-ai-header">
+            <i class="fas fa-robot"></i> <strong>AI Analysis</strong>
+          </div>
+          <div class="exec-ai-body">
+            <p class="exec-ai-short" id="${uid}-short">${this.escapeHtml(shortText)}</p>
+            ${needsToggle ? `
+              <p class="exec-ai-full" id="${uid}-full" style="display:none">${this.escapeHtml(point.aiAnalysis)}</p>
+              <button class="exec-ai-toggle" onclick="reportManagement.toggleAiAnalysis(this, '${uid}')">
+                <i class="fas fa-chevron-down"></i> Show more
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    const hasImage = !!point.snapshotUrl;
 
     return `
-      <div class="point-result-card ${point.status}">
-        <div class="point-header">
-          <div>
+      <div class="exec-point-card ${isCompleted ? 'exec-point--completed' : 'exec-point--failed'}">
+        <!-- Point Header -->
+        <div class="exec-point-header">
+          <div class="exec-point-title">
             ${statusIcon}
             <strong>Point ${point.ordinal}: ${this.escapeHtml(point.locationName)}</strong>
           </div>
-          <span class="badge badge-${point.status === 'completed' ? 'success' : 'danger'}">
-            ${point.status}
-          </span>
+          <div class="exec-point-meta">
+            ${point.duration ? `<span class="exec-point-duration"><i class="fas fa-clock"></i> ${point.duration}</span>` : ''}
+            <span class="badge badge-${isCompleted ? 'success' : 'danger'}">${point.status}</span>
+          </div>
         </div>
 
-        ${point.snapshotUrl ? `
-          <div class="point-snapshot">
-            <img src="${point.snapshotUrl}" alt="Snapshot" onclick="reportManagement.viewSnapshot('${point.snapshotUrl}')" style="cursor: pointer;">
-          </div>
-        ` : ''}
-
         ${point.error ? `
-          <div class="alert alert-danger">
-            <i class="fas fa-exclamation-circle"></i>
-            <strong>Error:</strong> ${this.escapeHtml(point.error)}
+          <div class="exec-point-error">
+            <i class="fas fa-exclamation-circle"></i> ${this.escapeHtml(point.error)}
           </div>
         ` : ''}
 
-        ${point.checklistVerification ? `
-          <div class="checklist-results">
-            <strong>Checklist Verification:</strong>
-            <div class="checklist-items">
-              ${point.checklistVerification.items.map(item => `
-                <div class="checklist-item ${item.status}">
-                  <i class="fas fa-${item.status === 'pass' ? 'check' : 'times'}"></i>
-                  <span>${this.escapeHtml(item.checklistItem)}</span>
-                  ${item.aiReasoning ? `<small class="text-muted">${item.status === 'pass' ? '<i class="fas fa-check-circle" style="color: #27ae60;"></i>' : this.escapeHtml(item.aiReasoning)}</small>` : ''}
-                </div>
-              `).join('')}
+        <!-- Point Body: two-column when image exists -->
+        <div class="exec-point-body ${hasImage ? 'exec-point-body--split' : ''}">
+          ${hasImage ? `
+            <div class="exec-point-image">
+              <img src="${point.snapshotUrl}" alt="Snapshot Point ${point.ordinal}"
+                   onclick="reportManagement.viewSnapshot('${point.snapshotUrl}')"
+                   loading="lazy">
+              <div class="exec-point-image-label">
+                <i class="fas fa-camera"></i> ${this.escapeHtml(point.locationName)}
+              </div>
             </div>
+          ` : ''}
+          <div class="exec-point-details">
+            ${checklistHtml}
+            ${aiHtml}
+            ${!checklistHtml && !aiHtml && isCompleted ? `<p class="exec-point-ok"><i class="fas fa-check"></i> Point completed successfully</p>` : ''}
           </div>
-        ` : ''}
-
-        ${point.aiAnalysis ? `
-          <div class="ai-analysis">
-            <strong>AI Analysis:</strong>
-            <p>${this.escapeHtml(point.aiAnalysis)}</p>
-          </div>
-        ` : ''}
+        </div>
       </div>
     `;
+  },
+
+  /**
+   * Toggle AI analysis expand/collapse
+   */
+  toggleAiAnalysis(btn, uid) {
+    const shortEl = document.getElementById(`${uid}-short`);
+    const fullEl = document.getElementById(`${uid}-full`);
+    const isExpanded = fullEl.style.display !== 'none';
+
+    if (isExpanded) {
+      shortEl.style.display = '';
+      fullEl.style.display = 'none';
+      btn.innerHTML = '<i class="fas fa-chevron-down"></i> Show more';
+    } else {
+      shortEl.style.display = 'none';
+      fullEl.style.display = '';
+      btn.innerHTML = '<i class="fas fa-chevron-up"></i> Show less';
+    }
   },
 
   /**
@@ -457,7 +623,8 @@ const reportManagement = {
       const term = searchTerm.toLowerCase();
       return execution.id.toLowerCase().includes(term) ||
              execution.routeName.toLowerCase().includes(term) ||
-             execution.scheduleName.toLowerCase().includes(term);
+             execution.scheduleName.toLowerCase().includes(term) ||
+             this.formatReportNumber(execution).toLowerCase().includes(term);
     });
     this.renderExecutions(filtered);
   },
@@ -468,6 +635,16 @@ const reportManagement = {
   closeModal() {
     document.getElementById('executionDetailModal').style.display = 'none';
     document.getElementById('snapshotViewModal').style.display = 'none';
+  },
+
+  /**
+   * Helper: Format report number (Report-001, Report-002, ...)
+   */
+  formatReportNumber(execution) {
+    if (execution.reportNumber) {
+      return `Report-${String(execution.reportNumber).padStart(3, '0')}`;
+    }
+    return execution.id.substring(0, 12) + '...';
   },
 
   /**

@@ -11,10 +11,10 @@ const fetch = globalThis.fetch || require('node-fetch');
  */
 class AIService {
     constructor() {
-        // Use exact configuration from working ai-test.html and chat.html
-        this.API_URL = 'https://gpt.alvamitra.com/api';
-        this.API_KEY = 'sk-d88c28a392384b459d1144c0eec32be2';
-        this.AI_MODEL = 'gemma3:latest';
+        this.API_URL = process.env.AI_URL || 'https://gpt.alvamitra.com/api';
+        this.API_KEY = process.env.API_KEY || 'sk-d88c28a392384b459d1144c0eec32be2';
+        this.ANALYSIS_MODEL = process.env.CHECKLIST_GENERATION_MODEL || 'gemma3:27b';
+        this.EXECUTION_MODEL = process.env.PATROL_EXECUTION_MODEL || 'gemma3:27b';
 
         // Performance configuration
         this.REQUEST_TIMEOUT = 120000; // 2 minutes timeout
@@ -24,57 +24,57 @@ class AIService {
         this.MAX_FILE_SIZE_MB = 10;    // Maximum file size before compression
 
         // STAGE 1: Security analysis prompt (returns plain text)
-        this.SECURITY_ANALYSIS_PROMPT = `Analyze this security camera image and provide a detailed assessment covering:
+        this.SECURITY_ANALYSIS_PROMPT = `Analisis gambar kamera keamanan ini dan berikan penilaian mendetail yang mencakup:
 
-1. **Security Concerns**: Any suspicious activities, unauthorized access, or security vulnerabilities
-2. **Facility Maintenance**: Equipment condition, infrastructure issues, wear and tear
-3. **Cleaning & Housekeeping**: Cleanliness, clutter, organization, hygiene
-4. **Safety Issues**: Fire hazards, obstructions, emergency exit accessibility, trip hazards
-5. **Compliance**: Visibility of safety equipment, proper signage, emergency lighting
+1. **Masalah Keamanan**: Aktivitas mencurigakan, akses tidak sah, atau kerentanan keamanan
+2. **Perawatan Fasilitas**: Kondisi peralatan, masalah infrastruktur, keausan
+3. **Kebersihan & Kerapian**: Kebersihan, kekacauan, organisasi, higienitas
+4. **Masalah Keselamatan**: Bahaya kebakaran, hambatan, aksesibilitas pintu darurat, bahaya tersandung
+5. **Kepatuhan**: Visibilitas peralatan keselamatan, rambu yang tepat, pencahayaan darurat
 
-Provide a comprehensive analysis in plain text format.`;
+Berikan analisis komprehensif dalam format teks biasa menggunakan Bahasa Indonesia.`;
 
         // STAGE 2: Checklist generation prompt (returns JSON array)
-        this.CHECKLIST_GENERATION_PROMPT = `Based on the security analysis provided below, generate a practical verification checklist for security personnel to physically check during patrol.
+        this.CHECKLIST_GENERATION_PROMPT = `Berdasarkan analisis keamanan yang diberikan di bawah ini, buatlah daftar periksa verifikasi praktis untuk petugas keamanan yang akan diperiksa secara fisik saat patroli.
 
-SECURITY ANALYSIS:
+ANALISIS KEAMANAN:
 {ANALYSIS_TEXT}
 
-Generate a JSON array of 3-7 SPECIFIC, OBSERVABLE, ACTIONABLE checklist items that patrol personnel can physically verify by looking at this exact location.
+Buatlah JSON array berisi 3-7 item daftar periksa yang SPESIFIK, DAPAT DIAMATI, dan DAPAT DILAKUKAN yang dapat diverifikasi secara fisik oleh petugas patroli dengan melihat lokasi ini.
 
-IMPORTANT GUIDELINES:
-✓ GOOD items are specific and observable:
-  - "Verify main entrance door is fully closed and lock engaged"
-  - "Confirm fire extinguisher mounted on wall and pressure gauge in green zone"
-  - "Check emergency exit sign is illuminated and visible"
-  - "Ensure hallway floor is clear of obstructions and debris"
+PANDUAN PENTING:
+✓ Item BAIK bersifat spesifik dan dapat diamati:
+  - "Pastikan pintu masuk utama tertutup rapat dan kunci terpasang"
+  - "Periksa tabung pemadam kebakaran terpasang di dinding dan indikator tekanan di zona hijau"
+  - "Cek tanda pintu darurat menyala dan terlihat jelas"
+  - "Pastikan lantai koridor bebas dari hambatan dan kotoran"
 
-✗ BAD items are vague and generic:
-  - "Check security" (too vague)
-  - "Monitor the area" (not actionable)
-  - "Ensure safety" (not specific)
-  - "Review access" (not observable)
+✗ Item BURUK bersifat samar dan umum:
+  - "Periksa keamanan" (terlalu samar)
+  - "Pantau area" (tidak dapat dilakukan)
+  - "Pastikan keselamatan" (tidak spesifik)
 
-Each item MUST:
-- Reference specific physical elements visible in the analyzed image
-- Use action verbs: "Verify", "Confirm", "Check", "Ensure", "Inspect"
-- Be completable in 30 seconds by looking at the scene
-- Have clear pass/fail criteria
+Setiap item HARUS:
+- Merujuk pada elemen fisik spesifik yang terlihat dalam gambar yang dianalisis
+- Menggunakan kata kerja tindakan: "Pastikan", "Periksa", "Konfirmasi", "Verifikasi", "Inspeksi"
+- Dapat diselesaikan dalam 30 detik dengan melihat lokasi
+- Memiliki kriteria lulus/gagal yang jelas
+- Ditulis dalam Bahasa Indonesia
 
-Respond ONLY with a JSON array in this exact format:
+Respons HANYA dengan JSON array dalam format ini:
 [
-  {"id": 1, "item": "Verify main entrance door is fully closed with deadbolt engaged", "category": "access_control", "priority": "high"},
-  {"id": 2, "item": "Confirm fire extinguisher is mounted, visible, and pressure gauge shows green", "category": "fire_safety", "priority": "high"},
-  {"id": 3, "item": "Check hallway is clear of obstructions, debris, and trip hazards", "category": "safety_hazards", "priority": "medium"}
+  {"id": 1, "item": "Pastikan pintu masuk utama tertutup rapat dengan kunci ganda terpasang", "category": "access_control", "priority": "high"},
+  {"id": 2, "item": "Periksa tabung pemadam kebakaran terpasang, terlihat, dan indikator tekanan menunjukkan hijau", "category": "fire_safety", "priority": "high"},
+  {"id": 3, "item": "Pastikan koridor bebas dari hambatan, kotoran, dan bahaya tersandung", "category": "safety_hazards", "priority": "medium"}
 ]
 
-Available categories: access_control, fire_safety, emergency_exits, safety_hazards, security_equipment, lighting, housekeeping, maintenance
-Available priorities: high, medium, low`;
+Kategori yang tersedia: access_control, fire_safety, emergency_exits, safety_hazards, security_equipment, lighting, housekeeping, maintenance
+Prioritas yang tersedia: high, medium, low`;
 
         // Progress tracking for current analysis session
         this.currentAnalysis = null;
 
-        console.log('🤖 AI Service initialized for Phase 2.3 Sequential Analysis (Optimized)');
+        console.log(`🤖 AI Service initialized — Analysis: ${this.ANALYSIS_MODEL} | Execution: ${this.EXECUTION_MODEL}`);
     }
 
     /**
@@ -365,7 +365,7 @@ Available priorities: high, medium, low`;
             }
 
             timings.stage1Start = Date.now();
-            const analysisText = await this.callAI(base64Image, this.SECURITY_ANALYSIS_PROMPT, 'Stage 1: Security Analysis');
+            const analysisText = await this.callAI(base64Image, this.SECURITY_ANALYSIS_PROMPT, 'Stage 1: Security Analysis', this.ANALYSIS_MODEL);
             timings.stage1End = Date.now();
 
             console.log(`✅ Stage 1 complete: Analysis received (${analysisText.length} chars)`);
@@ -382,7 +382,7 @@ Available priorities: high, medium, low`;
 
             timings.stage2Start = Date.now();
             const checklistPrompt = this.CHECKLIST_GENERATION_PROMPT.replace('{ANALYSIS_TEXT}', analysisText);
-            const checklistResponse = await this.callAI(null, checklistPrompt, 'Stage 2: Checklist Generation');
+            const checklistResponse = await this.callAI(null, checklistPrompt, 'Stage 2: Checklist Generation', this.ANALYSIS_MODEL);
             timings.stage2End = Date.now();
 
             // Parse checklist JSON
@@ -423,7 +423,7 @@ Available priorities: high, medium, low`;
                 analysis: analysisText.trim(),
                 checklist: checklist,
                 timestamp: new Date().toISOString(),
-                modelUsed: this.AI_MODEL,
+                modelUsed: this.ANALYSIS_MODEL,
                 timings: {
                     stage1Time: timings.stage1End - timings.stage1Start,
                     stage2Time: timings.stage2End - timings.stage2Start,
@@ -483,7 +483,7 @@ Available priorities: high, medium, low`;
      * @param {string} stageName - Stage name for logging
      * @returns {Promise<string>} AI response text
      */
-    async callAI(base64Image, promptText, stageName) {
+    async callAI(base64Image, promptText, stageName, model = this.ANALYSIS_MODEL) {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), this.REQUEST_TIMEOUT);
 
@@ -517,14 +517,14 @@ Available priorities: high, medium, low`;
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    model: this.AI_MODEL,
+                    model: model,
                     messages: [
                         {
                             role: 'user',
                             content: messageContent
                         }
                     ],
-                    max_tokens: base64Image ? 1000 : 500, // Less tokens for checklist generation
+                    max_tokens: base64Image ? 4000 : 2000, // Reasoning model needs extra tokens for chain-of-thought
                     temperature: 0.1
                 })
             });
@@ -601,43 +601,44 @@ Available priorities: high, medium, low`;
             console.log(`🗺️ Created ID mapping for ${Object.keys(idMapping).length} items:`, idMapping);
 
             // Execution analysis prompt with checklist verification
-            const executionPrompt = `You are analyzing a security camera image for patrol execution verification.
+            const executionPrompt = `Anda menganalisis gambar kamera keamanan untuk verifikasi eksekusi patroli.
 
-CAMERA: ${cameraName}
+KAMERA: ${cameraName}
 ${checklistContext}
 
-TASK:
-1. Provide a brief security analysis of what you see in the image (2-3 sentences)
-2. For EACH checklist item above, determine if there is CLEAR VISUAL EVIDENCE in the image that the item is satisfied/verified
+TUGAS:
+1. Berikan analisis keamanan singkat tentang apa yang Anda lihat dalam gambar (2-3 kalimat) dalam Bahasa Indonesia
+2. Untuk SETIAP item daftar periksa di atas, tentukan apakah ada BUKTI VISUAL YANG JELAS dalam gambar bahwa item tersebut terpenuhi/terverifikasi
 
-IMPORTANT VERIFICATION RULES:
-- Only mark an item as verified if you can SEE clear evidence in the image
-- If you cannot see the specific element mentioned (door, lock, equipment, etc.), do NOT verify it
-- Be conservative - when in doubt, do NOT verify
-- You must be able to explain what you see that satisfies the item
+ATURAN VERIFIKASI PENTING:
+- Tandai item sebagai terverifikasi HANYA jika Anda dapat MELIHAT bukti nyata dalam gambar
+- Jika Anda tidak dapat melihat elemen spesifik yang disebutkan (pintu, kunci, peralatan, dll.), JANGAN verifikasi
+- Bersikap konservatif - jika ragu, JANGAN verifikasi
+- Anda harus dapat menjelaskan apa yang Anda lihat yang memenuhi item tersebut
+- Semua teks "reasoning" harus dalam Bahasa Indonesia
 
-RESPONSE FORMAT (JSON):
+FORMAT RESPONS (JSON):
 {
-  "analysis": "Brief 2-3 sentence security analysis of the image",
+  "analysis": "Analisis keamanan singkat 2-3 kalimat tentang gambar dalam Bahasa Indonesia",
   "verifiedItems": [1, 3, 5],
   "reasoning": {
-    "1": "Verified because I can see the main door is fully closed with deadbolt engaged",
-    "3": "Verified because the hallway floor is clearly visible and free of obstructions",
-    "5": "Verified because the equipment is mounted properly on the wall"
+    "1": "Terverifikasi karena terlihat pintu utama tertutup rapat dengan kunci terpasang",
+    "3": "Terverifikasi karena lantai koridor terlihat jelas dan bebas dari hambatan",
+    "5": "Terverifikasi karena peralatan terpasang dengan benar di dinding"
   }
 }
 
-NOTE: Use the sequential IDs (1, 2, 3, etc.) shown in the checklist above, NOT any other numbering system.
+CATATAN: Gunakan ID sekuensial (1, 2, 3, dst.) yang ditampilkan dalam daftar periksa di atas, BUKAN sistem penomoran lainnya.
 
-CRITICAL REQUIREMENT: The "verifiedItems" array MUST contain the EXACT SAME item IDs as the keys in the "reasoning" object.
-- If you provide reasoning for item 1, item 1 MUST be in the verifiedItems array.
-- If item 3 is in verifiedItems, there MUST be a "3" key in the reasoning object.
-- These two fields MUST always be perfectly synchronized.
+PERSYARATAN KRITIS: Array "verifiedItems" HARUS berisi ID item yang SAMA PERSIS dengan kunci dalam objek "reasoning".
+- Jika Anda memberikan reasoning untuk item 1, item 1 HARUS ada dalam array verifiedItems.
+- Jika item 3 ada di verifiedItems, HARUS ada kunci "3" dalam objek reasoning.
+- Kedua field ini HARUS selalu tersinkronisasi dengan sempurna.
 
-Respond ONLY with valid JSON.`;
+Respons HANYA dengan JSON yang valid.`;
 
             // Call AI API
-            const aiResponse = await this.callAI(base64Image, executionPrompt, 'Execution Analysis with Checklist Verification');
+            const aiResponse = await this.callAI(base64Image, executionPrompt, 'Execution Analysis with Checklist Verification', this.EXECUTION_MODEL);
 
             // Parse AI response
             let analysisData;
@@ -729,7 +730,7 @@ Respond ONLY with valid JSON.`;
                 verifiedItems: validVerifiedItems,
                 reasoning: analysisData.reasoning || {},
                 timestamp: new Date().toISOString(),
-                modelUsed: this.AI_MODEL,
+                modelUsed: this.EXECUTION_MODEL,
                 checklistTotal: checklist.length,
                 verifiedCount: validVerifiedItems.length,
                 performance: {

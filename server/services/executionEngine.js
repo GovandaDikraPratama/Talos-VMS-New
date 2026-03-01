@@ -54,8 +54,15 @@ class ExecutionEngine {
 
       // Step 3: Create execution record
       const executionId = `exec-${uuidv4()}`;
+
+      // Assign sequential report number
+      const allExecutions = await this.dataManager.readAll('executions');
+      const maxNumber = allExecutions.reduce((max, e) => Math.max(max, e.reportNumber || 0), 0);
+      const reportNumber = maxNumber + 1;
+
       const execution = {
         id: executionId,
+        reportNumber,
         scheduleId,
         routeId: route.id,
         startTime: new Date().toISOString(),
@@ -202,7 +209,14 @@ class ExecutionEngine {
         console.log(`   Items to verify: ${checklist.items.length}`);
 
         try {
-          const aiResult = await aiService.analyzeImage(snapshotPath, location.name);
+          const checklistItems = checklist.items.map(item => ({
+            id: item.id,
+            item: item.text,
+            category: item.category,
+            priority: item.priority
+          }));
+
+          const aiResult = await aiService.analyzeExecutionSnapshot(snapshotPath, location.name, checklistItems);
 
           if (aiResult.success) {
             console.log(`✅ AI analysis complete`);
@@ -210,7 +224,7 @@ class ExecutionEngine {
             pointResult.aiAnalysis = aiResult.analysis;
 
             // Step 3: Verify checklist items
-            const verification = this.verifyChecklist(checklist, aiResult);
+            const verification = this.verifyChecklistFromAI(checklist, aiResult);
             pointResult.checklistVerification = verification;
 
             console.log(`📊 Checklist verification:`);
@@ -251,40 +265,32 @@ class ExecutionEngine {
   }
 
   /**
-   * Verify checklist items against AI analysis
+   * Verify checklist items using AI execution analysis results
    * @param {Object} checklist - Checklist template
-   * @param {Object} aiResult - AI analysis result
+   * @param {Object} aiResult - AI execution analysis result (from analyzeExecutionSnapshot)
    * @returns {Object} Verification result
    */
-  verifyChecklist(checklist, aiResult) {
+  verifyChecklistFromAI(checklist, aiResult) {
+    const verifiedIds = new Set(aiResult.verifiedItems || []);
+    const reasoning = aiResult.reasoning || {};
+
     const items = checklist.items.map(item => {
-      // Simple verification: check if AI analysis mentions the item text
-      const analysisLower = (aiResult.analysis || '').toLowerCase();
-      const itemTextLower = item.text.toLowerCase();
-
-      // Extract key words from checklist item
-      const keywords = itemTextLower.split(' ').filter(word => word.length > 4);
-
-      // Check if analysis mentions these keywords
-      const mentioned = keywords.some(keyword => analysisLower.includes(keyword));
-
-      // Simple pass/fail logic (can be enhanced with ML in future)
-      const status = mentioned ? 'pass' : 'fail';
-
+      const verified = verifiedIds.has(item.id);
       return {
         checklistItemId: item.id,
         checklistItem: item.text,
         category: item.category,
         priority: item.priority,
-        status,
-        aiReasoning: mentioned
-          ? 'Item verified in AI analysis'
-          : 'Item not mentioned in AI analysis - requires manual verification'
+        status: verified ? 'pass' : 'fail',
+        aiReasoning: reasoning[item.id] ||
+          (verified
+            ? 'Item terverifikasi berdasarkan analisis visual AI'
+            : 'Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual')
       };
     });
 
-    const passedChecks = items.filter(item => item.status === 'pass').length;
-    const failedChecks = items.filter(item => item.status === 'fail').length;
+    const passedChecks = items.filter(i => i.status === 'pass').length;
+    const failedChecks = items.filter(i => i.status === 'fail').length;
 
     return {
       checklistId: checklist.id,
