@@ -29,12 +29,10 @@ class RouteManagement {
    * Setup event listeners
    */
   setupEventListeners() {
-    // Add route button
     document.getElementById('addRouteBtn')?.addEventListener('click', () => {
       this.openModal();
     });
 
-    // Modal close buttons
     document.getElementById('closeRouteModal')?.addEventListener('click', () => {
       this.closeModal();
     });
@@ -43,27 +41,31 @@ class RouteManagement {
       this.closeModal();
     });
 
-    // Save route button
     document.getElementById('saveRouteBtn')?.addEventListener('click', () => {
       this.saveRoute();
     });
 
-    // Add patrol point button
     document.getElementById('addPatrolPointBtn')?.addEventListener('click', () => {
-      this.showAddPointForm();
-    });
-    document.getElementById('confirmAddPointBtn')?.addEventListener('click', () => {
-      this.confirmAddPoint();
-    });
-    document.getElementById('cancelAddPointBtn')?.addEventListener('click', () => {
-      this.hideAddPointForm();
+      this.addPoint();
     });
 
-    // Close modal on backdrop click
     document.getElementById('routeModal')?.addEventListener('click', (e) => {
       if (e.target.id === 'routeModal') {
         this.closeModal();
       }
+    });
+
+    document.getElementById('closeQuickChecklistModal')?.addEventListener('click', () => {
+      this.closeQuickChecklistModal();
+    });
+    document.getElementById('cancelQuickChecklistBtn')?.addEventListener('click', () => {
+      this.closeQuickChecklistModal();
+    });
+    document.getElementById('saveQuickChecklistBtn')?.addEventListener('click', () => {
+      this.saveQuickChecklist();
+    });
+    document.getElementById('quickChecklistModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'quickChecklistModal') this.closeQuickChecklistModal();
     });
   }
 
@@ -263,6 +265,8 @@ class RouteManagement {
         document.getElementById('routeName').value = route.name;
         document.getElementById('routeDescription').value = route.description || '';
         document.getElementById('routeEnabled').checked = route.enabled;
+        document.getElementById('routePatrolPattern').value = route.patrolPattern || 'in_order';
+        document.getElementById('routeEstimatedTime').value = route.estimatedTime || '';
         this.currentPoints = JSON.parse(JSON.stringify(route.patrolPoints)); // Deep copy
         this.renderPatrolPoints();
       } else {
@@ -282,11 +286,10 @@ class RouteManagement {
     modal.style.display = 'none';
     this.editingId = null;
     this.currentPoints = [];
-    this.hideAddPointForm();
   }
 
   /**
-   * Render patrol points list
+   * Render patrol points list (v2 inline dropdown design)
    */
   renderPatrolPoints() {
     const container = document.getElementById('patrolPointsList');
@@ -301,114 +304,211 @@ class RouteManagement {
       return;
     }
 
+    const last = this.currentPoints.length - 1;
     container.innerHTML = this.currentPoints.map((point, index) => {
-      const location = this.locations.find(l => l.id === point.locationId);
-      const checklist = point.checklistId
-        ? this.checklists.find(c => c.id === point.checklistId)
-        : null;
+      const locationOptions = this.locations.map(l =>
+        `<option value="${l.id}" ${point.locationId === l.id ? 'selected' : ''}>${this.escapeHtml(l.name)}</option>`
+      ).join('');
+      const checklistOptions = this.checklists.map(c =>
+        `<option value="${c.id}" ${point.checklistId === c.id ? 'selected' : ''}>${this.escapeHtml(c.name)}</option>`
+      ).join('');
 
       return `
-        <div class="patrol-point-row">
-          <div class="point-ordinal">${point.ordinal || index + 1}</div>
-          <div class="point-info">
-            <div class="point-location">
-              <strong>📍 ${location ? this.escapeHtml(location.name) : 'Unknown Location'}</strong>
-            </div>
-            <div class="point-checklist">
-              ${checklist ? `✓ ${this.escapeHtml(checklist.name)}` : '<em>No checklist</em>'}
-            </div>
-            ${point.notes ? `<div class="point-notes">${this.escapeHtml(point.notes)}</div>` : ''}
+        <div style="display:flex; align-items:flex-start; gap:8px; padding:10px; background:#fff; border:1px solid #dee2e6; border-radius:6px; margin-bottom:8px;">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:2px; padding-top:4px;">
+            <button class="btn btn-sm btn-secondary" style="padding:2px 6px; line-height:1;" onclick="routeManagement.movePointUp(${index})" ${index === 0 ? 'disabled' : ''} title="Move up">↑</button>
+            <span style="font-weight:700; color:#666; font-size:13px; line-height:1.8;">${index + 1}</span>
+            <button class="btn btn-sm btn-secondary" style="padding:2px 6px; line-height:1;" onclick="routeManagement.movePointDown(${index})" ${index === last ? 'disabled' : ''} title="Move down">↓</button>
           </div>
-          <div class="point-actions">
-            ${index > 0 ? `<button class="btn btn-sm btn-secondary" onclick="routeManagement.movePointUp(${index})" title="Move up">↑</button>` : ''}
-            ${index < this.currentPoints.length - 1 ? `<button class="btn btn-sm btn-secondary" onclick="routeManagement.movePointDown(${index})" title="Move down">↓</button>` : ''}
-            <button class="btn btn-sm btn-secondary" onclick="routeManagement.editPatrolPoint(${index})">
-              <i class="fas fa-edit"></i>
+          <div style="flex:1;">
+            <div style="display:flex; gap:8px; margin-bottom:6px;">
+              <select style="flex:1; padding:5px 8px; border:1px solid #ced4da; border-radius:4px; font-size:0.85rem;"
+                      onchange="routeManagement.updatePointField(${index},'locationId',this.value)">
+                <option value="">Select Location...</option>
+                ${locationOptions}
+              </select>
+              <div style="display:flex; gap:4px; flex:1; align-items:center;">
+                <select style="flex:1; padding:5px 8px; border:1px solid #ced4da; border-radius:4px; font-size:0.85rem;"
+                        onchange="routeManagement.updatePointField(${index},'checklistId',this.value)">
+                  <option value="">-- None --</option>
+                  ${checklistOptions}
+                </select>
+                <button type="button"
+                  style="padding:4px 7px; border:1px solid #6f42c1; background:#fff; color:#6f42c1; border-radius:4px; cursor:pointer; font-size:14px; white-space:nowrap;"
+                  onclick="routeManagement.openQuickChecklistModal(${index})"
+                  title="Create new checklist">+</button>
+              </div>
+            </div>
+            <div id="snapshot-${index}" style="width:120px; height:80px; border-radius:4px; overflow:hidden; background:#f0f2f5; display:flex; align-items:center; justify-content:center;">
+              <span style="color:#aaa; font-size:18px;"><i class="fas fa-camera"></i></span>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px; padding-top:4px;">
+            <button class="btn btn-sm btn-outline-primary" onclick="routeManagement.generateChecklistForPoint(${index})" title="Generate checklist with AI">
+              <i class="fas fa-magic"></i>
             </button>
-            <button class="btn btn-sm btn-danger" onclick="routeManagement.deletePatrolPoint(${index})">
-              <i class="fas fa-trash"></i>
+            <button class="btn btn-sm btn-danger" onclick="routeManagement.deletePatrolPoint(${index})" title="Remove point">
+              <i class="fas fa-times"></i>
             </button>
           </div>
         </div>
       `;
     }).join('');
-  }
 
-  /**
-   * Show inline add/edit patrol point form
-   */
-  showAddPointForm() {
-    this._editingPointIndex = null;
-
-    const locSelect = document.getElementById('newPointLocation');
-    locSelect.innerHTML = '<option value="">-- Select Location --</option>';
-    this.locations.forEach(loc => {
-      locSelect.innerHTML += `<option value="${loc.id}">${this.escapeHtml(loc.name)}</option>`;
+    // Load snapshots asynchronously
+    this.currentPoints.forEach((point, index) => {
+      if (point.locationId) {
+        this.loadLocationSnapshot(index, point.locationId);
+      }
     });
-
-    const chkSelect = document.getElementById('newPointChecklist');
-    chkSelect.innerHTML = '<option value="">-- None --</option>';
-    this.checklists.forEach(chk => {
-      chkSelect.innerHTML += `<option value="${chk.id}">${this.escapeHtml(chk.name)}</option>`;
-    });
-
-    document.getElementById('newPointNotes').value = '';
-    document.getElementById('addPointForm').style.display = 'block';
-    document.getElementById('newPointLocation').focus();
   }
 
   /**
-   * Hide inline add/edit patrol point form
+   * Open the quick checklist creation modal, triggered from a specific patrol point row
    */
-  hideAddPointForm() {
-    document.getElementById('addPointForm').style.display = 'none';
-    this._editingPointIndex = null;
+  openQuickChecklistModal(pointIndex) {
+    this._checklistCreatingForPointIndex = pointIndex;
+    document.getElementById('quickChecklistName').value = '';
+    document.getElementById('quickChecklistItems').value = '';
+    document.getElementById('quickChecklistModal').style.display = 'flex';
+    document.getElementById('quickChecklistName').focus();
   }
 
-  /**
-   * Confirm add or edit patrol point from inline form
-   */
-  confirmAddPoint() {
-    const locationId = document.getElementById('newPointLocation').value;
-    if (!locationId) {
-      document.getElementById('newPointLocation').focus();
+  closeQuickChecklistModal() {
+    document.getElementById('quickChecklistModal').style.display = 'none';
+    this._checklistCreatingForPointIndex = null;
+  }
+
+  async saveQuickChecklist() {
+    const name = document.getElementById('quickChecklistName').value.trim();
+    const rawItems = document.getElementById('quickChecklistItems').value;
+
+    if (!name) {
+      this.showError('Checklist name is required');
       return;
     }
-    const checklistId = document.getElementById('newPointChecklist').value || null;
-    const notes = document.getElementById('newPointNotes').value.trim();
 
-    if (this._editingPointIndex !== null) {
-      this.currentPoints[this._editingPointIndex] = {
-        ...this.currentPoints[this._editingPointIndex],
-        locationId,
-        checklistId,
-        notes
-      };
-    } else {
-      this.currentPoints.push({
-        ordinal: this.currentPoints.length + 1,
-        locationId,
-        checklistId,
-        notes
-      });
+    const items = rawItems
+      .split('\n')
+      .map(line => line.trim())
+      .filter(line => line.length > 0)
+      .map((text, i) => ({ id: i + 1, text, category: 'general', priority: 'medium' }));
+
+    if (items.length === 0) {
+      this.showError('Add at least one item');
+      return;
     }
 
-    this.hideAddPointForm();
-    this.renderPatrolPoints();
+    try {
+      const res = await fetch('/api/checklists', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, items })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        await this.loadChecklists();
+        if (this._checklistCreatingForPointIndex !== null) {
+          this.currentPoints[this._checklistCreatingForPointIndex].checklistId = data.data.id;
+        }
+        this.renderPatrolPoints();
+        this.showSuccess(`Checklist "${data.data.name}" created`);
+        this.closeQuickChecklistModal();
+      } else {
+        this.showError(data.error || 'Failed to create checklist');
+      }
+    } catch (e) {
+      this.showError('Failed to create checklist');
+    }
   }
 
   /**
-   * Edit patrol point (pre-fill inline form)
+   * Add a new empty patrol point
    */
-  editPatrolPoint(index) {
-    const point = this.currentPoints[index];
-    if (!point) return;
+  addPoint() {
+    this.currentPoints.push({ ordinal: this.currentPoints.length + 1, locationId: null, checklistId: null, notes: '' });
+    this.renderPatrolPoints();
+    const container = document.getElementById('patrolPointsList');
+    container.scrollTop = container.scrollHeight;
+  }
 
-    this.showAddPointForm();
-    this._editingPointIndex = index;
-    document.getElementById('newPointLocation').value = point.locationId || '';
-    document.getElementById('newPointChecklist').value = point.checklistId || '';
-    document.getElementById('newPointNotes').value = point.notes || '';
+  /**
+   * Update a field on a patrol point inline
+   */
+  updatePointField(index, field, value) {
+    if (!this.currentPoints[index]) return;
+    this.currentPoints[index][field] = value || null;
+    if (field === 'locationId') {
+      const el = document.getElementById(`snapshot-${index}`);
+      if (el) {
+        if (value) {
+          this.loadLocationSnapshot(index, value);
+        } else {
+          el.innerHTML = '<span style="color:#aaa; font-size:18px;"><i class="fas fa-camera"></i></span>';
+        }
+      }
+    }
+  }
+
+  /**
+   * Load latest snapshot for a location into the point row
+   */
+  async loadLocationSnapshot(index, locationId) {
+    try {
+      const res = await fetch(`/api/locations/${locationId}/latest-snapshot`);
+      const data = await res.json();
+      const el = document.getElementById(`snapshot-${index}`);
+      if (!el) return;
+      if (data.success && data.snapshotUrl) {
+        el.innerHTML = `<img src="${data.snapshotUrl}" alt="Snapshot" style="width:100%;height:80px;object-fit:cover;border-radius:4px;">`;
+      } else {
+        el.innerHTML = '<span style="color:#aaa; font-size:18px;"><i class="fas fa-camera"></i></span>';
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  /**
+   * Generate checklist for a patrol point using AI + latest snapshot
+   */
+  async generateChecklistForPoint(index) {
+    const point = this.currentPoints[index];
+    if (!point || !point.locationId) {
+      this.showError('Select a location first');
+      return;
+    }
+    const res = await fetch(`/api/locations/${point.locationId}/latest-snapshot`);
+    const data = await res.json();
+    if (!data.snapshotUrl) {
+      this.showError('No snapshot available for this location');
+      return;
+    }
+    const filename = data.snapshotUrl.replace('/api/snapshots/', '');
+    const location = this.locations.find(l => l.id === point.locationId);
+    this.showSuccess('Generating checklist...');
+    try {
+      const genRes = await fetch('/api/checklists/generate-from-snapshot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          snapshotPath: `/Users/mm/Documents/patrolvms/server/data/snapshots/${filename}`,
+          locationId: point.locationId,
+          locationName: location ? location.name : '',
+          patrolName: document.getElementById('routeName').value || 'Route'
+        })
+      });
+      const genData = await genRes.json();
+      if (genData.success) {
+        await this.loadChecklists();
+        this.currentPoints[index].checklistId = genData.data.id;
+        this.renderPatrolPoints();
+        this.showSuccess(`Checklist generated: ${genData.data.name}`);
+      } else {
+        this.showError(genData.error || 'Failed to generate checklist');
+      }
+    } catch (e) {
+      this.showError('Failed to generate checklist');
+    }
   }
 
   /**
@@ -473,6 +573,8 @@ class RouteManagement {
     const name = document.getElementById('routeName').value.trim();
     const description = document.getElementById('routeDescription').value.trim();
     const enabled = document.getElementById('routeEnabled').checked;
+    const patrolPattern = document.getElementById('routePatrolPattern').value;
+    const estimatedTime = parseInt(document.getElementById('routeEstimatedTime').value) || null;
 
     // Validation
     if (!name) {
@@ -489,7 +591,9 @@ class RouteManagement {
       name,
       description,
       enabled,
-      patrolPoints: this.currentPoints
+      patrolPoints: this.currentPoints,
+      patrolPattern,
+      estimatedTime
     };
 
     try {

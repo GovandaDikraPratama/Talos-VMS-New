@@ -489,4 +489,20 @@ function captureSnapshotDirect(camera, outputPath) {
   });
 }
 
+// GET /api/locations/:id/latest-snapshot - Get latest snapshot for a location
+router.get('/:id/latest-snapshot', async (req, res) => {
+  try {
+    const allExecutions = await dataManager.readAll('executions');
+    allExecutions.sort((a, b) => new Date(b.startTime) - new Date(a.startTime));
+    for (const exec of allExecutions) {
+      if (!exec.pointResults) continue;
+      const pt = exec.pointResults.find(p => p.locationId === req.params.id && p.snapshotUrl);
+      if (pt) return res.json({ success: true, snapshotUrl: pt.snapshotUrl });
+    }
+    res.json({ success: true, snapshotUrl: null });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 module.exports = router;

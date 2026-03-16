@@ -18,9 +18,16 @@ const { v4: uuidv4 } = require('uuid');
  * 4. Return execution summary
  */
 class ExecutionEngine {
-  constructor() {
+  constructor(progressCallback = null) {
     this.dataManager = new DataManager();
     this.snapshotService = snapshotService;
+    this.progressCallback = progressCallback;
+  }
+
+  emit(event, data) {
+    if (this.progressCallback) {
+      try { this.progressCallback(event, data); } catch (e) { /* client disconnected */ }
+    }
   }
 
   /**
@@ -117,6 +124,13 @@ class ExecutionEngine {
       // Save execution
       await this.dataManager.create('executions', execution);
 
+      this.emit('execution_complete', {
+        executionId: execution.id,
+        reportNumber: execution.reportNumber,
+        status: execution.status,
+        summary: execution.summary
+      });
+
       console.log(`\n${'='.repeat(60)}`);
       console.log(`✅ EXECUTION COMPLETE`);
       console.log(`${'='.repeat(60)}`);
@@ -149,6 +163,7 @@ class ExecutionEngine {
     const location = await this.dataManager.readById('locations', point.locationId);
     if (!location) {
       console.error(`❌ Location ${point.locationId} not found`);
+      this.emit('point_failed', { ordinal: point.ordinal, error: 'Location not found' });
       return {
         ordinal: point.ordinal,
         locationId: point.locationId,
@@ -160,6 +175,7 @@ class ExecutionEngine {
     }
 
     console.log(`📍 Location: ${location.name}`);
+    this.emit('point_start', { ordinal: point.ordinal, locationId: point.locationId, locationName: location.name });
 
     // Extract camera ID from location (loc-001 → 1)
     const cameraId = parseInt(location.id.split('-')[1]);
@@ -174,6 +190,7 @@ class ExecutionEngine {
 
     if (!snapshotResult.success) {
       console.error(`❌ Snapshot failed: ${snapshotResult.error}`);
+      this.emit('point_failed', { ordinal: point.ordinal, locationName: location.name, error: `Snapshot capture failed: ${snapshotResult.error}` });
       return {
         ordinal: point.ordinal,
         locationId: point.locationId,
@@ -185,6 +202,7 @@ class ExecutionEngine {
     }
 
     console.log(`✅ Snapshot captured (${(snapshotResult.size / 1024).toFixed(1)} KB)`);
+    this.emit('snapshot_captured', { ordinal: point.ordinal, locationName: location.name, snapshotUrl: `/api/snapshots/${snapshotFilename}` });
 
     const pointResult = {
       ordinal: point.ordinal,
@@ -216,6 +234,7 @@ class ExecutionEngine {
             priority: item.priority
           }));
 
+          this.emit('ai_analyzing', { ordinal: point.ordinal, locationName: location.name });
           const aiResult = await aiService.analyzeExecutionSnapshot(snapshotPath, location.name, checklistItems);
 
           if (aiResult.success) {
@@ -261,6 +280,17 @@ class ExecutionEngine {
     }
 
     pointResult.duration = `${((Date.now() - pointStartTime) / 1000).toFixed(1)}s`;
+
+    this.emit('point_complete', {
+      ordinal: point.ordinal,
+      locationName: location.name,
+      snapshotUrl: pointResult.snapshotUrl,
+      duration: pointResult.duration,
+      passedChecks: pointResult.checklistVerification ? pointResult.checklistVerification.passedChecks : null,
+      failedChecks: pointResult.checklistVerification ? pointResult.checklistVerification.failedChecks : null,
+      hasChecklist: !!point.checklistId
+    });
+
     return pointResult;
   }
 

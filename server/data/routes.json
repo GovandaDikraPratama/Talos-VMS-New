@@ -830,5 +830,29 @@
     "enabled": true,
     "createdAt": "2026-03-01T14:46:48.899Z",
     "updatedAt": "2026-03-01T14:46:48.899Z"
+  },
+  {
+    "id": "2249f95d-5d17-4c42-8b52-dfb20b5c2b49",
+    "name": "Patrol AI 2 Maret",
+    "description": "",
+    "patrolPoints": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "checklistId": "chk-2875362395",
+        "notes": ""
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "checklistId": "chk-1852946823",
+        "notes": ""
+      }
+    ],
+    "enabled": true,
+    "createdAt": "2026-03-02T14:06:08.310Z",
+    "updatedAt": "2026-03-07T09:22:49.295Z",
+    "patrolPattern": "in_order",
+    "estimatedTime": null
   }
 ]

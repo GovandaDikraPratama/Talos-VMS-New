@@ -78,7 +78,7 @@ router.get('/:id', async (req, res) => {
 // POST /api/routes - Create new route
 router.post('/', async (req, res) => {
   try {
-    const { name, description, patrolPoints, enabled } = req.body;
+    const { name, description, patrolPoints, enabled, patrolPattern, estimatedTime } = req.body;
 
     // Validation
     if (!name) {
@@ -128,7 +128,9 @@ router.post('/', async (req, res) => {
       name,
       description: description || '',
       patrolPoints: formattedPoints,
-      enabled: enabled !== false // Default to true
+      enabled: enabled !== false, // Default to true
+      patrolPattern: patrolPattern || 'in_order',
+      estimatedTime: estimatedTime ? parseInt(estimatedTime) : null
     };
 
     const newRoute = await dataManager.create('routes', routeData);
@@ -151,7 +153,7 @@ router.post('/', async (req, res) => {
 // PUT /api/routes/:id - Update route
 router.put('/:id', async (req, res) => {
   try {
-    const { name, description, patrolPoints, enabled } = req.body;
+    const { name, description, patrolPoints, enabled, patrolPattern, estimatedTime } = req.body;
 
     // Check if route exists
     const existing = await dataManager.readById('routes', req.params.id);
@@ -207,7 +209,9 @@ router.put('/:id', async (req, res) => {
       name: name || existing.name,
       description: description !== undefined ? description : existing.description,
       patrolPoints: formattedPoints,
-      enabled: enabled !== undefined ? enabled : existing.enabled
+      enabled: enabled !== undefined ? enabled : existing.enabled,
+      patrolPattern: patrolPattern !== undefined ? patrolPattern : (existing.patrolPattern || 'in_order'),
+      estimatedTime: estimatedTime !== undefined ? (estimatedTime ? parseInt(estimatedTime) : null) : (existing.estimatedTime || null)
     };
 
     const updated = await dataManager.update('routes', req.params.id, updateData);

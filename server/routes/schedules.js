@@ -371,6 +371,93 @@ router.post('/:id/execute', async (req, res) => {
   }
 });
 
+// GET /api/schedules/:id/execute-stream - Execute schedule with SSE progress stream
+router.get('/:id/execute-stream', async (req, res) => {
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+  res.flushHeaders();
+
+  const sendEvent = (eventName, data) => {
+    try { res.write(`event: ${eventName}\ndata: ${JSON.stringify(data)}\n\n`); } catch (e) { /* client disconnected */ }
+  };
+
+  try {
+    const schedule = await dataManager.readById('schedules', req.params.id);
+    if (!schedule) {
+      sendEvent('error', { message: 'Schedule not found' });
+      sendEvent('stream_end', { success: false });
+      return res.end();
+    }
+
+    if (schedule.executionId) {
+      sendEvent('error', { message: 'Schedule has already been executed', executionId: schedule.executionId });
+      sendEvent('stream_end', { success: false });
+      return res.end();
+    }
+
+    if (schedule.status === 'Closed') {
+      sendEvent('error', { message: 'Cannot execute closed schedule' });
+      sendEvent('stream_end', { success: false });
+      return res.end();
+    }
+
+    const route = await dataManager.readById('routes', schedule.routeId);
+    if (!route) {
+      sendEvent('error', { message: 'Route not found for this schedule' });
+      sendEvent('stream_end', { success: false });
+      return res.end();
+    }
+
+    // Send init event so UI can pre-render all location cards
+    sendEvent('execution_init', {
+      scheduleTitle: schedule.title,
+      routeName: route.name,
+      totalPoints: route.patrolPoints.length,
+      points: route.patrolPoints.map(p => ({
+        ordinal: p.ordinal,
+        locationId: p.locationId,
+        hasChecklist: !!p.checklistId
+      }))
+    });
+
+    // Update schedule status to Open
+    schedule.status = 'Open';
+    schedule.notes.push({
+      type: 'system',
+      author: 'SYSTEM',
+      message: 'Execution started - Status: Not Started → Open',
+      timestamp: new Date().toISOString()
+    });
+    await dataManager.update('schedules', schedule.id, schedule);
+
+    const ExecutionEngine = require('../services/executionEngine');
+    const executionEngine = new ExecutionEngine(sendEvent);
+
+    const execution = await executionEngine.execute(schedule.id);
+
+    // Update schedule with execution ID and close it
+    schedule.executionId = execution.id;
+    schedule.status = 'Closed';
+    schedule.notes.push({
+      type: 'system',
+      author: 'SYSTEM',
+      message: `Execution completed - Status: Open → Closed\nExecution ID: ${execution.id}`,
+      timestamp: new Date().toISOString()
+    });
+    await dataManager.update('schedules', schedule.id, schedule);
+
+    sendEvent('stream_end', { success: true });
+    res.end();
+  } catch (error) {
+    console.error('Error in execute-stream:', error);
+    sendEvent('error', { message: error.message || 'Execution failed' });
+    sendEvent('stream_end', { success: false });
+    res.end();
+  }
+});
+
 // POST /api/schedules/:id/notes - Add note to schedule
 router.post('/:id/notes', async (req, res) => {
   try {

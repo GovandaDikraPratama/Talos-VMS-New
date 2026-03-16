@@ -177,6 +177,18 @@ class APIClient {
       }
     });
 
+    // Named event listeners for SSE progress streams
+    const namedEvents = [
+      'execution_init', 'point_start', 'snapshot_captured',
+      'ai_analyzing', 'point_complete', 'point_failed',
+      'execution_complete', 'stream_end', 'error'
+    ];
+    namedEvents.forEach(name => {
+      if (handlers[name]) {
+        eventSource.addEventListener(name, e => handlers[name](JSON.parse(e.data)));
+      }
+    });
+
     return eventSource;
   }
 }

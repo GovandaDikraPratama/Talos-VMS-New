@@ -4,11 +4,17 @@
 case "$1" in
   start)
     echo "🚀 Starting TALOS VMS..."
+    pkill -f "node server.js" 2>/dev/null
+    pkill -f "nodemon server.js" 2>/dev/null
+    sleep 1
     cd /Users/mm/Documents/patrolvms/server
     npm start
     ;;
   dev)
     echo "🔧 Starting TALOS VMS in development mode..."
+    pkill -f "node server.js" 2>/dev/null
+    pkill -f "nodemon server.js" 2>/dev/null
+    sleep 1
     cd /Users/mm/Documents/patrolvms/server
     npm run dev
     ;;

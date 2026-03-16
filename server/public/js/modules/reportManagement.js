@@ -409,6 +409,17 @@ const reportManagement = {
       </div>
     `;
 
+    // Inject Download PDF button into modal header
+    const headerActions = document.getElementById('executionDetailHeaderActions');
+    if (headerActions) {
+      headerActions.innerHTML = `
+        <button class="btn btn-sm btn-danger"
+                onclick="window.open('/api/executions/${execution.id}/report', '_blank')"
+                title="Download as PDF">
+          <i class="fas fa-file-pdf"></i> Download PDF
+        </button>`;
+    }
+
     modal.style.display = 'flex';
   },
 

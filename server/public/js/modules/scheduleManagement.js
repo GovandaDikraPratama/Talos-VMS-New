@@ -10,6 +10,8 @@ const scheduleManagement = {
   currentPage: 1,
   pageSize: 10,
   sortedData: [],
+  _executionState: null,
+  _activeEventSource: null,
 
   /**
    * Initialize the module
@@ -336,127 +338,298 @@ const scheduleManagement = {
   },
 
   /**
-   * Execute schedule (trigger patrol)
+   * Execute schedule via SSE stream
    */
-  async executeSchedule(scheduleId) {
+  executeSchedule(scheduleId) {
     if (!confirm('Are you sure you want to execute this patrol schedule? This will capture snapshots from all cameras and run AI analysis.')) {
       return;
     }
 
-    // Show execution progress modal
-    this.showExecutionProgress(scheduleId);
-
-    try {
-      const response = await api.post(`/api/schedules/${scheduleId}/execute`);
-
-      if (response.success) {
-        const execution = response.data.execution;
-
-        // Update progress modal with results
-        this.updateExecutionProgress(execution);
-
-        showNotification('Patrol execution completed!', 'success');
-        this.loadSchedules();
-      }
-    } catch (error) {
-      console.error('Error executing schedule:', error);
-      showNotification(error.message || 'Failed to execute schedule', 'error');
-      this.closeExecutionProgress();
+    // Close any existing stream
+    if (this._activeEventSource) {
+      this._activeEventSource.close();
+      this._activeEventSource = null;
     }
+
+    this._executionState = null;
+    this.showExecutionProgress();
+
+    const es = APIClient.createEventSource(`/api/schedules/${scheduleId}/execute-stream`, {
+      execution_init:     (d) => this.handleExecutionInit(d),
+      point_start:        (d) => this.handlePointStart(d),
+      snapshot_captured:  (d) => this.handleSnapshotCaptured(d),
+      ai_analyzing:       (d) => this.handleAiAnalyzing(d),
+      point_complete:     (d) => this.handlePointComplete(d),
+      point_failed:       (d) => this.handlePointFailed(d),
+      execution_complete: (d) => this.handleExecutionComplete(d),
+      stream_end: (d) => {
+        es.close();
+        this._activeEventSource = null;
+        if (d.success) this.loadSchedules();
+      },
+      error: (d) => {
+        es.close();
+        this._activeEventSource = null;
+        this.handleExecutionError(d.message);
+      }
+    });
+
+    this._activeEventSource = es;
   },
 
-  /**
-   * Show execution progress modal
-   */
-  showExecutionProgress(scheduleId) {
+  /** Show the execution progress modal with initializing state */
+  showExecutionProgress() {
     const modal = document.getElementById('executionProgressModal');
     if (!modal) return;
-
-    const progressBody = document.getElementById('executionProgressBody');
-    progressBody.innerHTML = `
-      <div style="text-align: center; padding: 2rem;">
+    document.getElementById('executionProgressBody').innerHTML = `
+      <div class="ep-initializing">
         <div class="loading-spinner"></div>
-        <h3 style="margin-top: 1rem;">Executing Patrol...</h3>
-        <p>Processing patrol points, capturing snapshots, and analyzing images.</p>
-        <p><small>This may take 1-2 minutes depending on number of cameras.</small></p>
+        <p>Initializing patrol execution...</p>
       </div>
     `;
-
     modal.style.display = 'flex';
   },
 
-  /**
-   * Update execution progress with results
-   */
-  updateExecutionProgress(execution) {
-    const progressBody = document.getElementById('executionProgressBody');
+  /** Handle execution_init — pre-render all location cards */
+  handleExecutionInit(data) {
+    this._executionState = {
+      scheduleTitle: data.scheduleTitle,
+      routeName: data.routeName,
+      totalPoints: data.totalPoints,
+      completedPoints: 0,
+      passedChecks: 0,
+      failedChecks: 0,
+      points: data.points.map(p => ({
+        ordinal: p.ordinal,
+        locationId: p.locationId,
+        locationName: null,
+        hasChecklist: p.hasChecklist,
+        status: 'waiting',
+        snapshotUrl: null,
+        duration: null,
+        passedChecks: null,
+        failedChecks: null,
+        error: null
+      }))
+    };
+    this.renderExecutionModal();
+  },
 
-    const successCount = execution.pointResults.filter(p => p.status === 'completed').length;
-    const failedCount = execution.pointResults.filter(p => p.status === 'failed').length;
+  handlePointStart(data) {
+    const pt = this._getPoint(data.ordinal);
+    if (!pt) return;
+    pt.locationName = data.locationName;
+    pt.status = 'capturing';
+    this.updatePointCard(data.ordinal);
+  },
 
-    progressBody.innerHTML = `
-      <div style="padding: 1rem;">
-        <div style="text-align: center; margin-bottom: 2rem;">
-          <i class="fas fa-check-circle" style="font-size: 3rem; color: #22c55e;"></i>
-          <h3 style="margin-top: 1rem;">Execution Completed!</h3>
-          <p>Report: <strong>${execution.reportNumber
-            ? 'Report-' + String(execution.reportNumber).padStart(3, '0')
-            : execution.id.substring(0, 20) + '...'}</strong></p>
+  handleSnapshotCaptured(data) {
+    const pt = this._getPoint(data.ordinal);
+    if (!pt) return;
+    pt.snapshotUrl = data.snapshotUrl;
+    pt.locationName = pt.locationName || data.locationName;
+    this.updatePointCard(data.ordinal);
+  },
+
+  handleAiAnalyzing(data) {
+    const pt = this._getPoint(data.ordinal);
+    if (!pt) return;
+    pt.status = 'analyzing';
+    this.updatePointCard(data.ordinal);
+  },
+
+  handlePointComplete(data) {
+    const pt = this._getPoint(data.ordinal);
+    if (!pt) return;
+    pt.status = 'completed';
+    pt.duration = data.duration;
+    pt.snapshotUrl = data.snapshotUrl || pt.snapshotUrl;
+    pt.locationName = pt.locationName || data.locationName;
+    if (data.hasChecklist) {
+      pt.passedChecks = data.passedChecks;
+      pt.failedChecks = data.failedChecks;
+    }
+    this._executionState.completedPoints++;
+    if (data.passedChecks != null) this._executionState.passedChecks += data.passedChecks;
+    if (data.failedChecks != null) this._executionState.failedChecks += data.failedChecks;
+    this.updatePointCard(data.ordinal);
+    this.updateProgressBar();
+    this.updateSummaryStats();
+  },
+
+  handlePointFailed(data) {
+    const pt = this._getPoint(data.ordinal);
+    if (!pt) return;
+    pt.status = 'failed';
+    pt.locationName = pt.locationName || data.locationName;
+    pt.error = data.error;
+    this.updatePointCard(data.ordinal);
+    this.updateProgressBar();
+  },
+
+  handleExecutionComplete(data) {
+    this.showExecutionComplete(data);
+  },
+
+  handleExecutionError(message) {
+    const body = document.getElementById('executionProgressBody');
+    if (body) {
+      body.innerHTML += `
+        <div class="ep-error-banner">
+          <i class="fas fa-exclamation-circle"></i> Error: ${this.escapeHtml(message)}
+          <button class="btn btn-sm btn-secondary" onclick="scheduleManagement.closeExecutionProgress()" style="margin-left:1rem;">Close</button>
         </div>
+      `;
+    }
+    showNotification(message || 'Execution failed', 'error');
+  },
 
-        <div class="stats-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
-          <div class="stat-card">
-            <div class="stat-value">${execution.summary.totalPoints}</div>
-            <div class="stat-label">Total Points</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" style="color: #22c55e;">${successCount}</div>
-            <div class="stat-label">Completed</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" style="color: #ef4444;">${failedCount}</div>
-            <div class="stat-label">Failed</div>
-          </div>
+  /** Render the full execution modal body */
+  renderExecutionModal() {
+    const s = this._executionState;
+    const body = document.getElementById('executionProgressBody');
+    if (!body) return;
+
+    body.innerHTML = `
+      <div class="ep-header">
+        <div class="ep-titles">
+          <div class="ep-schedule-title">${this.escapeHtml(s.scheduleTitle)}</div>
+          <div class="ep-route-name"><i class="fas fa-route"></i> ${this.escapeHtml(s.routeName)}</div>
         </div>
-
-        <div style="margin-bottom: 1rem;">
-          <strong>Duration:</strong> ${execution.summary.duration}
-        </div>
-
-        <div style="margin-bottom: 1rem;">
-          <strong>Status:</strong>
-          <span class="badge badge-${execution.status === 'completed' ? 'success' : 'warning'}">
-            ${execution.status}
-          </span>
-        </div>
-
-        ${execution.summary.incidentsCreated > 0 ? `
-          <div class="alert alert-warning">
-            <i class="fas fa-exclamation-triangle"></i>
-            ${execution.summary.incidentsCreated} incident(s) created from failed checks.
+        <div class="ep-progress-wrap">
+          <div class="ep-progress-bar">
+            <div class="ep-progress-fill" id="epProgressFill" style="width:0%"></div>
           </div>
-        ` : ''}
+          <div class="ep-progress-text" id="epProgressText">0 / ${s.totalPoints} points</div>
+        </div>
+      </div>
 
-        <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
-          <button class="btn btn-primary" onclick="scheduleManagement.viewExecution('${execution.id}')">
-            <i class="fas fa-chart-line"></i> View Full Report
-          </button>
-          <button class="btn btn-secondary" onclick="scheduleManagement.closeExecutionProgress()">
-            Close
-          </button>
+      <div class="ep-cards" id="epCards">
+        ${s.points.map((pt, i) => this.renderPointCard(pt, i)).join('')}
+      </div>
+
+      <div class="ep-stats-footer">
+        <div class="ep-stat"><span class="ep-stat-num" id="epStatCompleted">0</span><span class="ep-stat-lbl">Completed</span></div>
+        <div class="ep-stat"><span class="ep-stat-num ep-stat-pass" id="epStatPassed">0</span><span class="ep-stat-lbl">Passed Checks</span></div>
+        <div class="ep-stat"><span class="ep-stat-num ep-stat-fail" id="epStatFailed">0</span><span class="ep-stat-lbl">Failed Checks</span></div>
+        <div class="ep-stat"><span class="ep-stat-num" id="epStatTotal">${s.totalPoints}</span><span class="ep-stat-lbl">Total Points</span></div>
+      </div>
+
+      <div id="epCompletionBanner"></div>
+    `;
+  },
+
+  /** Render a single location card based on its status */
+  renderPointCard(pt, index) {
+    const statusConfig = {
+      waiting:   { cls: 'ep-card--waiting',   icon: 'fa-lock',          label: 'Waiting...' },
+      capturing: { cls: 'ep-card--capturing', icon: 'fa-camera',        label: 'Capturing snapshot...' },
+      analyzing: { cls: 'ep-card--analyzing', icon: 'fa-brain',         label: 'Analyzing with AI...' },
+      completed: { cls: 'ep-card--completed', icon: 'fa-check-circle',  label: pt.duration ? `Completed &middot; ${pt.duration}` : 'Completed' },
+      failed:    { cls: 'ep-card--failed',    icon: 'fa-times-circle',  label: pt.error ? `Failed: ${this.escapeHtml(pt.error)}` : 'Failed' }
+    };
+    const cfg = statusConfig[pt.status] || statusConfig.waiting;
+
+    const thumbnail = pt.snapshotUrl && pt.status !== 'waiting'
+      ? `<img class="ep-thumbnail" src="${pt.snapshotUrl}" alt="snapshot" onerror="this.style.display='none'">`
+      : `<div class="ep-thumbnail ep-thumbnail--placeholder"><i class="fas fa-image"></i></div>`;
+
+    const checks = (pt.status === 'completed' && pt.hasChecklist && pt.passedChecks != null)
+      ? `<div class="ep-checks">
+           <span class="ep-check-pass"><i class="fas fa-check"></i> ${pt.passedChecks}</span>
+           <span class="ep-check-fail"><i class="fas fa-times"></i> ${pt.failedChecks}</span>
+         </div>`
+      : '';
+
+    return `
+      <div class="ep-card ${cfg.cls}" id="epCard-${pt.ordinal}">
+        ${thumbnail}
+        <div class="ep-card-body">
+          <div class="ep-card-title">
+            <span class="ep-ordinal">#${pt.ordinal}</span>
+            ${this.escapeHtml(pt.locationName || `Location ${pt.ordinal}`)}
+          </div>
+          <div class="ep-card-status">
+            <i class="fas ${cfg.icon} ep-status-icon"></i>
+            <span>${cfg.label}</span>
+          </div>
+          ${checks}
         </div>
       </div>
     `;
   },
 
-  /**
-   * Close execution progress modal
-   */
+  /** Replace a single card's DOM */
+  updatePointCard(ordinal) {
+    const s = this._executionState;
+    const idx = s.points.findIndex(p => p.ordinal === ordinal);
+    if (idx === -1) return;
+    const card = document.getElementById(`epCard-${ordinal}`);
+    if (!card) return;
+    const newHtml = this.renderPointCard(s.points[idx], idx);
+    const tmp = document.createElement('div');
+    tmp.innerHTML = newHtml;
+    card.outerHTML = tmp.firstElementChild.outerHTML;
+  },
+
+  updateProgressBar() {
+    const s = this._executionState;
+    const done = s.points.filter(p => p.status === 'completed' || p.status === 'failed').length;
+    const pct = Math.round((done / s.totalPoints) * 100);
+    const fill = document.getElementById('epProgressFill');
+    const text = document.getElementById('epProgressText');
+    if (fill) fill.style.width = pct + '%';
+    if (text) text.textContent = `${done} / ${s.totalPoints} points`;
+  },
+
+  updateSummaryStats() {
+    const s = this._executionState;
+    const elC = document.getElementById('epStatCompleted');
+    const elP = document.getElementById('epStatPassed');
+    const elF = document.getElementById('epStatFailed');
+    if (elC) elC.textContent = s.completedPoints;
+    if (elP) elP.textContent = s.passedChecks;
+    if (elF) elF.textContent = s.failedChecks;
+  },
+
+  showExecutionComplete(data) {
+    const banner = document.getElementById('epCompletionBanner');
+    if (!banner) return;
+    const reportLabel = data.reportNumber
+      ? 'Report-' + String(data.reportNumber).padStart(3, '0')
+      : data.executionId;
+    banner.innerHTML = `
+      <div class="ep-complete-banner">
+        <i class="fas fa-shield-alt"></i>
+        <div>
+          <strong>Patrol Complete!</strong>
+          <span>${this.escapeHtml(reportLabel)}</span>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="scheduleManagement.viewExecution('${data.executionId}')">
+          <i class="fas fa-chart-line"></i> View Report
+        </button>
+        <button class="btn btn-sm btn-secondary" onclick="scheduleManagement.closeExecutionProgress()">
+          Close
+        </button>
+      </div>
+    `;
+    showNotification('Patrol execution completed!', 'success');
+  },
+
+  /** Close execution progress modal and clean up SSE */
   closeExecutionProgress() {
-    const modal = document.getElementById('executionProgressModal');
-    if (modal) {
-      modal.style.display = 'none';
+    if (this._activeEventSource) {
+      this._activeEventSource.close();
+      this._activeEventSource = null;
     }
+    const modal = document.getElementById('executionProgressModal');
+    if (modal) modal.style.display = 'none';
+  },
+
+  /** Helper: find point by ordinal */
+  _getPoint(ordinal) {
+    if (!this._executionState) return null;
+    return this._executionState.points.find(p => p.ordinal === ordinal) || null;
   },
 
   /**
