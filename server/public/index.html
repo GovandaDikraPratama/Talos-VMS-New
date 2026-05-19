@@ -6,68 +6,56 @@
     <title>TALOS - Video Management System</title>
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 </head>
 <body>
-    <div class="app-wrapper">
-        <header class="top-header">
-            <div class="top-header-left">
-                <span class="top-header-logo">🛡️ TALOS</span>
-                <span class="top-header-subtitle">Video Management System</span>
-            </div>
-            <div class="top-header-right">
-                <button class="top-header-btn"><i class="fas fa-bell"></i></button>
-                <div class="top-header-user">
-                    <div class="user-avatar">A</div>
-                    <span>Admin</span>
-                </div>
-            </div>
-        </header>
-        <div class="app-body">
+    <div class="container">
         <!-- Sidebar Navigation -->
         <nav class="sidebar">
+            <div class="logo">
+                <h1>TALOS</h1>
+                <div class="subtitle">Video Management System</div>
+            </div>
+
             <ul class="nav-menu">
                 <li class="nav-item">
                     <a href="#" class="nav-link active" data-page="live-view">
-                        <i class="fas fa-video"></i> Live View
+                        <i>📹</i> Live View
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link" data-page="locations">
-                        <i class="fas fa-map-marker-alt"></i> Locations
+                        <i>📍</i> Locations
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link" data-page="checklists">
-                        <i class="fas fa-clipboard-list"></i> Checklists
+                        <i>✓</i> Checklists
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link" data-page="routes">
-                        <i class="fas fa-route"></i> Routes
+                        <i>🗺️</i> Routes
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link" data-page="schedules">
-                        <i class="fas fa-calendar-alt"></i> Schedules
+                        <i>📅</i> Schedules
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link" data-page="reports">
-                        <i class="fas fa-chart-bar"></i> Reports
+                        <i>📊</i> Reports
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link" data-page="incidents">
-                        <i class="fas fa-exclamation-triangle"></i> Incidents
+                        <i>⚠️</i> Incidents
                     </a>
                 </li>
-                <li class="nav-item nav-item--legacy">
+                <li class="nav-item" style="margin-top: 20px; border-top: 1px solid #333; padding-top: 20px;">
                     <a href="#" class="nav-link" data-page="patrol">
-                        <i class="fas fa-shield-alt"></i> Patrol (Legacy)
+                        <i>🔍</i> Patrol (Legacy)
                     </a>
                 </li>
             </ul>
@@ -319,10 +307,8 @@
                 <!-- Locations Page -->
                 <div id="locations-page" class="page hidden">
                     <div class="page-header">
-                        <div>
-                            <h3>Location Management</h3>
-                            <p>Manage camera locations and test connectivity</p>
-                        </div>
+                        <h3>Location Management</h3>
+                        <p>Manage camera locations and test connectivity</p>
                         <button id="addLocationBtn" class="btn btn-primary">
                             <i class="fas fa-plus"></i> Add Location
                         </button>
@@ -654,7 +640,6 @@
                 </div>
             </div>
         </main>
-        </div>
     </div>
 
     <!-- Location Modal -->
@@ -957,28 +942,43 @@
                             <span>Enabled</span>
                         </label>
                     </div>
-                    <div style="display:flex; gap:12px;">
-                        <div class="form-group" style="flex:1">
-                            <label for="routePatrolPattern">Patrol Pattern</label>
-                            <select id="routePatrolPattern" style="width:100%; padding:6px 10px; border:1px solid #ced4da; border-radius:4px;">
-                                <option value="in_order">In Order</option>
-                                <option value="random">Random</option>
-                            </select>
-                        </div>
-                        <div class="form-group" style="flex:1">
-                            <label for="routeEstimatedTime">Estimated Time (minutes)</label>
-                            <input type="number" id="routeEstimatedTime" min="1" max="480" placeholder="e.g., 20"
-                                   style="width:100%; padding:6px 10px; border:1px solid #ced4da; border-radius:4px;">
-                        </div>
-                    </div>
                     <div class="form-group">
                         <label>
                             <i class="fas fa-map-signs"></i> Patrol Points <span class="required">*</span>
                             <small style="color: #666; font-weight: normal;">(ordered sequence of checkpoints)</small>
                         </label>
-                        <div id="patrolPointsList" style="border: 1px solid #dee2e6; border-radius: 4px; padding: 10px; min-height: 150px; max-height: 500px; overflow-y: auto; background: #f8f9fa; margin-bottom: 10px;">
+                        <div id="patrolPointsList" style="border: 1px solid #dee2e6; border-radius: 4px; padding: 10px; min-height: 150px; max-height: 400px; overflow-y: auto; background: #f8f9fa; margin-bottom: 10px;">
                             <div style="text-align: center; padding: 1rem; color: #666;">
                                 No patrol points added yet. Click "Add Patrol Point" to build the route.
+                            </div>
+                        </div>
+                        <!-- Inline Add Patrol Point Form (hidden by default) -->
+                        <div id="addPointForm" style="display: none; border: 1px solid #007bff; border-radius: 4px; padding: 12px; margin-bottom: 10px; background: #f0f7ff;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <div style="flex: 2;">
+                                    <label style="font-size: 0.85rem;">Location *</label>
+                                    <select id="newPointLocation" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
+                                        <option value="">-- Select Location --</option>
+                                    </select>
+                                </div>
+                                <div style="flex: 2;">
+                                    <label style="font-size: 0.85rem;">Checklist (optional)</label>
+                                    <select id="newPointChecklist" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px;">
+                                        <option value="">-- None --</option>
+                                    </select>
+                                </div>
+                                <div style="flex: 3;">
+                                    <label style="font-size: 0.85rem;">Notes (optional)</label>
+                                    <input type="text" id="newPointNotes" placeholder="e.g., Check all doors" style="width: 100%; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box;">
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button type="button" id="confirmAddPointBtn" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-check"></i> Add
+                                </button>
+                                <button type="button" id="cancelAddPointBtn" class="btn btn-secondary btn-sm">
+                                    Cancel
+                                </button>
                             </div>
                         </div>
                         <button type="button" id="addPatrolPointBtn" class="btn btn-secondary">
@@ -995,45 +995,6 @@
                     </button>
                 </div>
             </form>
-        </div>
-    </div>
-
-    <!-- Quick Checklist Modal (triggered from Edit Route) -->
-    <div id="quickChecklistModal" class="modal" style="z-index: 1100;">
-        <div class="modal-content" style="max-width: 550px;">
-            <div class="modal-header">
-                <div class="modal-header-title">
-                    <i class="fas fa-clipboard-list"></i>
-                    <h3>Create New Checklist</h3>
-                </div>
-                <button class="modal-close" id="closeQuickChecklistModal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    <label for="quickChecklistName">
-                        <i class="fas fa-tag"></i> Name <span class="required">*</span>
-                    </label>
-                    <input type="text" id="quickChecklistName" placeholder="e.g., Main Entrance Checks">
-                </div>
-                <div class="form-group">
-                    <label for="quickChecklistItems">
-                        <i class="fas fa-list"></i> Items <span class="required">*</span>
-                        <small style="color:#666; font-weight:normal;"> — one item per line</small>
-                    </label>
-                    <textarea id="quickChecklistItems" rows="6"
-                        placeholder="Check all door locks&#10;Verify windows closed&#10;Inspect fire extinguisher&#10;Test alarm panel"
-                        style="width:100%; padding:8px 10px; border:1px solid #ced4da; border-radius:4px; box-sizing:border-box; font-size:0.9rem; resize:vertical;"></textarea>
-                    <small style="color:#888;">Each line will become one checklist item (category: general, priority: medium)</small>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" id="cancelQuickChecklistBtn" class="btn btn-secondary">
-                    <i class="fas fa-times"></i> Cancel
-                </button>
-                <button type="button" id="saveQuickChecklistBtn" class="btn btn-primary">
-                    <i class="fas fa-save"></i> Create Checklist
-                </button>
-            </div>
         </div>
     </div>
 
@@ -1128,13 +1089,10 @@
     </div>
 
     <!-- Execution Progress Modal -->
-    <div id="executionProgressModal" class="modal" style="display:none">
-        <div class="modal-content modal-large">
-            <div class="modal-header">
-                <h3><i class="fas fa-shield-alt"></i> Patrol Execution</h3>
-                <button class="modal-close" onclick="scheduleManagement.closeExecutionProgress()">&times;</button>
-            </div>
-            <div id="executionProgressBody" class="modal-body"></div>
+    <div id="executionProgressModal" class="modal">
+        <div class="modal-content">
+            <h3>Patrol Execution</h3>
+            <div id="executionProgressBody"></div>
         </div>
     </div>
 
@@ -1143,10 +1101,7 @@
         <div class="modal-content modal-large">
             <div class="modal-header">
                 <h3>Execution Report</h3>
-                <div style="display:flex;align-items:center;gap:8px">
-                    <span id="executionDetailHeaderActions"></span>
-                    <button class="modal-close" onclick="reportManagement.closeModal()">&times;</button>
-                </div>
+                <button class="modal-close" onclick="reportManagement.closeModal()">&times;</button>
             </div>
             <div id="executionDetailBody" class="modal-body"></div>
         </div>
@@ -1381,33 +1336,39 @@
 
         // Global notification system
         window.showNotification = function(message, type = 'info') {
-            const icons    = { success: 'fa-check-circle', error: 'fa-times-circle', info: 'fa-info-circle', warning: 'fa-exclamation-circle' };
-            const accents  = { success: '#22c55e', error: '#ef4444', info: '#0ea5e9', warning: '#f59e0b' };
-            const bgs      = { success: '#f0fdf4', error: '#fef2f2', info: '#f0f9ff', warning: '#fffbeb' };
-            const texts    = { success: '#15803d', error: '#b91c1c', info: '#0369a1', warning: '#92400e' };
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
 
-            const accent = accents[type] || accents.info;
-            const toast  = document.createElement('div');
-            toast.className = 'talos-toast';
-            toast.innerHTML = `
-                <i class="fas ${icons[type] || icons.info} talos-toast-icon"></i>
-                <span class="talos-toast-msg">${message}</span>
-                <button class="talos-toast-close" onclick="this.closest('.talos-toast').remove()"><i class="fas fa-times"></i></button>
-            `;
-            Object.assign(toast.style, {
-                background:   bgs[type]   || bgs.info,
-                color:        texts[type] || texts.info,
-                border:       `1px solid ${accent}`,
-                borderLeft:   `4px solid ${accent}`,
-            });
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.padding = '12px 20px';
+            notification.style.borderRadius = '4px';
+            notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            notification.style.zIndex = '10000';
+            notification.style.maxWidth = '400px';
+            notification.style.fontSize = '14px';
+            notification.style.fontWeight = '500';
 
-            document.body.appendChild(toast);
+            if (type === 'success') {
+                notification.style.background = '#27ae60';
+                notification.style.color = 'white';
+            } else if (type === 'error') {
+                notification.style.background = '#e74c3c';
+                notification.style.color = 'white';
+            } else {
+                notification.style.background = '#3498db';
+                notification.style.color = 'white';
+            }
+
+            document.body.appendChild(notification);
 
             setTimeout(() => {
-                toast.style.opacity   = '0';
-                toast.style.transform = 'translateX(24px)';
-                setTimeout(() => toast.remove(), 300);
-            }, 4000);
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.3s';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
         };
     </script>
 </body>
