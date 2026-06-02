@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440, initial-scale=1.0" />
+<title>TALOS VMS · Live Monitoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<style>
+/* ── Design tokens (dark theme) ──────────────────────────────────────────── */
+:root{
+  --bg:         #0a0c10;
+  --bg-1:       #0d1017;
+  --panel:      #131720;
+  --panel-2:    #181d28;
+  --panel-hi:   #1e2435;
+  --line:       rgba(255,255,255,0.055);
+  --line-2:     rgba(255,255,255,0.09);
+  --line-3:     rgba(255,255,255,0.14);
+  --fg:         #e8eaf0;
+  --fg-1:       #c4c8d4;
+  --muted:      #7a8099;
+  --muted-2:    #4a5066;
+  --accent:        oklch(0.78 0.13 200);
+  --accent-2:      oklch(0.70 0.12 200);
+  --accent-soft:   oklch(0.78 0.13 200 / 0.12);
+  --accent-line:   oklch(0.78 0.13 200 / 0.28);
+  --accent-grad:   linear-gradient(135deg, oklch(0.78 0.13 200) 0%, oklch(0.72 0.16 230) 100%);
+  --safe:      oklch(0.78 0.13 150);
+  --safe-soft: oklch(0.78 0.13 150 / 0.13);
+  --warn:      oklch(0.82 0.13 80);
+  --warn-soft: oklch(0.82 0.13 80 / 0.13);
+  --alert:     oklch(0.70 0.18 25);
+  --alert-soft:oklch(0.70 0.18 25 / 0.15);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.35);
+  --shadow:    0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+  --r-xs: 6px; --r-sm: 10px; --r-md: 12px; --r-card: 16px; --r-pill: 999px;
+  --font: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ height:100%; background:var(--bg); color:var(--fg); font-family:var(--font);
+  -webkit-font-smoothing:antialiased; font-feature-settings:"ss01","cv11"; }
+button{ font-family:inherit; color:inherit; cursor:pointer; }
+input,select,textarea{ font-family:inherit; color:inherit; }
+
+/* ── App layout ──────────────────────────────────────────────────────────── */
+.app{ display:grid; grid-template-rows:56px 1fr; height:100vh;
+  background: radial-gradient(900px 600px at 80% 0%, oklch(0.78 0.13 200 / 0.04), transparent 60%),
+              radial-gradient(600px 500px at 0% 100%, oklch(0.78 0.13 200 / 0.03), transparent 60%), var(--bg); }
+
+/* ── Topnav ──────────────────────────────────────────────────────────────── */
+.topnav{
+  display:flex; align-items:center; gap:4px;
+  padding:0 20px;
+  background:rgba(13,16,23,0.85);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  border-bottom:1px solid var(--line);
+  position:sticky; top:0; z-index:50;
+  overflow-x:auto; scrollbar-width:none;
+}
+.topnav::-webkit-scrollbar{ display:none; }
+
+.brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--fg);
+  margin-right:20px; flex-shrink:0; }
+.brand-mark{
+  width:34px; height:34px; border-radius:10px; flex-shrink:0;
+  background:var(--accent-grad);
+  box-shadow:0 3px 12px oklch(0.78 0.13 200 / 0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+  position:relative;
+}
+.brand-mark::after{
+  content:''; position:absolute; inset:9px; background:rgba(255,255,255,0.92);
+  border-radius:4px; box-shadow:0 1px 2px rgba(0,0,0,0.15);
+}
+.brand-name{ font-size:15px; font-weight:800; letter-spacing:-0.01em; line-height:1.1; }
+.brand-sub{ font-size:9px; color:var(--muted); letter-spacing:0.2em; text-transform:uppercase;
+  font-weight:600; font-family:var(--mono); }
+
+.nav-group{ display:flex; gap:1px; align-items:center; }
+.nav-group+.nav-group{ margin-left:6px; padding-left:8px; border-left:1px solid var(--line); }
+.nav-sep{ width:1px; height:20px; background:var(--line); margin:0 6px; }
+
+.nav-btn{
+  display:inline-flex; align-items:center; gap:7px;
+  padding:7px 12px; border-radius:9px; border:0;
+  background:transparent; color:var(--muted);
+  font-size:13px; font-weight:600; letter-spacing:-0.005em;
+  white-space:nowrap;
+  transition: color 150ms var(--ease), background 150ms var(--ease);
+}
+.nav-btn svg{ opacity:0.7; transition:opacity 150ms; }
+.nav-btn:hover{ color:var(--fg-1); background:var(--panel-hi); }
+.nav-btn:hover svg{ opacity:1; }
+.nav-btn.active{ color:var(--accent); background:var(--accent-soft); }
+.nav-btn.active svg{ opacity:1; }
+
+.nav-end{ margin-left:auto; display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.user-chip{ display:flex; align-items:center; gap:8px; padding:5px 10px 5px 5px;
+  background:var(--panel-hi); border:1px solid var(--line); border-radius:var(--r-pill); }
+.user-avatar{ width:28px; height:28px; border-radius:50%;
+  background:var(--accent-grad); display:grid; place-items:center;
+  font-size:11px; font-weight:700; color:#fff; flex-shrink:0; }
+.user-name{ font-size:12px; font-weight:700; color:var(--fg-1); line-height:1.1; }
+.user-role{ font-size:10px; color:var(--muted); font-family:var(--mono); }
+
+/* ── Content area ────────────────────────────────────────────────────────── */
+.content{ overflow:hidden; }
+.content::-webkit-scrollbar{ width:6px; }
+.content::-webkit-scrollbar-thumb{ background:var(--line-2); border-radius:3px; }
+.content::-webkit-scrollbar-track{ background:transparent; }
+
+.page{ padding:20px 24px; display:flex; flex-direction:column; gap:16px; height:100%; overflow:hidden; }
+
+/* ── Page header ─────────────────────────────────────────────────────────── */
+.page-hd{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+.page-title{ font-size:22px; font-weight:800; letter-spacing:-0.02em; line-height:1.1; }
+.page-sub{ font-size:12.5px; color:var(--muted); margin-top:3px; font-family:var(--mono); }
+.page-actions{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn{ display:inline-flex; align-items:center; gap:7px;
+  padding:9px 16px; border-radius:var(--r-sm); border:0;
+  font-size:13px; font-weight:600; letter-spacing:-0.005em;
+  transition: all 150ms var(--ease); }
+.btn-primary{ background:var(--accent); color:#000; box-shadow:0 2px 10px oklch(0.78 0.13 200 / 0.3); }
+.btn-primary:hover{ filter:brightness(1.1); transform:translateY(-1px); }
+.btn-ghost{ background:var(--panel-hi); color:var(--fg-1); border:1px solid var(--line); }
+.btn-ghost:hover{ background:var(--panel-2); border-color:var(--line-2); }
+.btn-sm{ padding:7px 12px; font-size:12px; }
+.btn-icon{ width:34px; height:34px; padding:0; border-radius:var(--r-sm);
+  display:grid; place-items:center; }
+
+/* ── KPI Strip ───────────────────────────────────────────────────────────── */
+.kpi-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.kpi-card{
+  padding:16px 18px; border-radius:var(--r-card);
+  background:var(--panel); border:1px solid var(--line);
+  box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:14px;
+  transition: border-color 200ms var(--ease);
+}
+.kpi-card:hover{ border-color:var(--line-2); }
+.kpi-icon{
+  width:40px; height:40px; border-radius:11px; flex-shrink:0;
+  display:grid; place-items:center;
+  background:var(--panel-2); color:var(--muted);
+}
+.kpi-icon.safe{ background:var(--safe-soft); color:var(--safe); }
+.kpi-icon.warn{ background:var(--warn-soft); color:var(--warn); }
+.kpi-icon.alert{ background:var(--alert-soft); color:var(--alert); }
+.kpi-icon.accent{ background:var(--accent-soft); color:var(--accent); }
+.kpi-body{ flex:1; min-width:0; }
+.kpi-label{ font-size:10.5px; font-weight:700; color:var(--muted); text-transform:uppercase;
+  letter-spacing:0.08em; font-family:var(--mono); }
+.kpi-value{ font-size:26px; font-weight:800; letter-spacing:-0.03em; line-height:1.1;
+  margin-top:2px; display:flex; align-items:baseline; gap:8px; }
+.kpi-sub{ font-size:11px; color:var(--muted); font-family:var(--mono); }
+.kpi-badge{ display:inline-flex; align-items:center; padding:2px 7px; border-radius:var(--r-pill);
+  font-size:10px; font-weight:700; font-family:var(--mono); }
+.kpi-badge.blue{ background:var(--accent-soft); color:var(--accent); }
+.kpi-badge.red{ background:var(--alert-soft); color:var(--alert); }
+.kpi-badge.green{ background:var(--safe-soft); color:var(--safe); }
+
+/* ── Clock ───────────────────────────────────────────────────────────────── */
+.clock{ font-family:var(--mono); font-size:13px; color:var(--muted); text-align:right;
+  line-height:1.3; }
+.clock .time{ font-size:18px; font-weight:600; color:var(--fg-1); letter-spacing:-0.01em; }
+
+/* ── Monitor grid ────────────────────────────────────────────────────────── */
+.monitor-grid{ display:grid; grid-template-columns:1fr 310px; gap:14px; flex:1; min-height:0; }
+
+/* ── Camera section ──────────────────────────────────────────────────────── */
+.cam-section{ display:flex; flex-direction:column; gap:10px; min-height:0; }
+.cam-toolbar{ display:flex; align-items:center; gap:8px; }
+.cam-tabs{ display:flex; gap:2px; background:var(--panel); border:1px solid var(--line);
+  border-radius:var(--r-sm); padding:3px; }
+.cam-tab{ padding:6px 14px; font-size:12px; font-weight:600; border-radius:7px;
+  background:transparent; border:0; color:var(--muted); transition:all 150ms var(--ease); }
+.cam-tab.active{ background:var(--panel-2); color:var(--fg); }
+.cam-tab:hover:not(.active){ color:var(--fg-1); }
+.cam-toolbar-sep{ flex:1; }
+
+.cam-grid{ display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr;
+  gap:10px; flex:1; min-height:0; overflow:hidden; }
+
+.cam-cell{
+  position:relative; border-radius:var(--r-card); overflow:hidden;
+  background:var(--panel); border:1px solid var(--line); min-height:0;
+}
+.cam-stream{ width:100%; height:100%; object-fit:contain; display:block;
+  background:#050608; }
+.cam-placeholder{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:8px;
+  color:var(--muted-2); font-size:12.5px;
+}
+.cam-scene-1{ background:linear-gradient(160deg,#0e1822 0%,#040608 100%); }
+.cam-scene-2{ background:linear-gradient(160deg,#0a1a0e 0%,#030605 100%); }
+.cam-scene-3{ background:linear-gradient(160deg,#1a0e18 0%,#060306 100%); }
+.cam-scene-4{ background:linear-gradient(160deg,#1a160a 0%,#060503 100%); }
+.cam-overlay-top{
+  position:absolute; top:0; left:0; right:0; padding:8px 10px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, transparent 100%);
+}
+.cam-overlay-bot{
+  position:absolute; bottom:0; left:0; right:0; padding:8px 10px;
+  display:flex; align-items:flex-end; justify-content:space-between;
+  background:linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+}
+.cam-status{ display:flex; align-items:center; gap:5px; font-size:10.5px;
+  font-weight:700; letter-spacing:0.08em; font-family:var(--mono); }
+.cam-dot{ width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+.cam-dot.live{ background:var(--safe); box-shadow:0 0 0 0 var(--safe);
+  animation:pulse-cam 2s ease-in-out infinite; }
+.cam-dot.offline{ background:var(--alert); }
+.cam-dot.connecting{ background:var(--warn); animation:pulse-cam 1s ease-in-out infinite; }
+@keyframes pulse-cam{
+  0%,100%{ box-shadow:0 0 0 0 oklch(0.78 0.13 150 / 0.5); }
+  50%{ box-shadow:0 0 0 5px oklch(0.78 0.13 150 / 0); }
+}
+.cam-name{ font-size:11.5px; font-weight:700; color:rgba(255,255,255,0.9); }
+.cam-ch{ font-size:10px; color:rgba(255,255,255,0.5); font-family:var(--mono); }
+.cam-time-badge{ font-size:10px; color:rgba(255,255,255,0.5); font-family:var(--mono); }
+.cam-offline-msg{ position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:6px;
+  background:rgba(0,0,0,0.5); color:var(--alert); font-size:11.5px; font-weight:600; }
+
+/* ── Live Events panel ───────────────────────────────────────────────────── */
+.events-panel{
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:var(--r-card); display:flex; flex-direction:column;
+  box-shadow:var(--shadow); min-height:0; overflow:hidden;
+}
+.events-hd{
+  padding:14px 16px 10px; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between; flex-shrink:0;
+}
+.events-title{ font-size:14px; font-weight:700; }
+.events-sub{ font-size:10.5px; color:var(--muted); font-family:var(--mono); margin-top:2px; }
+.events-refresh{ display:flex; align-items:center; gap:5px; }
+.refresh-chip{ display:flex; align-items:center; gap:5px; padding:4px 9px;
+  background:var(--panel-2); border:1px solid var(--line); border-radius:var(--r-pill);
+  font-size:10.5px; font-family:var(--mono); color:var(--muted); }
+.refresh-dot{ width:6px; height:6px; border-radius:50%; background:var(--safe); flex-shrink:0; }
+.refresh-dot.loading{ background:var(--warn); animation:pulse-cam 0.8s ease-in-out infinite; }
+
+.events-body{ flex:1; overflow-y:auto; padding:8px; }
+.events-body::-webkit-scrollbar{ width:4px; }
+.events-body::-webkit-scrollbar-thumb{ background:var(--line-2); border-radius:2px; }
+
+.event-item{
+  display:grid; grid-template-columns:34px 1fr auto;
+  gap:10px; align-items:center; padding:10px;
+  border-radius:var(--r-sm); transition:background 150ms;
+  cursor:default;
+}
+.event-item:hover{ background:var(--panel-2); }
+.event-ico{
+  width:34px; height:34px; border-radius:9px;
+  display:grid; place-items:center; flex-shrink:0; border:1px solid transparent;
+}
+.event-ico.safe{  background:var(--safe-soft);  color:var(--safe);  border-color:oklch(0.78 0.13 150 / 0.2); }
+.event-ico.warn{  background:var(--warn-soft);  color:var(--warn);  border-color:oklch(0.82 0.13 80 / 0.2);  }
+.event-ico.alert{ background:var(--alert-soft); color:var(--alert); border-color:oklch(0.70 0.18 25 / 0.25); }
+.event-ico.accent{ background:var(--accent-soft); color:var(--accent); border-color:var(--accent-line); }
+.event-ico.neutral{ background:var(--panel-2); color:var(--muted); border-color:var(--line); }
+.event-t{ font-size:12.5px; font-weight:700; color:var(--fg-1); letter-spacing:-0.005em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.event-s{ font-size:11px; color:var(--muted); font-family:var(--mono); margin-top:2px; }
+.event-time{ font-family:var(--mono); font-size:11px; color:var(--muted-2); text-align:right;
+  white-space:nowrap; }
+
+.events-empty{ display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; padding:32px; color:var(--muted-2); text-align:center; font-size:12.5px; }
+
+/* ── Badge ───────────────────────────────────────────────────────────────── */
+.badge{ display:inline-flex; align-items:center; gap:4px; padding:3px 9px;
+  border-radius:var(--r-pill); font-size:11px; font-weight:700;
+  border:1px solid transparent; }
+.badge::before{ content:''; width:5px; height:5px; border-radius:50%; flex-shrink:0; }
+.badge.safe{   background:var(--safe-soft);  color:var(--safe);  border-color:oklch(0.78 0.13 150 / 0.2); }
+.badge.safe::before{ background:var(--safe); }
+.badge.warn{   background:var(--warn-soft);  color:var(--warn);  border-color:oklch(0.82 0.13 80 / 0.2); }
+.badge.warn::before{ background:var(--warn); }
+.badge.alert{  background:var(--alert-soft); color:var(--alert); border-color:oklch(0.70 0.18 25 / 0.25); }
+.badge.alert::before{ background:var(--alert); }
+.badge.accent{ background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line); }
+.badge.accent::before{ background:var(--accent); }
+.badge.neutral{ background:var(--panel-2); color:var(--muted); border-color:var(--line); }
+.badge.neutral::before{ background:var(--muted); }
+
+/* ── Tables ──────────────────────────────────────────────────────────────── */
+.table-card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-card);
+  overflow:hidden; box-shadow:var(--shadow-sm); }
+.table-hd{ padding:14px 18px; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.table-title{ font-size:14px; font-weight:700; }
+.table{ width:100%; border-collapse:collapse; }
+.table th{ padding:11px 18px; text-align:left; font-size:10.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.07em; color:var(--muted);
+  border-bottom:1px solid var(--line); font-family:var(--mono); white-space:nowrap; }
+.table td{ padding:12px 18px; font-size:13px; color:var(--fg-1);
+  border-bottom:1px solid var(--line); vertical-align:middle; }
+.table tr:last-child td{ border-bottom:0; }
+.table tbody tr:hover{ background:var(--panel-2); }
+.mono{ font-family:var(--mono); font-size:12px; }
+.mono.accent{ color:var(--accent); font-weight:600; }
+
+/* ── Filter tabs ─────────────────────────────────────────────────────────── */
+.tabs{ display:flex; gap:2px; background:var(--panel-2); border:1px solid var(--line);
+  border-radius:var(--r-sm); padding:3px; }
+.tab{ padding:7px 14px; font-size:12px; font-weight:600; border-radius:7px;
+  background:transparent; border:0; color:var(--muted);
+  font-family:inherit; transition:all 150ms var(--ease); }
+.tab.active{ background:var(--panel-hi); color:var(--fg); }
+.tab:hover:not(.active){ color:var(--fg-1); }
+.tab-count{ display:inline-flex; align-items:center; justify-content:center;
+  min-width:16px; height:16px; padding:0 4px; border-radius:var(--r-pill);
+  background:var(--panel-hi); color:var(--muted); font-size:10px; font-family:var(--mono);
+  font-weight:700; margin-left:4px; }
+.tab.active .tab-count{ background:var(--accent-soft); color:var(--accent); }
+
+/* ── Spinner + Empty ─────────────────────────────────────────────────────── */
+.spinner{ width:24px; height:24px; border:2px solid var(--line-2);
+  border-top-color:var(--accent); border-radius:50%; animation:spin 0.7s linear infinite; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.empty{ display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; padding:48px; color:var(--muted-2); text-align:center; font-size:13px; }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media(max-width:1100px){
+  .monitor-grid{ grid-template-columns:1fr; }
+  .events-panel{ max-height:360px; }
+}
+@media(max-width:820px){
+  .kpi-row{ grid-template-columns:1fr 1fr; }
+  .cam-grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useCallback, useRef, useMemo } = React;
+
+/* ── Config ──────────────────────────────────────────────────────────────── */
+const REFRESH_INTERVAL = 30;
+const CAMERAS = [
+  { id:1, name:'Main Entrance', ch:'101', scene:'cam-scene-1' },
+  { id:2, name:'Parking Lot',   ch:'201', scene:'cam-scene-2' },
+  { id:3, name:'Back Exit',     ch:'301', scene:'cam-scene-3' },
+  { id:4, name:'Office Area',   ch:'401', scene:'cam-scene-4' },
+];
+const PAGES = [
+  { id:'live',       label:'Live View',  group:'monitor'  },
+  { id:'locations',  label:'Locations',  group:'patrol'   },
+  { id:'checklists', label:'Checklists', group:'patrol'   },
+  { id:'routes',     label:'Routes',     group:'patrol'   },
+  { id:'schedules',  label:'Schedules',  group:'patrol'   },
+  { id:'reports',    label:'Reports',    group:'reports'  },
+  { id:'incidents',  label:'Incidents',  group:'reports'  },
+  { id:'settings',   label:'Settings',   group:'system'   },
+];
+
+/* ── Helpers ─────────────────────────────────────────────────────────────── */
+function fmtTime(iso){
+  if(!iso) return '—';
+  return new Date(iso).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+}
+function fmtDate(iso){
+  if(!iso) return '—';
+  return new Date(iso).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+}
+function fmtRelative(iso){
+  if(!iso) return '—';
+  const diff = Math.floor((Date.now()-new Date(iso))/1000);
+  if(diff<60) return `${diff}d lalu`;
+  if(diff<3600) return `${Math.floor(diff/60)}m lalu`;
+  if(diff<86400) return `${Math.floor(diff/3600)}j lalu`;
+  return fmtDate(iso);
+}
+function isToday(iso){
+  if(!iso) return false;
+  const d=new Date(iso), n=new Date();
+  return d.getDate()===n.getDate()&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();
+}
+function capitalize(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1).toLowerCase() : '—'; }
+
+/* ── SVG Icons ───────────────────────────────────────────────────────────── */
+const ICONS = {
+  video:      'M23 7l-7 5 7 5V7z M1 5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
+  map:        'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  list:       'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2 M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2 M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 M9 12l2 2 4-4',
+  route:      'M3 12h18 M3 6h18 M3 18h18',
+  calendar:   'M3 4h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M16 2v4 M8 2v4 M1 10h22',
+  'bar-chart':'M18 20V10 M12 20V4 M6 20v-6',
+  'alert-tri':'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z M12 9v4 M12 17h.01',
+  settings:   'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z',
+  'check-ci': 'M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4L12 14.01l-3-3',
+  'x-ci':     'M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z M15 9l-6 6 M9 9l6 6',
+  'refresh':  'M23 4v6h-6 M1 20v-6h6 M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15',
+  activity:   'M22 12h-4l-3 9L9 3l-3 9H2',
+  wifi:       'M5 12.55a11 11 0 0 1 14.08 0 M1.42 9a16 16 0 0 1 21.16 0 M8.53 16.11a6 6 0 0 1 6.95 0 M12 20h.01',
+  'wifi-off': 'M1 1l22 22 M16.72 11.06A10.94 10.94 0 0 1 19 12.55 M5 12.55a10.94 10.94 0 0 1 5.17-2.39 M10.71 5.05A16 16 0 0 1 22.56 9 M1.42 9a15.91 15.91 0 0 1 4.7-2.88 M8.53 16.11a6 6 0 0 1 6.95 0 M12 20h.01',
+  zap:        'M13 2L3 14h9l-1 8 10-12h-9l1-8z',
+  shield:     'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+  user:       'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+  play:       'M5 3l14 9-14 9V3z',
+};
+
+function Icon({ name, size=15, className='' }){
+  const d = ICONS[name] || ICONS.activity;
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+      className={className} aria-hidden="true">
+      {d.split(' M').map((seg,i)=>(
+        <path key={i} d={i===0 ? seg : 'M'+seg} />
+      ))}
+    </svg>
+  );
+}
+
+function Badge({ variant='neutral', children }){
+  return <span className={`badge ${variant}`}>{children}</span>;
+}
+
+/* ── Data hook ───────────────────────────────────────────────────────────── */
+function useAppData(){
+  const [incidents,   setIncidents]   = useState([]);
+  const [executions,  setExecutions]  = useState([]);
+  const [schedules,   setSchedules]   = useState([]);
+  const [locations,   setLocations]   = useState([]);
+  const [checklists,  setChecklists]  = useState([]);
+  const [routes,      setRoutes]      = useState([]);
+  const [streamStatus,setStreamStatus]= useState({});
+  const [loading,     setLoading]     = useState(true);
+  const [lastUpdated, setLastUpdated] = useState(null);
+  const [countdown,   setCountdown]   = useState(REFRESH_INTERVAL);
+  const cdRef = useRef(REFRESH_INTERVAL);
+
+  const fetchAll = useCallback(async ()=>{
+    setLoading(true);
+    try{
+      const [incR,execR,schedR,locR,clR,routeR,streamR] = await Promise.allSettled([
+        fetch('/api/incidents').then(r=>r.json()),
+        fetch('/api/executions').then(r=>r.json()),
+        fetch('/api/schedules').then(r=>r.json()),
+        fetch('/api/locations').then(r=>r.json()),
+        fetch('/api/checklists').then(r=>r.json()),
+        fetch('/api/routes').then(r=>r.json()),
+        fetch('/stream/status').then(r=>r.json()),
+      ]);
+      if(incR.status==='fulfilled'   && incR.value?.success)   setIncidents(incR.value.data||[]);
+      if(execR.status==='fulfilled'  && execR.value?.success)  setExecutions(execR.value.data||[]);
+      if(schedR.status==='fulfilled' && schedR.value?.success) setSchedules(schedR.value.data||[]);
+      if(locR.status==='fulfilled'   && locR.value?.success)   setLocations(locR.value.data||[]);
+      if(clR.status==='fulfilled'    && clR.value?.success)    setChecklists(clR.value.data||[]);
+      if(routeR.status==='fulfilled' && routeR.value?.success) setRoutes(routeR.value.data||[]);
+      if(streamR.status==='fulfilled') setStreamStatus(streamR.value||{});
+      setLastUpdated(new Date());
+      cdRef.current = REFRESH_INTERVAL;
+      setCountdown(REFRESH_INTERVAL);
+    } finally { setLoading(false); }
+  },[]);
+
+  useEffect(()=>{
+    const timer = setInterval(()=>{
+      cdRef.current -= 1;
+      setCountdown(cdRef.current);
+      if(cdRef.current <= 0) fetchAll();
+    },1000);
+    return ()=>clearInterval(timer);
+  },[fetchAll]);
+
+  useEffect(()=>{ fetchAll(); },[fetchAll]);
+
+  return { incidents, executions, schedules, locations, checklists, routes,
+    streamStatus, loading, lastUpdated, countdown, refresh: fetchAll };
+}
+
+/* ── Build event list ────────────────────────────────────────────────────── */
+function buildEvents(incidents, executions, schedules){
+  const events = [];
+  incidents.forEach(inc=>{
+    const prio = (inc.priority||'').toLowerCase();
+    let variant='warn', icon='alert-tri';
+    if(prio==='high' && inc.status!=='Closed'){ variant='alert'; }
+    else if(inc.status==='Closed'){ variant='safe'; icon='check-ci'; }
+    else if(prio==='low'){ variant='safe'; }
+    events.push({ id:inc.id, type:'incident', variant, icon,
+      title: inc.title||'Insiden', subtitle: `${capitalize(prio)} · ${inc.status}`,
+      time: inc.updatedAt||inc.createdAt, raw:inc });
+  });
+  executions.forEach(exec=>{
+    let variant='safe', icon='check-ci', label='Selesai';
+    if(exec.status==='partial'){ variant='warn'; icon='alert-tri'; label='Sebagian'; }
+    if(exec.status==='failed') { variant='alert'; icon='x-ci';    label='Gagal'; }
+    const pts = exec.summary;
+    events.push({ id:exec.id, type:'execution', variant, icon,
+      title: `Patroli #${exec.reportNumber||'—'} · ${label}`,
+      subtitle: pts ? `${pts.completedPoints}/${pts.totalPoints} titik · ${pts.duration||''}` : 'N/A',
+      time: exec.endTime||exec.startTime, raw:exec });
+  });
+  schedules.forEach(sched=>{
+    if(!sched.executionId) return;
+    events.push({ id:sched.id+'-s', type:'schedule', variant:'accent', icon:'calendar',
+      title: `${sched.scheduleNumber} · ${sched.title}`,
+      subtitle: `Jadwal dieksekusi · ${sched.assignedTo||'N/A'}`,
+      time: sched.updatedAt, raw:sched });
+  });
+  return events.sort((a,b)=>new Date(b.time)-new Date(a.time));
+}
+
+/* ── Clock component ─────────────────────────────────────────────────────── */
+function Clock(){
+  const [now, setNow] = useState(new Date());
+  useEffect(()=>{
+    const t = setInterval(()=>setNow(new Date()),1000);
+    return ()=>clearInterval(t);
+  },[]);
+  return (
+    <div className="clock">
+      <div className="time">{now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div>
+      <div>{now.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</div>
+    </div>
+  );
+}
+
+/* ── TopNav ──────────────────────────────────────────────────────────────── */
+function TopNav({ page, setPage }){
+  const navIcon = { live:'video', locations:'map', checklists:'list', routes:'route',
+    schedules:'calendar', reports:'bar-chart', incidents:'alert-tri', settings:'settings' };
+  const groups = [
+    { label:'Monitor', items:['live'] },
+    { label:'Patrol',  items:['locations','checklists','routes','schedules'] },
+    { label:'Reports', items:['reports','incidents'] },
+    { label:'System',  items:['settings'] },
+  ];
+  return (
+    <nav className="topnav">
+      <a className="brand" href="#">
+        <div className="brand-mark" />
+        <div>
+          <div className="brand-name">TALOS</div>
+          <div className="brand-sub">VMS · v2.4</div>
+        </div>
+      </a>
+
+      {groups.map((g,gi)=>(
+        <React.Fragment key={g.label}>
+          {gi>0 && <div className="nav-sep" />}
+          <div className="nav-group">
+            {g.items.map(id=>{
+              const p = PAGES.find(x=>x.id===id);
+              return (
+                <button key={id} className={`nav-btn${page===id?' active':''}`}
+                  onClick={()=>setPage(id)}>
+                  <Icon name={navIcon[id]} size={14} />
+                  {p?.label}
+                </button>
+              );
+            })}
+          </div>
+        </React.Fragment>
+      ))}
+
+      <div className="nav-end">
+        <div className="user-chip">
+          <div className="user-avatar">AD</div>
+          <div>
+            <div className="user-name">Admin</div>
+            <div className="user-role">SOC Operator</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+/* ── KPI Strip ───────────────────────────────────────────────────────────── */
+function KPIStrip({ incidents, executions, schedules, streamStatus }){
+  const camStatus = streamStatus?.cameras || {};
+  const camOnline = Object.values(camStatus).filter(c=>c.status==='online').length;
+  const totalCam  = Object.values(camStatus).length || 4;
+  const todayExec = executions.filter(e=>isToday(e.endTime||e.startTime)).length;
+  const drafts    = incidents.filter(i=>i.status==='Draft').length;
+  const openInc   = incidents.filter(i=>i.status==='Open').length;
+  const highInc   = incidents.filter(i=>(i.priority||'').toLowerCase()==='high'&&i.status!=='Closed').length;
+
+  return (
+    <div className="kpi-row">
+      <div className="kpi-card">
+        <div className={`kpi-icon ${camOnline===totalCam?'safe':camOnline>0?'warn':'alert'}`}>
+          <Icon name="video" size={18} />
+        </div>
+        <div className="kpi-body">
+          <div className="kpi-label">Cameras</div>
+          <div className="kpi-value">
+            {camOnline}/{totalCam}
+            <span className={`kpi-badge ${camOnline===totalCam?'green':camOnline>0?'blue':'red'}`}>
+              {camOnline===totalCam?'+OK':`${camOnline} aktif`}
+            </span>
+          </div>
+          <div className="kpi-sub">MJPEG via TCP</div>
+        </div>
+      </div>
+      <div className="kpi-card">
+        <div className={`kpi-icon ${todayExec>0?'safe':'neutral'}`}>
+          <Icon name="play" size={18} />
+        </div>
+        <div className="kpi-body">
+          <div className="kpi-label">Patrols Today</div>
+          <div className="kpi-value">{todayExec}</div>
+          <div className="kpi-sub">dari {executions.length} total</div>
+        </div>
+      </div>
+      <div className="kpi-card">
+        <div className={`kpi-icon ${drafts>0?'warn':'neutral'}`}>
+          <Icon name="list" size={18} />
+        </div>
+        <div className="kpi-body">
+          <div className="kpi-label">Drafts</div>
+          <div className="kpi-value">{drafts}</div>
+          <div className="kpi-sub">Belum dikonfirmasi</div>
+        </div>
+      </div>
+      <div className="kpi-card">
+        <div className={`kpi-icon ${openInc>0?'alert':highInc>0?'warn':'safe'}`}>
+          <Icon name="alert-tri" size={18} />
+        </div>
+        <div className="kpi-body">
+          <div className="kpi-label">Open Incidents</div>
+          <div className="kpi-value">
+            {openInc}
+            {highInc>0 && <span className="kpi-badge red">+{highInc} High</span>}
+          </div>
+          <div className="kpi-sub">{incidents.length} total insiden</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Camera Cell ─────────────────────────────────────────────────────────── */
+function CameraCell({ cam, cameraStatus }){
+  const [streamState, setStreamState] = useState('connecting');
+  const imgRef = useRef(null);
+  const isOnline = cameraStatus === 'online';
+
+  useEffect(()=>{
+    if(!isOnline){ setStreamState('offline'); return; }
+    const img = imgRef.current;
+    if(!img) return;
+    setStreamState('connecting');
+    img.src = `/stream/camera${cam.id}`;
+    const onLoad  = ()=>setStreamState('live');
+    const onError = ()=>setStreamState('offline');
+    img.addEventListener('load', onLoad);
+    img.addEventListener('error', onError);
+    return ()=>{ img.removeEventListener('load',onLoad); img.removeEventListener('error',onError); };
+  },[cam.id, isOnline]);
+
+  const [camTime, setCamTime] = useState('');
+  useEffect(()=>{
+    setCamTime(new Date().toLocaleTimeString('id-ID'));
+    const t = setInterval(()=>setCamTime(new Date().toLocaleTimeString('id-ID')),1000);
+    return ()=>clearInterval(t);
+  },[]);
+
+  return (
+    <div className="cam-cell">
+      <div className={cam.scene} style={{position:'absolute',inset:0}} />
+      {isOnline && (
+        <img ref={imgRef} alt={cam.name} className="cam-stream"
+          style={{display:streamState==='live'?'block':'none',position:'absolute',inset:0}} />
+      )}
+      {streamState==='offline' && (
+        <div className="cam-offline-msg">
+          <Icon name="wifi-off" size={22} />
+          <span>Kamera Offline</span>
+        </div>
+      )}
+      <div className="cam-overlay-top">
+        <div className="cam-status" style={{color:streamState==='live'?'var(--safe)':streamState==='connecting'?'var(--warn)':'var(--alert)'}}>
+          <span className={`cam-dot ${streamState}`} />
+          {streamState==='live'?'LIVE':streamState==='connecting'?'CONNECTING':'OFFLINE'}
+        </div>
+        <span className="cam-time-badge">{camTime}</span>
+      </div>
+      <div className="cam-overlay-bot">
+        <div>
+          <div className="cam-name">{cam.name}</div>
+          <div className="cam-ch">CH {cam.ch} · CAM {cam.id}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Live Events Panel ───────────────────────────────────────────────────── */
+function LiveEventsPanel({ incidents, executions, schedules, loading, countdown }){
+  const events = useMemo(()=>buildEvents(incidents,executions,schedules).slice(0,25),
+    [incidents,executions,schedules]);
+
+  return (
+    <div className="events-panel">
+      <div className="events-hd">
+        <div>
+          <div className="events-title">Live Events</div>
+          <div className="events-sub">Motion & AI detection</div>
+        </div>
+        <div className="refresh-chip">
+          <span className={`refresh-dot${loading?' loading':''}`} />
+          <span>{loading?'...':`${countdown}d`}</span>
+        </div>
+      </div>
+      <div className="events-body">
+        {events.length===0 && !loading && (
+          <div className="events-empty">
+            <Icon name="activity" size={24} />
+            <p>Tidak ada event</p>
+          </div>
+        )}
+        {loading && events.length===0 && (
+          <div className="events-empty"><div className="spinner" /></div>
+        )}
+        {events.map(ev=>(
+          <div key={ev.id} className="event-item">
+            <div className={`event-ico ${ev.variant}`}><Icon name={ev.icon} size={14} /></div>
+            <div style={{minWidth:0}}>
+              <div className="event-t">{ev.title}</div>
+              <div className="event-s">{ev.subtitle}</div>
+            </div>
+            <div className="event-time">{fmtRelative(ev.time)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── Live Monitoring Page ────────────────────────────────────────────────── */
+function LiveMonitoringPage({ data }){
+  const [camFilter, setCamFilter] = useState('all');
+  const { incidents, executions, schedules, streamStatus, loading, countdown, refresh } = data;
+  const camStatus = streamStatus?.cameras || {};
+
+  const filteredCams = useMemo(()=>{
+    if(camFilter==='all') return CAMERAS;
+    if(camFilter==='perimeter') return CAMERAS.filter(c=>c.id<=2);
+    return CAMERAS.filter(c=>c.id>=3);
+  },[camFilter]);
+
+  return (
+    <div className="page">
+      <div className="page-hd">
+        <div>
+          <h1 className="page-title">Live Monitoring</h1>
+          <p className="page-sub">Real-time CCTV · MJPEG via TCP</p>
+        </div>
+        <div className="page-actions">
+          <Clock />
+          <button className="btn btn-ghost btn-icon" onClick={refresh} title="Refresh">
+            <Icon name="refresh" size={15} />
+          </button>
+          <button className="btn btn-primary" onClick={()=>{}}>
+            <Icon name="play" size={14} />
+            Run Quick Patrol
+          </button>
+        </div>
+      </div>
+
+      <KPIStrip incidents={incidents} executions={executions}
+        schedules={schedules} streamStatus={streamStatus} />
+
+      <div className="monitor-grid" style={{flex:1,minHeight:0}}>
+        <div className="cam-section">
+          <div className="cam-toolbar">
+            <div className="cam-tabs">
+              {[['all','All Cameras'],['perimeter','Perimeter'],['indoor','Indoor']].map(([id,label])=>(
+                <button key={id} className={`cam-tab${camFilter===id?' active':''}`}
+                  onClick={()=>setCamFilter(id)}>{label}</button>
+              ))}
+            </div>
+            <div className="cam-toolbar-sep" />
+            <button className="btn btn-ghost btn-sm" onClick={refresh}>
+              <Icon name="refresh" size={13} /> Reload streams
+            </button>
+            <button className="btn btn-primary btn-sm" onClick={()=>{}}>
+              <Icon name="zap" size={13} /> Quick Patrol
+            </button>
+          </div>
+
+          <div className="cam-grid" style={{flex:1}}>
+            {filteredCams.map(cam=>(
+              <CameraCell key={cam.id} cam={cam}
+                cameraStatus={camStatus[cam.id]?.status} />
+            ))}
+          </div>
+        </div>
+
+        <LiveEventsPanel incidents={incidents} executions={executions}
+          schedules={schedules} loading={loading} countdown={countdown} />
+      </div>
+    </div>
+  );
+}
+
+/* ── Generic table page ──────────────────────────────────────────────────── */
+function TablePage({ title, subtitle, data, loading, columns, renderRow, badge }){
+  return (
+    <div className="page">
+      <div className="page-hd">
+        <div>
+          <h1 className="page-title">{title}</h1>
+          {subtitle && <p className="page-sub">{subtitle}</p>}
+        </div>
+        {badge && <div className="page-actions"><Badge variant="neutral">{badge}</Badge></div>}
+      </div>
+      <div className="table-card">
+        {loading && data.length===0 ? (
+          <div className="empty"><div className="spinner" /></div>
+        ) : data.length===0 ? (
+          <div className="empty"><Icon name="list" size={28} /><p>Tidak ada data</p></div>
+        ) : (
+          <table className="table">
+            <thead><tr>{columns.map(c=><th key={c}>{c}</th>)}</tr></thead>
+            <tbody>{data.map(renderRow)}</tbody>
+          </table>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ── Incidents full page ─────────────────────────────────────────────────── */
+function IncidentsPage({ incidents, loading }){
+  const [filter, setFilter] = useState('all');
+  const filtered = useMemo(()=>filter==='all'?incidents:incidents.filter(i=>i.status===filter),[incidents,filter]);
+  const counts = { all:incidents.length, Open:incidents.filter(i=>i.status==='Open').length,
+    Draft:incidents.filter(i=>i.status==='Draft').length, Closed:incidents.filter(i=>i.status==='Closed').length };
+
+  function pb(p){ const l=(p||'').toLowerCase();
+    return <Badge variant={l==='high'?'alert':l==='medium'?'warn':'safe'}>{capitalize(p)}</Badge>; }
+  function sb(s){
+    return <Badge variant={s==='Open'?'alert':s==='Draft'?'warn':'safe'}>{s}</Badge>; }
+
+  return (
+    <div className="page">
+      <div className="page-hd">
+        <div><h1 className="page-title">Incidents</h1><p className="page-sub">Daftar insiden keamanan</p></div>
+        <Badge variant="neutral">{incidents.length} insiden</Badge>
+      </div>
+      <div className="table-card">
+        <div className="table-hd">
+          <div className="tabs">
+            {[['all','Semua'],['Open','Open'],['Draft','Draft'],['Closed','Closed']].map(([id,label])=>(
+              <button key={id} className={`tab${filter===id?' active':''}`} onClick={()=>setFilter(id)}>
+                {label}<span className="tab-count">{counts[id]||0}</span>
+              </button>
+            ))}
+          </div>
+          <span style={{fontSize:'12px',color:'var(--muted)',fontFamily:'var(--mono)'}}>{filtered.length} ditampilkan</span>
+        </div>
+        {filtered.length===0 ? <div className="empty"><Icon name="check-ci" size={24}/><p>Tidak ada insiden</p></div> : (
+          <table className="table">
+            <thead><tr><th>Judul</th><th>Prioritas</th><th>Status</th><th>Kategori</th><th>Dibuat</th><th>Diperbarui</th></tr></thead>
+            <tbody>{filtered.map(inc=>(
+              <tr key={inc.id}>
+                <td><b>{inc.title||'—'}</b></td>
+                <td>{pb(inc.priority)}</td>
+                <td>{sb(inc.status)}</td>
+                <td><Badge variant="neutral">{inc.category||'—'}</Badge></td>
+                <td><span className="mono">{fmtDate(inc.createdAt)}</span></td>
+                <td><span className="mono">{fmtRelative(inc.updatedAt)}</span></td>
+              </tr>
+            ))}</tbody>
+          </table>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ── App Root ────────────────────────────────────────────────────────────── */
+function App(){
+  const [page, setPage] = useState('live');
+  const data = useAppData();
+  const { incidents, executions, schedules, locations, checklists, routes, loading } = data;
+
+  function pb(p){ const l=(p||'').toLowerCase();
+    return <Badge variant={l==='high'?'alert':l==='medium'?'warn':'safe'}>{capitalize(p)}</Badge>; }
+  function sbSched(s){
+    return <Badge variant={s==='Open'?'warn':s==='Closed'?'safe':'neutral'}>{s||'—'}</Badge>; }
+
+  return (
+    <div className="app">
+      <TopNav page={page} setPage={setPage} />
+      <div className="content">
+        {page==='live' && <LiveMonitoringPage data={data} />}
+
+        {page==='locations' && <TablePage
+          title="Locations" subtitle="Konfigurasi kamera & lokasi" loading={loading}
+          data={locations} badge={`${locations.length} lokasi`}
+          columns={['Nama','Channel','Tipe','Status']}
+          renderRow={loc=>(
+            <tr key={loc.id}>
+              <td><b>{loc.name}</b></td>
+              <td><span className="mono accent">CH {loc.channel||'—'}</span></td>
+              <td><Badge variant="neutral">{loc.type||'—'}</Badge></td>
+              <td><Badge variant={loc.enabled?'safe':'alert'}>{loc.enabled?'Aktif':'Nonaktif'}</Badge></td>
+            </tr>
+          )} />}
+
+        {page==='checklists' && <TablePage
+          title="Checklists" subtitle="Template pemeriksaan" loading={loading}
+          data={checklists} badge={`${checklists.length} template`}
+          columns={['Nama','Items','Lokasi','Dibuat']}
+          renderRow={cl=>(
+            <tr key={cl.id}>
+              <td><b>{cl.name||'—'}</b></td>
+              <td><span className="mono">{cl.items?.length||0} item</span></td>
+              <td>{cl.locationId ? <Badge variant="accent">Linked</Badge> : <Badge variant="neutral">Global</Badge>}</td>
+              <td><span className="mono">{fmtDate(cl.createdAt)}</span></td>
+            </tr>
+          )} />}
+
+        {page==='routes' && <TablePage
+          title="Routes" subtitle="Rute patroli" loading={loading}
+          data={routes} badge={`${routes.length} rute`}
+          columns={['Nama','Titik Patrol','Dibuat']}
+          renderRow={route=>(
+            <tr key={route.id}>
+              <td><b>{route.name||'—'}</b></td>
+              <td><span className="mono">{route.patrolPoints?.length||0} titik</span></td>
+              <td><span className="mono">{fmtDate(route.createdAt)}</span></td>
+            </tr>
+          )} />}
+
+        {page==='schedules' && <TablePage
+          title="Schedules" subtitle="Jadwal patroli" loading={loading}
+          data={schedules} badge={`${schedules.length} jadwal`}
+          columns={['No.','Judul','PIC','Prioritas','Status','Tenggat','Update']}
+          renderRow={s=>(
+            <tr key={s.id}>
+              <td><span className="mono accent">{s.scheduleNumber}</span></td>
+              <td><b>{s.title}</b></td>
+              <td>{s.assignedTo||'—'}</td>
+              <td>{pb(s.priority)}</td>
+              <td>{sbSched(s.status)}</td>
+              <td><span className="mono">{s.dueDate||'—'}</span></td>
+              <td><span className="mono">{fmtRelative(s.updatedAt)}</span></td>
+            </tr>
+          )} />}
+
+        {page==='reports' && <TablePage
+          title="Reports" subtitle="Riwayat eksekusi patroli" loading={loading}
+          data={executions} badge={`${executions.length} eksekusi`}
+          columns={['#','Status','Titik','Insiden','Mulai','Durasi']}
+          renderRow={exec=>(
+            <tr key={exec.id}>
+              <td><span className="mono accent">#{exec.reportNumber||'—'}</span></td>
+              <td><Badge variant={exec.status==='completed'?'safe':exec.status==='partial'?'warn':'alert'}>
+                {exec.status==='completed'?'Selesai':exec.status==='partial'?'Sebagian':'Gagal'}
+              </Badge></td>
+              <td><span className="mono">{exec.summary?`${exec.summary.completedPoints}/${exec.summary.totalPoints}`:'—'}</span></td>
+              <td>{exec.summary?.incidentsCreated>0
+                ? <Badge variant="alert">{exec.summary.incidentsCreated}</Badge>
+                : <Badge variant="safe">0</Badge>}</td>
+              <td><span className="mono">{fmtDate(exec.startTime)}</span></td>
+              <td><span className="mono">{exec.summary?.duration||'—'}</span></td>
+            </tr>
+          )} />}
+
+        {page==='incidents' && <IncidentsPage incidents={incidents} loading={loading} />}
+
+        {page==='settings' && (
+          <div className="page">
+            <div className="page-hd">
+              <div><h1 className="page-title">Settings</h1><p className="page-sub">Konfigurasi sistem TALOS VMS</p></div>
+            </div>
+            <div className="table-card" style={{padding:'32px',textAlign:'center',color:'var(--muted)'}}>
+              <Icon name="settings" size={32} />
+              <p style={{marginTop:'12px',fontSize:'13.5px'}}>Settings tersedia di interface lama · <a href="/classic" style={{color:'var(--accent)'}}>Buka Classic Interface →</a></p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

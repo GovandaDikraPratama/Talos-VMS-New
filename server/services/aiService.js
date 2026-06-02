@@ -13,8 +13,9 @@ class AIService {
     constructor() {
         this.API_URL = process.env.AI_URL || 'https://gpt.alvamitra.com/api';
         this.API_KEY = process.env.API_KEY || 'sk-d88c28a392384b459d1144c0eec32be2';
-        this.ANALYSIS_MODEL = process.env.CHECKLIST_GENERATION_MODEL || 'gemma3:27b';
+        this.ANALYSIS_MODEL = process.env.CHECKLIST_GENERATION_MODEL || 'gemma3:27b-cloud';
         this.EXECUTION_MODEL = process.env.PATROL_EXECUTION_MODEL || 'gemma3:27b';
+        this.VISION_MODEL = process.env.VISION_MODEL || this.EXECUTION_MODEL;
 
         // Performance configuration
         this.REQUEST_TIMEOUT = 120000; // 2 minutes timeout
@@ -74,7 +75,7 @@ Prioritas yang tersedia: high, medium, low`;
         // Progress tracking for current analysis session
         this.currentAnalysis = null;
 
-        console.log(`🤖 AI Service initialized — Analysis: ${this.ANALYSIS_MODEL} | Execution: ${this.EXECUTION_MODEL}`);
+        console.log(`🤖 AI Service initialized — Vision: ${this.VISION_MODEL} | Analysis: ${this.ANALYSIS_MODEL} | Execution: ${this.EXECUTION_MODEL}`);
     }
 
     /**
@@ -365,7 +366,7 @@ Prioritas yang tersedia: high, medium, low`;
             }
 
             timings.stage1Start = Date.now();
-            const analysisText = await this.callAI(base64Image, this.SECURITY_ANALYSIS_PROMPT, 'Stage 1: Security Analysis', this.ANALYSIS_MODEL);
+            const analysisText = await this.callAI(base64Image, this.SECURITY_ANALYSIS_PROMPT, 'Stage 1: Security Analysis', this.VISION_MODEL);
             timings.stage1End = Date.now();
 
             console.log(`✅ Stage 1 complete: Analysis received (${analysisText.length} chars)`);

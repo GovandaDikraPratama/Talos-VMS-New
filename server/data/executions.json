@@ -3675,5 +3675,644 @@
     },
     "createdAt": "2026-03-15T02:48:07.883Z",
     "updatedAt": "2026-03-15T02:48:07.883Z"
+  },
+  {
+    "id": "exec-db877020-2f41-4fe0-b4bc-3d877f979458",
+    "reportNumber": 36,
+    "scheduleId": "sched-9711679045",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "startTime": "2026-05-25T12:21:29.101Z",
+    "endTime": "2026-05-25T12:22:00.902Z",
+    "status": "partial",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "snapshotUrl": "/api/snapshots/exec-exec-db877020-2f41-4fe0-b4bc-3d877f979458-point1-1779711689103.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms New/server/data/snapshots/exec-exec-db877020-2f41-4fe0-b4bc-3d877f979458-point1-1779711689103.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_1",
+          "checklistName": "Patroli Malam - Main Entrance",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Verify main entrance door is ajar and confirm the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Check for a visible fire extinguisher mounted on the wall, noting its presence and condition",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 3,
+              "checklistItem": "Inspect the floor for visible debris, obstructions, or trip hazards",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena lantai terlihat relatif bersih dan tidak ada penghalang atau barang yang berserakan yang berpotensi menimbulkan bahaya tersandung."
+            },
+            {
+              "checklistItemId": 4,
+              "checklistItem": "Confirm the lighting is dim and assess the overall visibility within the space",
+              "category": "lighting",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 5,
+              "checklistItem": "Check for a visible, operational emergency exit sign and assess its illumination",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena terlihat tanda 'Ruangan Dev' yang kemungkinan adalah tanda darurat, meski tidak terlihat jelas apakah tanda tersebut menyala."
+            },
+            {
+              "checklistItemId": 6,
+              "checklistItem": "Observe the accumulation of cardboard and other combustibles; note any potential fire hazard",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 7,
+              "checklistItem": "Visually inspect the metal rack in the background for signs of rust, damage, or instability",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            }
+          ],
+          "passedChecks": 2,
+          "failedChecks": 5,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Gambar menunjukkan sebuah ruangan dengan beberapa meja dan kursi. Kondisi ruangan terlihat cukup rapi, namun pencahayaan kurang memadai sehingga detail kurang jelas. Tidak terlihat adanya potensi bahaya yang langsung mengancam dari sekilas pandang.",
+        "status": "completed",
+        "incidentsCreated": 5,
+        "timestamp": "2026-05-25T12:21:30.312Z",
+        "duration": "9.5s"
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "locationName": "Parking Lot",
+        "snapshotUrl": "/api/snapshots/exec-exec-db877020-2f41-4fe0-b4bc-3d877f979458-point2-1779711699139.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms New/server/data/snapshots/exec-exec-db877020-2f41-4fe0-b4bc-3d877f979458-point2-1779711699139.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_2",
+          "checklistName": "Patroli Malam - Parking Lot",
+          "items": [
+            {
+              "checklistItemId": 8,
+              "checklistItem": "Verify main entrance door is fully closed and the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 9,
+              "checklistItem": "Confirm a fire extinguisher is visible near the workspace and the pressure gauge is within the green zone",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 10,
+              "checklistItem": "Check the floor in the doorway is clear of debris and obstructions",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 11,
+              "checklistItem": "Inspect the workbench for excessive tool clutter and ensure it’s not obstructing walkways",
+              "category": "housekeeping",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 12,
+              "checklistItem": "Verify the emergency exit sign is illuminated and unobstructed",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena tanda pintu darurat terlihat menyala dan tidak terhalang oleh benda apapun."
+            },
+            {
+              "checklistItemId": 13,
+              "checklistItem": "Confirm no tools or equipment are blocking the emergency exit pathway",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 14,
+              "checklistItem": "Observe if any equipment creates a visible trip hazard in the immediate area",
+              "category": "safety_hazards",
+              "priority": "low",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            }
+          ],
+          "passedChecks": 1,
+          "failedChecks": 6,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Gambar menunjukkan area kerja dengan rak dan peralatan. Terlihat beberapa kabel dan benda-benda lain yang berserakan di lantai. Kondisi umum area terlihat cukup rapi, namun perlu diperhatikan potensi bahaya tersandung.",
+        "status": "completed",
+        "incidentsCreated": 6,
+        "timestamp": "2026-05-25T12:21:39.901Z",
+        "duration": "6.1s"
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "locationName": "Back Exit",
+        "status": "failed",
+        "error": "Snapshot capture failed: FFmpeg exited with code 8",
+        "timestamp": "2026-05-25T12:21:51.739Z"
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "locationName": "Office Area",
+        "snapshotUrl": "/api/snapshots/exec-exec-db877020-2f41-4fe0-b4bc-3d877f979458-point4-1779711712242.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms New/server/data/snapshots/exec-exec-db877020-2f41-4fe0-b4bc-3d877f979458-point4-1779711712242.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_4",
+          "checklistName": "Patroli Malam - Office Area",
+          "items": [
+            {
+              "checklistItemId": 22,
+              "checklistItem": "Verify main entrance door is unlocked and a functioning lock is present",
+              "category": "access_control",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 23,
+              "checklistItem": "Confirm fire extinguisher is visible on the wall, and the pin is intact",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena terlihat alat pemadam api berwarna merah terpasang di dinding, dan pin pengamannya terlihat utuh."
+            },
+            {
+              "checklistItemId": 24,
+              "checklistItem": "Check for piles of cleaning supplies exceeding 12 inches in height on shelving units",
+              "category": "housekeeping",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 25,
+              "checklistItem": "Inspect flooring for gaps or displaced tiles greater than 1 inch in diameter",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 26,
+              "checklistItem": "Verify there are no obstructions blocking the emergency exit door",
+              "category": "emergency_exits",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena tidak ada halangan yang terlihat menghalangi pintu keluar darurat."
+            },
+            {
+              "checklistItemId": 27,
+              "checklistItem": "Check for visible solvent containers; confirm secondary containment is present",
+              "category": "fire_safety",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 28,
+              "checklistItem": "Confirm shelving units are stable and not leaning significantly",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            }
+          ],
+          "passedChecks": 2,
+          "failedChecks": 5,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Gambar menunjukkan area kantor dengan rak penyimpanan dan peralatan.  Visibilitas terbatas karena sudut kamera dan pencahayaan, namun terlihat beberapa peralatan keselamatan dan rak penyimpanan.  Kualitas gambar yang rendah mempersulit inspeksi detail.",
+        "status": "completed",
+        "incidentsCreated": 5,
+        "timestamp": "2026-05-25T12:21:53.978Z",
+        "duration": "8.7s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 4,
+      "completedPoints": 3,
+      "passedChecks": 5,
+      "failedChecks": 16,
+      "incidentsCreated": 16,
+      "duration": "31.8s"
+    },
+    "createdAt": "2026-05-25T12:22:00.903Z",
+    "updatedAt": "2026-05-25T12:22:00.903Z"
+  },
+  {
+    "id": "exec-51962113-420b-456b-9366-644a76b9dc1e",
+    "reportNumber": 37,
+    "scheduleId": "sched-9712540082",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "startTime": "2026-05-25T12:35:44.030Z",
+    "endTime": "2026-05-25T12:36:12.153Z",
+    "status": "partial",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "snapshotUrl": "/api/snapshots/exec-exec-51962113-420b-456b-9366-644a76b9dc1e-point1-1779712544030.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms New/server/data/snapshots/exec-exec-51962113-420b-456b-9366-644a76b9dc1e-point1-1779712544030.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_1",
+          "checklistName": "Patroli Malam - Main Entrance",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Verify main entrance door is ajar and confirm the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Check for a visible fire extinguisher mounted on the wall, noting its presence and condition",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 3,
+              "checklistItem": "Inspect the floor for visible debris, obstructions, or trip hazards",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena lantai terlihat relatif bersih dan tidak ada hambatan atau puing-puing yang jelas terlihat."
+            },
+            {
+              "checklistItemId": 4,
+              "checklistItem": "Confirm the lighting is dim and assess the overall visibility within the space",
+              "category": "lighting",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 5,
+              "checklistItem": "Check for a visible, operational emergency exit sign and assess its illumination",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena terlihat tanda keluar darurat yang menyala di sisi kanan bawah gambar."
+            },
+            {
+              "checklistItemId": 6,
+              "checklistItem": "Observe the accumulation of cardboard and other combustibles; note any potential fire hazard",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 7,
+              "checklistItem": "Visually inspect the metal rack in the background for signs of rust, damage, or instability",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            }
+          ],
+          "passedChecks": 2,
+          "failedChecks": 5,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Gambar menunjukkan area pintu masuk dengan kondisi pencahayaan yang kurang memadai. Terlihat beberapa perabot dan meja di dalam ruangan, namun tidak ada indikasi yang jelas tentang pemenuhan semua item daftar periksa keamanan.",
+        "status": "completed",
+        "incidentsCreated": 5,
+        "timestamp": "2026-05-25T12:35:45.395Z",
+        "duration": "10.6s"
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "locationName": "Parking Lot",
+        "snapshotUrl": "/api/snapshots/exec-exec-51962113-420b-456b-9366-644a76b9dc1e-point2-1779712555175.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms New/server/data/snapshots/exec-exec-51962113-420b-456b-9366-644a76b9dc1e-point2-1779712555175.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_2",
+          "checklistName": "Patroli Malam - Parking Lot",
+          "items": [
+            {
+              "checklistItemId": 8,
+              "checklistItem": "Verify main entrance door is fully closed and the deadbolt is engaged",
+              "category": "access_control",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 9,
+              "checklistItem": "Confirm a fire extinguisher is visible near the workspace and the pressure gauge is within the green zone",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 10,
+              "checklistItem": "Check the floor in the doorway is clear of debris and obstructions",
+              "category": "safety_hazards",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 11,
+              "checklistItem": "Inspect the workbench for excessive tool clutter and ensure it’s not obstructing walkways",
+              "category": "housekeeping",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 12,
+              "checklistItem": "Verify the emergency exit sign is illuminated and unobstructed",
+              "category": "emergency_exits",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 13,
+              "checklistItem": "Confirm no tools or equipment are blocking the emergency exit pathway",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 14,
+              "checklistItem": "Observe if any equipment creates a visible trip hazard in the immediate area",
+              "category": "safety_hazards",
+              "priority": "low",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            }
+          ],
+          "passedChecks": 0,
+          "failedChecks": 7,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Gambar menampilkan area kerja dengan rak penyimpanan dan beberapa peralatan. Kondisi area kerja terlihat cukup rapi, namun tidak semua area terlihat jelas untuk evaluasi keamanan yang komprehensif. Tidak ada indikasi bahaya yang langsung terlihat dari sudut pandang kamera.",
+        "status": "completed",
+        "incidentsCreated": 7,
+        "timestamp": "2026-05-25T12:35:56.358Z",
+        "duration": "6.0s"
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-003",
+        "locationName": "Back Exit",
+        "status": "failed",
+        "error": "Snapshot capture failed: FFmpeg exited with code 8",
+        "timestamp": "2026-05-25T12:36:06.598Z"
+      },
+      {
+        "ordinal": 4,
+        "locationId": "loc-004",
+        "locationName": "Office Area",
+        "snapshotUrl": "/api/snapshots/exec-exec-51962113-420b-456b-9366-644a76b9dc1e-point4-1779712567099.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms New/server/data/snapshots/exec-exec-51962113-420b-456b-9366-644a76b9dc1e-point4-1779712567099.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-b1f2fa78-camera_4",
+          "checklistName": "Patroli Malam - Office Area",
+          "items": [
+            {
+              "checklistItemId": 22,
+              "checklistItem": "Verify main entrance door is unlocked and a functioning lock is present",
+              "category": "access_control",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 23,
+              "checklistItem": "Confirm fire extinguisher is visible on the wall, and the pin is intact",
+              "category": "fire_safety",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 24,
+              "checklistItem": "Check for piles of cleaning supplies exceeding 12 inches in height on shelving units",
+              "category": "housekeeping",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 25,
+              "checklistItem": "Inspect flooring for gaps or displaced tiles greater than 1 inch in diameter",
+              "category": "safety_hazards",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 26,
+              "checklistItem": "Verify there are no obstructions blocking the emergency exit door",
+              "category": "emergency_exits",
+              "priority": "high",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 27,
+              "checklistItem": "Check for visible solvent containers; confirm secondary containment is present",
+              "category": "fire_safety",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 28,
+              "checklistItem": "Confirm shelving units are stable and not leaning significantly",
+              "category": "maintenance",
+              "priority": "low",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            }
+          ],
+          "passedChecks": 0,
+          "failedChecks": 7,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Gambar menunjukkan area kantor dengan rak penyimpanan dan peralatan. Kondisi area terlihat relatif bersih dan teratur, namun kualitas gambar kurang jelas sehingga sulit untuk melakukan verifikasi detail. Tidak ada indikasi bahaya yang tampak jelas dari sudut pandang kamera ini.",
+        "status": "completed",
+        "incidentsCreated": 7,
+        "timestamp": "2026-05-25T12:36:07.701Z",
+        "duration": "5.1s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 4,
+      "completedPoints": 3,
+      "passedChecks": 2,
+      "failedChecks": 19,
+      "incidentsCreated": 19,
+      "duration": "28.1s"
+    },
+    "createdAt": "2026-05-25T12:36:12.155Z",
+    "updatedAt": "2026-05-25T12:36:12.155Z"
+  },
+  {
+    "id": "exec-bb23074d-671c-40a5-b310-3fb760b706b0",
+    "reportNumber": 38,
+    "scheduleId": "sched-3544057711",
+    "routeId": "71b3415f-850a-4466-b4c1-52f36d797475",
+    "startTime": "2026-06-02T10:43:35.330Z",
+    "endTime": "2026-06-02T10:44:00.275Z",
+    "status": "partial",
+    "pointResults": [
+      {
+        "ordinal": 1,
+        "locationId": "loc-001",
+        "locationName": "Main Entrancee",
+        "status": "failed",
+        "error": "Snapshot capture failed: FFmpeg exited with code 8",
+        "timestamp": "2026-06-02T10:43:42.814Z"
+      },
+      {
+        "ordinal": 2,
+        "locationId": "loc-002",
+        "locationName": "Parking Lot",
+        "snapshotUrl": "/api/snapshots/exec-exec-bb23074d-671c-40a5-b310-3fb760b706b0-point2-1780397023315.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms New/server/data/snapshots/exec-exec-bb23074d-671c-40a5-b310-3fb760b706b0-point2-1780397023315.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-1852946823",
+          "checklistName": "Patrol Kebersihan Malam",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Pastikan lantai bersih tanpa ada kotoran",
+              "category": "general",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena lantai terlihat bersih dan tidak ada sampah atau kotoran yang terlihat jelas di area yang tertangkap kamera."
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Pastikan pintu tertutup",
+              "category": "general",
+              "priority": "medium",
+              "status": "fail",
+              "aiReasoning": "Item tidak dapat diverifikasi secara visual - diperlukan verifikasi manual"
+            },
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Pastikan Kursi tertata dengan rapi",
+              "category": "general",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena lantai terlihat bersih dan tidak ada sampah atau kotoran yang terlihat jelas di area yang tertangkap kamera."
+            }
+          ],
+          "passedChecks": 2,
+          "failedChecks": 1,
+          "overallStatus": "fail"
+        },
+        "aiAnalysis": "Gambar menunjukkan area parkir atau ruangan yang tampak sepi dengan beberapa benda di sekitarnya. Terlihat lantai yang sebagian besar bersih, namun detail visual yang jelas mengenai kondisi pintu dan penataan kursi sulit dinilai dengan pasti dari sudut pandang kamera ini.",
+        "status": "completed",
+        "incidentsCreated": 1,
+        "timestamp": "2026-06-02T10:43:44.096Z",
+        "duration": "9.9s"
+      },
+      {
+        "ordinal": 3,
+        "locationId": "loc-004",
+        "locationName": "Office Area",
+        "snapshotUrl": "/api/snapshots/exec-exec-bb23074d-671c-40a5-b310-3fb760b706b0-point3-1780397033669.jpg",
+        "snapshotPath": "/Users/mm/Documents/patrolvms New/server/data/snapshots/exec-exec-bb23074d-671c-40a5-b310-3fb760b706b0-point3-1780397033669.jpg",
+        "checklistVerification": {
+          "checklistId": "chk-1852946823",
+          "checklistName": "Patrol Kebersihan Malam",
+          "items": [
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Pastikan lantai bersih tanpa ada kotoran",
+              "category": "general",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena kursi dan benda-benda lain di area tersebut tertata dengan rapi."
+            },
+            {
+              "checklistItemId": 2,
+              "checklistItem": "Pastikan pintu tertutup",
+              "category": "general",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena pintu di gambar terlihat tertutup."
+            },
+            {
+              "checklistItemId": 1,
+              "checklistItem": "Pastikan Kursi tertata dengan rapi",
+              "category": "general",
+              "priority": "medium",
+              "status": "pass",
+              "aiReasoning": "Terverifikasi karena kursi dan benda-benda lain di area tersebut tertata dengan rapi."
+            }
+          ],
+          "passedChecks": 3,
+          "failedChecks": 0,
+          "overallStatus": "pass"
+        },
+        "aiAnalysis": "Gambar menunjukkan area kantor dengan lantai yang sebagian besar bersih. Terdapat beberapa benda di lantai, namun secara umum area terlihat terawat. Tidak ada indikasi aktivitas mencurigakan yang terlihat pada gambar ini.",
+        "status": "completed",
+        "incidentsCreated": 0,
+        "timestamp": "2026-06-02T10:43:54.073Z",
+        "duration": "6.6s"
+      }
+    ],
+    "summary": {
+      "totalPoints": 3,
+      "completedPoints": 2,
+      "passedChecks": 5,
+      "failedChecks": 1,
+      "incidentsCreated": 1,
+      "duration": "24.9s"
+    },
+    "createdAt": "2026-06-02T10:44:00.277Z",
+    "updatedAt": "2026-06-02T10:44:00.277Z"
   }
 ]

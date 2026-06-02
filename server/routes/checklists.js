@@ -368,8 +368,7 @@ router.post('/generate-from-snapshot', async (req, res) => {
     if (!result.success) {
       return res.status(500).json({
         success: false,
-        error: 'AI analysis failed',
-        message: result.error
+        error: result.error || 'AI analysis failed'
       });
     }
 

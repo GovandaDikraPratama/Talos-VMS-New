@@ -204,6 +204,11 @@ const reportManagement = {
                 <i class="fas fa-exclamation-triangle"></i> ${execution.summary.incidentsCreated}
               </button>
             ` : ''}
+            <button class="btn btn-sm btn-whatsapp"
+                    onclick="event.stopPropagation(); whatsappModule.openSendModal('${execution.id}', '${this.formatReportNumber(execution)}')"
+                    title="Kirim ke WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </button>
           </td>
         </tr>
       `;
@@ -409,7 +414,7 @@ const reportManagement = {
       </div>
     `;
 
-    // Inject Download PDF button into modal header
+    // Inject action buttons into modal header
     const headerActions = document.getElementById('executionDetailHeaderActions');
     if (headerActions) {
       headerActions.innerHTML = `
@@ -417,6 +422,11 @@ const reportManagement = {
                 onclick="window.open('/api/executions/${execution.id}/report', '_blank')"
                 title="Download as PDF">
           <i class="fas fa-file-pdf"></i> Download PDF
+        </button>
+        <button class="btn btn-sm btn-whatsapp"
+                onclick="whatsappModule.openSendModal('${execution.id}', '${this.formatReportNumber(execution)}')"
+                title="Kirim ke WhatsApp">
+          <i class="fab fa-whatsapp"></i> Kirim ke WA
         </button>`;
     }
 

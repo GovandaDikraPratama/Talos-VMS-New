@@ -16,13 +16,25 @@ const routeRoutes = require('./routes/routes');
 const scheduleRoutes = require('./routes/schedules');
 const executionRoutes = require('./routes/executions');
 const incidentRoutes = require('./routes/incidents');
+const whatsappRoutes = require('./routes/whatsapp');
 
 const app = express();
 const PORT = process.env.SERVER_PORT || 3009;
 
 // Middleware
 app.use(express.json());
+
+// HTML page routes (must come before static middleware to take precedence)
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+app.get('/dark', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index-dark.html'));
+});
+
+// Static files
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/v2', express.static(path.join(__dirname, '../docs')));
 
 // Routes
 app.use('/stream', streamRoutes);
@@ -34,11 +46,7 @@ app.use('/api/routes', routeRoutes);
 app.use('/api/schedules', scheduleRoutes);
 app.use('/api/executions', executionRoutes);
 app.use('/api/incidents', incidentRoutes);
-
-// Main route - serve TALOS interface
-app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
+app.use('/api/whatsapp', whatsappRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
@@ -132,6 +140,17 @@ app.listen(PORT, () => {
 
     console.log(`📁 Data directory: ${dataDir}`);
     console.log(`📷 Snapshots directory: ${snapshotsDir}`);
+
+    // WhatsApp session directory + auto-connect if session exists
+    const waSessionDir = path.join(dataDir, 'whatsapp-session');
+    if (!fs.existsSync(waSessionDir)) {
+        fs.mkdirSync(waSessionDir, { recursive: true });
+    }
+    const waSessionFiles = fs.readdirSync(waSessionDir);
+    if (waSessionFiles.length > 0) {
+        const wa = require('./services/whatsappService');
+        wa.connect().catch(err => console.warn('[WhatsApp] Auto-connect failed:', err.message));
+    }
 });
 
 module.exports = app;

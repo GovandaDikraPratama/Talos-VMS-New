@@ -830,8 +830,8 @@ class ChecklistManagement {
 
         this.showSuccess(`Generated ${result.data.items.length} checklist items! Review and save.`);
       } else {
-        statusDiv.innerHTML = `<div style="color: #e74c3c;">❌ Error: ${result.error || result.message}</div>`;
-        this.showError(result.error || 'Failed to generate checklist');
+        statusDiv.innerHTML = `<div style="color: #e74c3c;">❌ Error: ${result.message || result.error}</div>`;
+        this.showError(result.message || result.error || 'Failed to generate checklist');
       }
     } catch (error) {
       console.error('Error generating checklist:', error);

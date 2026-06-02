@@ -1509,6 +1509,114 @@
     "dueTime": "00:00",
     "assignedTo": "Unassigned",
     "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-bb23074d-671c-40a5-b310-3fb760b706b0",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-03-15T03:07:37.712Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-06-02T10:43:35.317Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-bb23074d-671c-40a5-b310-3fb760b706b0",
+        "timestamp": "2026-06-02T10:44:00.280Z"
+      }
+    ],
+    "createdAt": "2026-03-15T03:07:37.711Z",
+    "updatedAt": "2026-06-02T10:44:00.281Z"
+  },
+  {
+    "id": "sched-9711679045",
+    "scheduleNumber": "PS#00043",
+    "title": "Patroli Testing 25 Mei 2026",
+    "description": "",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-05-25",
+    "dueTime": "19:21",
+    "assignedTo": "Govan",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-db877020-2f41-4fe0-b4bc-3d877f979458",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-05-25T12:21:19.049Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-05-25T12:21:29.093Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-db877020-2f41-4fe0-b4bc-3d877f979458",
+        "timestamp": "2026-05-25T12:22:00.904Z"
+      }
+    ],
+    "createdAt": "2026-05-25T12:21:19.045Z",
+    "updatedAt": "2026-05-25T12:22:00.904Z"
+  },
+  {
+    "id": "sched-9712540082",
+    "scheduleNumber": "PS#00044",
+    "title": "Patroli Testing 25 Mei 2026 V2",
+    "description": "",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-05-25",
+    "dueTime": "19:35",
+    "assignedTo": "Govan",
+    "priority": "Medium",
+    "status": "Closed",
+    "executionType": "one-time",
+    "executionId": "exec-51962113-420b-456b-9366-644a76b9dc1e",
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-05-25T12:35:40.083Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution started - Status: Not Started → Open",
+        "timestamp": "2026-05-25T12:35:44.025Z"
+      },
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Execution completed - Status: Open → Closed\nExecution ID: exec-51962113-420b-456b-9366-644a76b9dc1e",
+        "timestamp": "2026-05-25T12:36:12.158Z"
+      }
+    ],
+    "createdAt": "2026-05-25T12:35:40.082Z",
+    "updatedAt": "2026-05-25T12:36:12.159Z"
+  },
+  {
+    "id": "sched-0396925480",
+    "scheduleNumber": "PS#00045",
+    "title": "Patroli Testing ",
+    "description": "",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-06-02",
+    "dueTime": "17:42",
+    "assignedTo": "Govan",
+    "priority": "Medium",
     "status": "Not Started",
     "executionType": "one-time",
     "executionId": null,
@@ -1517,10 +1625,106 @@
         "type": "system",
         "author": "SYSTEM",
         "message": "Schedule created - Status: Not Started",
-        "timestamp": "2026-03-15T03:07:37.712Z"
+        "timestamp": "2026-06-02T10:42:05.482Z"
       }
     ],
-    "createdAt": "2026-03-15T03:07:37.711Z",
-    "updatedAt": "2026-03-15T03:07:37.712Z"
+    "createdAt": "2026-06-02T10:42:05.480Z",
+    "updatedAt": "2026-06-02T10:42:05.483Z"
+  },
+  {
+    "id": "sched-0396949710",
+    "scheduleNumber": "PS#00046",
+    "title": "Patroli Testing 123",
+    "description": "",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-06-02",
+    "dueTime": "17:42",
+    "assignedTo": "Govan",
+    "priority": "Medium",
+    "status": "Not Started",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-06-02T10:42:29.711Z"
+      }
+    ],
+    "createdAt": "2026-06-02T10:42:29.710Z",
+    "updatedAt": "2026-06-02T10:42:29.711Z"
+  },
+  {
+    "id": "sched-0396982243",
+    "scheduleNumber": "PS#00047",
+    "title": "Patroli Testing",
+    "description": "",
+    "routeId": "2249f95d-5d17-4c42-8b52-dfb20b5c2b49",
+    "dueDate": "2026-06-02",
+    "dueTime": "00:00",
+    "assignedTo": "Govan",
+    "priority": "Medium",
+    "status": "Not Started",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-06-02T10:43:02.244Z"
+      }
+    ],
+    "createdAt": "2026-06-02T10:43:02.243Z",
+    "updatedAt": "2026-06-02T10:43:02.244Z"
+  },
+  {
+    "id": "sched-0397002559",
+    "scheduleNumber": "PS#00048",
+    "title": "Patroli Testing",
+    "description": "",
+    "routeId": "2249f95d-5d17-4c42-8b52-dfb20b5c2b49",
+    "dueDate": "2026-06-02",
+    "dueTime": "00:00",
+    "assignedTo": "Govan",
+    "priority": "Medium",
+    "status": "Not Started",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-06-02T10:43:22.560Z"
+      }
+    ],
+    "createdAt": "2026-06-02T10:43:22.559Z",
+    "updatedAt": "2026-06-02T10:43:22.561Z"
+  },
+  {
+    "id": "sched-0397122846",
+    "scheduleNumber": "PS#00049",
+    "title": "Patroli Testing",
+    "description": "",
+    "routeId": "b1f2fa78-ed52-44b2-8e1a-a87cf4b213d7",
+    "dueDate": "2026-06-02",
+    "dueTime": "17:46",
+    "assignedTo": "Govan",
+    "priority": "Medium",
+    "status": "Not Started",
+    "executionType": "one-time",
+    "executionId": null,
+    "notes": [
+      {
+        "type": "system",
+        "author": "SYSTEM",
+        "message": "Schedule created - Status: Not Started",
+        "timestamp": "2026-06-02T10:45:22.847Z"
+      }
+    ],
+    "createdAt": "2026-06-02T10:45:22.846Z",
+    "updatedAt": "2026-06-02T10:45:22.848Z"
   }
 ]
